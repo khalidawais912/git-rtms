@@ -78,7 +78,7 @@ const DocumentsMenu = ({ documents, activeId, onSelect }: Props) => {
                 <FileText size={20} />
                 <span>
                   <b>{doc.name}</b>
-                  <small>{documentLine(doc)}</small>
+                  <small>{[doc.category, documentLine(doc)].filter(Boolean).join(" · ")}</small>
                 </span>
               </button>
             ))
