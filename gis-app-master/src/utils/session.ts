@@ -33,3 +33,20 @@ export const saveSession = (
 
 export const clearSession = () =>
   SESSION_KEYS.forEach((key) => Cookies.remove(key));
+
+/** Channel on which a tab tells the other tabs of this site that the user logged out */
+export const SESSION_CHANNEL = "rtmes-session";
+export const LOGOUT_MESSAGE = "logout";
+
+/** Clears the session, tells every other open tab to go to the login page too, then goes there. */
+export const logout = () => {
+  clearSession();
+  try {
+    const channel = new BroadcastChannel(SESSION_CHANNEL);
+    channel.postMessage(LOGOUT_MESSAGE);
+    channel.close();
+  } catch {
+    // Old browser without BroadcastChannel: the other tabs notice when they are next focused
+  }
+  window.location.href = "/login";
+};
