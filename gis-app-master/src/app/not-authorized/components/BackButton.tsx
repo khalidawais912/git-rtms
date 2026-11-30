@@ -1,13 +1,10 @@
 "use client";
 import Button from "@/components/Button";
 import { FaChevronLeft } from "react-icons/fa";
-import { clearSession } from "@/utils/session";
+import { logout } from "@/utils/session";
 
 const BackButton = () => {
-  const handleLogout = () => {
-    clearSession();
-    window.location.href = "/login";
-  };
+  const handleLogout = logout;
 
   return (
     <Button

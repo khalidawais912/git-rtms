@@ -4,7 +4,7 @@ import { FeedbackItem } from "@/features/feedback";
 import apiClient from "@/services/client";
 import feedback from "@/public/icons/feedback.svg";
 import signOut from "@/public/icons/signOut.svg";
-import { clearSession, getSession } from "@/utils/session";
+import { getSession, logout } from "@/utils/session";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -56,9 +56,8 @@ const UserDropDown = () => {
   }, [router]);
 
   const handleLogout = () => {
-    clearSession();
     setShow(false);
-    window.location.href = "/login";
+    logout();
   };
 
   useEffect(() => {

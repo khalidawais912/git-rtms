@@ -10,6 +10,7 @@ import Loader from "@/components/Loader/Loader";
 import NavbarToggle from "@/layouts/components/NavbarToggle";
 import ReduxProvider from "@/components/ReduxProvider";
 import ToastContainers from "@/components/ToastContainers";
+import SessionWatcher from "@/components/SessionWatcher";
 import "./globals.css";
 
 const plusJakartaSans = localFont({
@@ -46,6 +47,7 @@ export default function RootLayout({
         <BootstrapClient />
         <ToastContainers />
         <AppLoader />
+        <SessionWatcher />
       </body>
     </html>
   );
