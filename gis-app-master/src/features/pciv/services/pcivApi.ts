@@ -1,5 +1,5 @@
 import apiClient, { AxiosError } from "@/services/client";
-import { PC_IV_WORKFLOW_API } from "@/services/endpoints";
+import { PC_IV_API, PC_IV_WORKFLOW_API } from "@/services/endpoints";
 import { BaseResponse } from "@/services/types";
 import {
   PcivActionResponse,
@@ -105,6 +105,75 @@ export const getPcivInbox = (userId: number) =>
       params: { userId },
     }),
     { totalIssuedCount: 0, reports: [] },
+  );
+
+/** GET /api/pciv/{id}/documents: the uploaded file of one document */
+interface PcivDocumentFile {
+  fileId: number;
+  filePath: string;
+  originalFileName?: string;
+  fileExtension?: string;
+  fileSizeBytes?: number;
+  uploadedAt?: string;
+  uploadedByName?: string;
+}
+
+/** GET /api/pciv/{id}/documents: categories → sub-categories → documents */
+export interface PcivDocumentsResponse {
+  pcivId: number;
+  documentTypes?: {
+    mainCategoryId: number;
+    name: string;
+    subCategories?: {
+      subCategoryId: number;
+      name: string;
+      documents?: {
+        documentId: number;
+        name: string;
+        isUploaded: boolean;
+        currentFile?: PcivDocumentFile | null;
+      }[];
+    }[];
+  }[];
+}
+
+/** One uploaded document, flat, ready for the "Attached Documents" menu */
+export interface PcivDocument {
+  id: number;
+  name: string;
+  /** "Admin Approval › AA" */
+  category: string;
+  path: string;
+  fileType?: string;
+  sizeBytes?: number;
+  uploadedAt?: string;
+}
+
+/** Only the documents that have a file, in the server's order */
+export const flattenPcivDocuments = (res: PcivDocumentsResponse | null | undefined): PcivDocument[] =>
+  (res?.documentTypes ?? []).flatMap((main) =>
+    (main.subCategories ?? []).flatMap((sub) =>
+      (sub.documents ?? [])
+        .filter((d) => d.isUploaded && d.currentFile?.filePath)
+        .map((d) => ({
+          id: d.documentId,
+          name: d.name,
+          category: [main.name, sub.name].filter(Boolean).join(" › "),
+          path: d.currentFile!.filePath,
+          fileType: d.currentFile!.fileExtension?.replace(".", "") || undefined,
+          sizeBytes: d.currentFile!.fileSizeBytes,
+          uploadedAt: d.currentFile!.uploadedAt,
+        })),
+    ),
+  );
+
+/**
+ * Attached documents of a PC-IV. The server allows only that PC-IV's department and DGME
+ * officers; others get a PcivApiError (403).
+ */
+export const getPcivDocuments = async (pcivId: number) =>
+  flattenPcivDocuments(
+    await request<PcivDocumentsResponse | null>(apiClient.get(`${PC_IV_API}/${pcivId}/documents`), null),
   );
 
 /** Stored files come back as server paths; this makes them openable. */

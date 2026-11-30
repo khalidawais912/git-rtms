@@ -1,5 +1,6 @@
 import {
   getPcivButtons,
+  getPcivDocuments,
   getPcivForwardTargets,
   getPcivHistory,
   getPcivInbox,
@@ -29,6 +30,8 @@ export interface ProformaDocument {
   id: number | string;
   name: string;
   path: string;
+  /** Where it is filed, e.g. "Admin Approval › AA" */
+  category?: string;
   /** e.g. "PDF"; taken from the file name when not sent. */
   fileType?: string;
   sizeBytes?: number;
@@ -52,27 +55,12 @@ export interface ProformaAdapter {
     body: { remarks?: string; toUserId?: number },
   ) => Promise<{ statusName: string }>;
   fileUrl: (path?: string | null) => string | undefined;
-  /**
-   * Attached documents. Neither the PC-IV API nor the PC-V guide has an endpoint for them yet,
-   * so both lists are empty until the backend adds one; fill it in here.
-   */
+  /** Attached documents. PC-IV: GET /api/pciv/{id}/documents. PC-V has no endpoint yet (empty list). */
   documents: (id: number) => Promise<ProformaDocument[]>;
 }
 
-// TEMP: one mock document for testing the menu, only under `next dev`. Remove it when the API comes.
-const noDocuments = async (): Promise<ProformaDocument[]> =>
-  process.env.NODE_ENV === "development"
-    ? [
-        {
-          id: "mock-1",
-          name: "Annual Accounts Statement (mock)",
-          path: "/upload/2026-2027/Nov/PC-V/PCV_51/PCV_51_V1.pdf",
-          fileType: "PDF",
-          sizeBytes: 152107,
-          uploadedAt: "2026-11-04T15:30:14",
-        },
-      ]
-    : [];
+// PC-V: no documents endpoint yet
+const noDocuments = async (): Promise<ProformaDocument[]> => [];
 
 export const PROFORMA_ADAPTERS: Record<ProformaType, ProformaAdapter> = {
   pc4: {
@@ -85,7 +73,7 @@ export const PROFORMA_ADAPTERS: Record<ProformaType, ProformaAdapter> = {
     forwardTargets: getPcivForwardTargets,
     press: pressPcivButton,
     fileUrl: pcivFileUrl,
-    documents: noDocuments,
+    documents: getPcivDocuments,
   },
   pc5: {
     type: "pc5",
