@@ -109,6 +109,9 @@
   place-items: center;
   background: rgba(6, 12, 24, 0.42);
 }
+:global(body.app-loading) .inline {
+  visibility: hidden;
+}
 .inline .box {
   width: min(260px, 80%);
 }
