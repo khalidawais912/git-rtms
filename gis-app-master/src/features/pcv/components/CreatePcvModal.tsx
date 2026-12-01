@@ -8,15 +8,9 @@ import styles from "./Pcv.module.css";
 
 interface Props {
   onClose: () => void;
-  /** Called after a 401, so the page can send the user to the login screen. */
   onSessionExpired: () => void;
 }
 
-/**
- * Starts the next PC-V of a project. One name is one project with up to five PC-Vs,
- * one a year. When the server refuses (409), `blockedReason` picks what to show:
- * an open PC-V to continue, the date the next year opens, or why no more can be added.
- */
 const CreatePcvModal = ({ onClose, onSessionExpired }: Props) => {
   const router = useRouter();
   const [name, setName] = useState("");

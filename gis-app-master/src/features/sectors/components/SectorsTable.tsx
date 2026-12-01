@@ -41,25 +41,21 @@ const SectorsTable = ({ refresh, setRefresh }: SectorsTableProps) => {
   const [rowHeight, setRowHeight] = useState<number | null>(null);
 
   const onDataChange = useEffectEvent(() => {
-    // Skip recalculation if user manually set page limit
     if (isPageLimit) return;
 
     if (!containerRef.current) return;
 
     const availableHeight = containerRef.current.clientHeight - 80;
 
-    // Select all real table rows
     const allRows = containerRef.current.querySelectorAll("tbody tr");
     if (!allRows.length) return;
 
-    // Compute average row height
     const totalHeight = Array.from(allRows).reduce(
       (sum, row) => sum + row.getBoundingClientRect().height,
       0,
     );
     const avgHeight = totalHeight / allRows.length;
 
-    // Only recalc if avg height changed significantly (new page, new data, etc.)
     if (!rowHeight || Math.abs(avgHeight - rowHeight) > 1) {
       const maxRows = Math.floor(availableHeight / avgHeight);
       if (maxRows > 0) {
@@ -73,7 +69,6 @@ const SectorsTable = ({ refresh, setRefresh }: SectorsTableProps) => {
   const notifyCreate = (msg: string) => toast.success(msg);
   const notifyError = (msg: string) => toast.error(msg);
 
-  // 🔍 Search handler
   const handleSearch = (e: ChangeEvent<HTMLInputElement>) => {
     setCurrentPage(1);
     const value = e.target.value.toLowerCase();
@@ -87,7 +82,6 @@ const SectorsTable = ({ refresh, setRefresh }: SectorsTableProps) => {
     setFilteredData(filtered);
   };
 
-  // 🔁 Sorting handler
   const handleSort = (key: keyof Sector) => {
     const direction =
       sortConfig?.key === key && sortConfig.direction === "asc"
@@ -97,7 +91,6 @@ const SectorsTable = ({ refresh, setRefresh }: SectorsTableProps) => {
     setData(sort(data)[direction](key));
   };
 
-  // 🗑 Delete handler
   const handleDelete = async (id: number) => {
     try {
       await apiClient.delete(`${SECTOR_API}/${id}`);
@@ -118,14 +111,12 @@ const SectorsTable = ({ refresh, setRefresh }: SectorsTableProps) => {
   const getParentSector = (parentId: number, data: Sector[]) =>
     data.find((s) => s.id === parentId)?.name || "-";
 
-  // 🔹 Measure how many rows fit on screen (based on real first row)
   useEffect(() => {
     if (hasMeasured || !containerRef.current || !firstRowRef.current) return;
 
     const availableHeight = containerRef.current.clientHeight - 80;
     const rowHeight = firstRowRef.current.getBoundingClientRect().height || 40;
 
-    // calculate how many rows fit exactly in the visible area
     const maxRows = Math.floor(availableHeight / rowHeight);
     if (maxRows > 0) setRows(maxRows);
     setHasMeasured(true);

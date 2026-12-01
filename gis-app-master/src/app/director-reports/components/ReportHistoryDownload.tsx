@@ -10,7 +10,6 @@ interface Props {
 }
 
 const ReportHistoryDownload = ({ data, users, submittedReport }: Props) => {
-  // ──────────── (2) Create table rows from cards ────────────
   function cardsToTableRows(
     users: ReportHistoryUser[],
     data: ReportHistory[],
@@ -38,11 +37,10 @@ const ReportHistoryDownload = ({ data, users, submittedReport }: Props) => {
           hour12: true,
         })}` +
         ")",
-      Comments: d.remarks.replace(/\r\n?/g, "\n").substring(0, 200), // limit length if needed
+      Comments: d.remarks.replace(/\r\n?/g, "\n").substring(0, 200),
     }));
   }
 
-  // ──────────── (3) Export with your current function ────────────
   const columns = [
     { header: "Sr. No.", dataKey: "Sr. No." },
     { header: "From", dataKey: "From" },

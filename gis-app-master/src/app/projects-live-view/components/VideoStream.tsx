@@ -22,7 +22,6 @@ const VideoStream: React.FC<VideoStreamProps> = ({ hlsUrl }) => {
         video.play();
       });
     } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
-      // For Safari, which has native HLS support
       video.src = hlsUrl;
       video.addEventListener("loadedmetadata", () => {
         video.play();

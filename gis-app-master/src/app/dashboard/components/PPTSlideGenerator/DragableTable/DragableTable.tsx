@@ -31,7 +31,6 @@ const DragableTable = ({ sectors, setSectors }: Props) => {
   const handleDragEnd = (event: DragEndEvent) => {
     const { active, over } = event;
 
-    // Dropped outside the list, or back on the same row
     if (!over || active.id === over.id) return;
 
     setSectors((sectors) => {

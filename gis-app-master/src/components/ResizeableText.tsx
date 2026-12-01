@@ -17,7 +17,6 @@ const ResizeableText = ({ children, maxFont = 24, minFont = 12 }: Props) => {
     let currentFont = maxFont;
     const containerWidth = containerRef.current.offsetWidth;
 
-    // shrink font until it fits
     while (
       textRef.current.scrollWidth > containerWidth &&
       currentFont > minFont
@@ -34,7 +33,7 @@ const ResizeableText = ({ children, maxFont = 24, minFont = 12 }: Props) => {
       ref={containerRef}
       style={{
         width: "100%",
-        maxWidth: "100%", // 👈 constrain how wide the number can be
+        maxWidth: "100%",
         overflow: "hidden",
         whiteSpace: "nowrap",
       }}

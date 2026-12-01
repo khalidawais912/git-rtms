@@ -1,6 +1,3 @@
-// Next.js 13.5 crashes ("Cannot read properties of null (reading '1')") when Google Fonts
-// returns a font file URL without a file extension, which happens on some CI machines.
-// Fall back to woff2 instead of crashing. Runs automatically after `npm install` / `npm ci`.
 const fs = require("fs");
 const path = require("path");
 

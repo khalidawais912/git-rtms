@@ -9,7 +9,6 @@ interface Props {
   refresh?: boolean;
 }
 
-/** Monitoring projects, or evaluation projects when ?dashboardType=EVALUATION. */
 export const useProjects = ({ refresh = false }: Props = {}) => {
   const searchParams = useSearchParams();
   const dashboardType = searchParams.get("dashboardType");

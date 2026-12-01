@@ -33,12 +33,10 @@ const DistributedColumnChart2 = ({ data }: Props) => {
 
       const accumulativePC1Cost = data.accumulativePC1Cost;
 
-      // Convert values to numbers
       const allocationValue = parseFloat(allocation || "0");
       const releasesValue = parseFloat(releases || "0");
       const utilizationValue = parseFloat(utilization || "0");
 
-      // Calculate percentages
       const allocationPercentage =
         accumulativePC1Cost !== 0
           ? (allocationValue / accumulativePC1Cost) * 100
@@ -50,14 +48,12 @@ const DistributedColumnChart2 = ({ data }: Props) => {
       const utilizationPercentage =
         releasesValue !== 0 ? (utilizationValue / releasesValue) * 100 : 0;
 
-      // Create an array of percentages
       const percentages = [
         ``,
         `${Math.round(allocationPercentage)}`,
         `${Math.round(releasesPercentage)}`,
         `${Math.round(utilizationPercentage)}`,
       ];
-      // Set the percentages in state
       setCalculatedData(percentages);
     }
 
@@ -121,7 +117,7 @@ const DistributedColumnChart2 = ({ data }: Props) => {
         },
         yaxis: {
           labels: {
-            formatter: (value) => `${Math.round(value)}M`, // Append '%' to y-axis labels
+            formatter: (value) => `${Math.round(value)}M`,
           },
         },
         dataLabels: {
@@ -165,7 +161,6 @@ const DistributedColumnChart2 = ({ data }: Props) => {
 
       chart.render();
 
-      // Cleanup the chart on unmount
       return () => {
         chart.destroy();
       };
@@ -189,7 +184,6 @@ const DistributedColumnChart2 = ({ data }: Props) => {
           <div className="row d-flex">
             <div className="col pt-2">
               <p className="m-0 fw-bold" style={{ fontSize: "1.563rem" }}>
-                {/* Financial Progress */}
               </p>
             </div>
           </div>

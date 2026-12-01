@@ -89,7 +89,7 @@ const Form = ({ api, method, id, setRefresh, data }: Props) => {
     try {
       const modifiedFormData = {
         ...formData,
-        parentId: formData.parentId === 0 ? null : formData.parentId, // Change 0 to null
+        parentId: formData.parentId === 0 ? null : formData.parentId,
         group_type: isGroupType ? 1 : 0,
         group_nature: isGroupNature ? 1 : 0,
       };

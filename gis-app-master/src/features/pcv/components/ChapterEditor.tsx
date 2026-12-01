@@ -18,19 +18,13 @@ const TOOLBAR = [
 ];
 
 interface Props {
-  /** Quill delta string, read once: remount (change `key`) to load other content. */
   initialContent: string | null;
   readOnly: boolean;
   onChange: (content: string) => void;
   label: string;
 }
 
-/**
- * Chapter body as a Quill delta, the same editor as the older reports.
- * Uncontrolled: Quill keeps its own state and reports every change as a delta string.
- */
 const ChapterEditor = ({ initialContent, readOnly, onChange, label }: Props) => {
-  // Quill accepts a delta-like { ops } object; react-quill types it as its own Delta class.
   const initial = useMemo(
     () => ({ ops: parseDelta(initialContent) }) as unknown as string,
     // eslint-disable-next-line react-hooks/exhaustive-deps -- read once, see Props

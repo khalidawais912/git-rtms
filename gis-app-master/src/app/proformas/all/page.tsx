@@ -6,7 +6,6 @@ interface Props {
   searchParams: { type?: string; view?: string };
 }
 
-/** Total PC(IV)s / Total PC(V)s: `?type=pc5` opens the PC-V list, `&view=` one dashboard tile. */
 const ProformaProjectsPage = ({ searchParams }: Props) => (
   <ProjectList
     initialType={isProformaType(searchParams.type) ? searchParams.type : "pc4"}

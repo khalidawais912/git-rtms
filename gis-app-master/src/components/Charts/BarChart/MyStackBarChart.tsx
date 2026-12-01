@@ -26,13 +26,11 @@ interface Props {
   xAxisLabelOrientation?: "horizontal" | "vertical";
 }
 export interface StackBarSegmentStyle {
-  /** Must match dataKey in Bar */
   key: string;
   name?: string;
   color?: string;
   gradient?: StackBarGradient;
 
-  /** Rounded corners per stack */
   radius?: [number, number, number, number];
 }
 
@@ -40,7 +38,6 @@ export interface MyStackBarChartStyle {
   height?: number;
   barSize?: number;
 
-  /** All stack segments */
   stacks: StackBarSegmentStyle[];
 
   grid?: {
@@ -77,7 +74,6 @@ const MyStackBarChart = ({
 }: Props) => {
   const fontSize = style?.axis?.fontSize ?? 12;
 
-  // use total if present, otherwise sum stacks
   const normalizedData = data.map((d) => ({
     label: d.label,
     value1: d.value1.value,
@@ -138,7 +134,6 @@ const MyStackBarChart = ({
           )}
         </defs>
 
-        {/* AXES */}
         <XAxis
           dataKey="label"
           scale="point"
@@ -167,11 +162,9 @@ const MyStackBarChart = ({
           }
         />
 
-        {/* GRID + TOOLTIP */}
         <CartesianGrid strokeDasharray="5 3" />
         <Tooltip {...(style?.tooltip ?? {})} />
 
-        {/* STACKED BARS */}
         {style.stacks.map((stack) => (
           <Bar
             key={stack.key}
@@ -209,12 +202,12 @@ export const defaultStackBarChartStyle: MyStackBarChartStyle = {
 
   stacks: [
     {
-      key: "value1", // 👈 MUST match data
+      key: "value1",
       color: "#22C55E",
       radius: [20, 20, 0, 0],
     },
     {
-      key: "value2", // 👈 MUST match data
+      key: "value2",
       color: "#F59E0B",
       radius: [20, 20, 0, 0],
     },

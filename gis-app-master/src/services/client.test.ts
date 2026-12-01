@@ -4,7 +4,6 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { endRequestSession, getRequestState } from "@/components/AppLoader/loaderStore";
 import apiClient from "./client";
 
-// Answers inside the test instead of going to the server
 const respond =
   (status = 200): AxiosAdapter =>
   async (config: InternalAxiosRequestConfig) => {

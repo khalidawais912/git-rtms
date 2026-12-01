@@ -7,22 +7,17 @@ import { fmt } from "../utils";
 import Icon from "./Icon";
 import styles from "./MonitoringDashboard.module.css";
 
-/** The two dashboards share this title row. */
 interface Props {
   section?: "Monitoring" | "Evaluation";
   program?: Program;
-  /** Projects in the active programme (the other programme's count is not loaded) */
   total?: number;
   onProgramChange?: (program: Program) => void;
   filterCount?: number;
   onOpenFilters?: () => void;
-  /** The filters panel is open: the Filters button stays white above the dark backdrop */
   filtersOpen?: boolean;
   bigScreen?: boolean;
   onToggleBigScreen?: () => void;
-  /** Hide the programme switch and actions (DGME reports role) */
   compact?: boolean;
-  /** Shows a "View Charts" button that opens this page */
   chartsHref?: string;
 }
 
@@ -31,7 +26,6 @@ const PROGRAMS: { key: Program; icon: "star" | "briefcase"; label: string }[] = 
   { key: "adp", icon: "briefcase", label: "ADP" },
 ];
 
-/** Title row: breadcrumbs, programme switch and page actions */
 const DashboardHeader = ({
   section = "Monitoring",
   program,
@@ -45,7 +39,6 @@ const DashboardHeader = ({
   compact,
   chartsHref,
 }: Props) => {
-  // Set after mount so server and browser render the same text
   const [today, setToday] = useState("");
   useEffect(() => {
     setToday(new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" }));

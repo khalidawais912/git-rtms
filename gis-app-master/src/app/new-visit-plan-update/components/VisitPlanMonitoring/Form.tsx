@@ -45,10 +45,9 @@ const Form = ({
             render={({ field }) => (
               <CustomSelect
                 {...field}
-                options={districtOptions} // must be in format { value, label }
+                options={districtOptions}
                 closeMenuOnSelect={true}
                 placeholder="Select"
-                // Convert between react-select and raw value
                 value={
                   districtOptions.find(
                     (opt) =>
@@ -92,20 +91,19 @@ const Form = ({
               <CustomSelect
                 {...field}
                 defaultValue={typeOptions[0]}
-                options={typeOptions} // must be in format { value, label }
+                options={typeOptions}
                 closeMenuOnSelect={true}
                 placeholder="Select"
                 isDisabled={true}
-                // Convert between react-select and raw value
                 value={
                   typeOptions.find(
                     (opt) => Number(opt.value) === Number(field.value ?? 0)
-                  ) || typeOptions[0] // ✅ fallback to first option
+                  ) || typeOptions[0]
                 }
                 onChangeSingle={(selectedOption) => {
                   field.onChange(
                     selectedOption ? Number(selectedOption.value) : 0
-                  ); // ✅ fallback 0
+                  );
                 }}
               />
             )}
@@ -123,10 +121,9 @@ const Form = ({
             render={({ field }) => (
               <CustomSelect
                 {...field}
-                options={userOptions} // must be in format { value, label }
+                options={userOptions}
                 closeMenuOnSelect={true}
                 placeholder="Select"
-                // Convert between react-select and raw value
                 value={
                   userOptions.find(
                     (opt) =>
@@ -170,7 +167,6 @@ const Form = ({
                 {...field}
                 value={field.value}
                 onChange={(date) => {
-                  // ✅ FIX: Store as local date string, not ISO
                   const localDateString = toLocalDateString(date);
                   field.onChange(localDateString);
                 }}
@@ -196,7 +192,6 @@ const Form = ({
                 {...field}
                 value={field.value ?? null}
                 onChange={(date) => {
-                  // ✅ FIX: Store as local date string, not ISO
                   const localDateString = toLocalDateString(date);
                   field.onChange(localDateString);
                 }}
@@ -220,10 +215,9 @@ const Form = ({
             render={({ field }) => (
               <CustomSelect
                 {...field}
-                options={driverOptions} // must be in format { value, label }
+                options={driverOptions}
                 closeMenuOnSelect={true}
                 placeholder="Select"
-                // Convert between react-select and raw value
                 value={
                   driverOptions.find((opt) => opt.value === String(field.value))
                     ? [
@@ -261,9 +255,8 @@ const Form = ({
               <CustomSelect
                 {...field}
                 closeMenuOnSelect={true}
-                options={vehicleOptions} // must be in format { value, label }
+                options={vehicleOptions}
                 placeholder="Select"
-                // Convert between react-select and raw value
                 value={
                   vehicleOptions.find(
                     (opt) =>

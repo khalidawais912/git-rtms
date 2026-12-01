@@ -21,7 +21,6 @@ import SoloCards from "./SoloCards";
 import StatTiles from "./StatTiles";
 import VisitsMap from "./VisitsMap";
 
-/** Monitoring Dashboard ("Bold Blue" design) */
 const MonitoringDashboard = () => {
   const dash = useMonitoringDashboard();
   const { data, role, roleKey, program, otherFilters } = dash;
@@ -47,7 +46,6 @@ const MonitoringDashboard = () => {
     />
   );
 
-  // DGME reports role: report review and the map only
   if (isDgmeReports) {
     return (
       <div className={`${styles.root} ${inter.className}`}>

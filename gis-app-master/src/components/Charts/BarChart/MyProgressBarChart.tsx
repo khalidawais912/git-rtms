@@ -23,13 +23,11 @@ interface Props {
   style?: MyStackBarChartStyle;
 }
 export interface StackBarSegmentStyle {
-  /** Must match dataKey in Bar */
   key: string;
 
   color?: string;
   gradient?: StackBarGradient;
 
-  /** Rounded corners per stack */
   radius?: [number, number, number, number];
 }
 
@@ -37,7 +35,6 @@ export interface MyStackBarChartStyle {
   height?: number;
   barSize?: number;
 
-  /** All stack segments */
   stacks: StackBarSegmentStyle[];
 
   grid?: {
@@ -76,7 +73,7 @@ const MyProgressBarChart = ({
   const normalizedData = data.map((d) => ({
     label: d.label,
     total: d.value2.value,
-    gain: Math.min(d.value1.value, d.value2.value), // safety
+    gain: Math.min(d.value1.value, d.value2.value),
   }));
 
   const leftMargin = calculateLeftMargin(
@@ -106,7 +103,6 @@ const MyProgressBarChart = ({
           left: leftMargin,
         }}
       >
-        {/* GRADIENTS */}
         <defs>
           {data.flatMap((row) =>
             [row.value1, row.value2]
@@ -127,7 +123,6 @@ const MyProgressBarChart = ({
           )}
         </defs>
 
-        {/* AXES */}
         <XAxis dataKey="label" scale="point" />
         <YAxis />
 
@@ -139,7 +134,7 @@ const MyProgressBarChart = ({
         <Bar
           dataKey="gain"
           radius={[20, 20, 20, 20]}
-          barSize={(style?.barSize ?? 26) - 6} // thinner = visible overlay
+          barSize={(style?.barSize ?? 26) - 6}
         >
           {data.map((row, index) => (
             <Cell
@@ -165,12 +160,12 @@ export const defaultStackBarChartStyle: MyStackBarChartStyle = {
 
   stacks: [
     {
-      key: "value1", // 👈 MUST match data
+      key: "value1",
       color: "#22C55E",
       radius: [20, 20, 0, 0],
     },
     {
-      key: "value2", // 👈 MUST match data
+      key: "value2",
       color: "#F59E0B",
       radius: [20, 20, 0, 0],
     },

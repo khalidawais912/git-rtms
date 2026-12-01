@@ -10,27 +10,22 @@ export const getFormattedDate = (
         const [first, second, third] = parts.map((part) => parseInt(part, 10));
 
         if (dateInput.match(/^\d{4}-\d{2}-\d{2}$/)) {
-          // yyyy-mm-dd
           date = new Date(first, second - 1, third);
         } else if (third > 31) {
-          // dd-mm-yyyy (year at the end)
           date = new Date(third, second - 1, first);
         } else {
-          // mm-dd-yyyy (month at the start)
           date = new Date(third, first - 1, second);
         }
       }
     }
   } else if (dateInput instanceof Date) {
-    // Use Date instance directly
     date = dateInput;
   }
 
   if (!date || isNaN(date.getTime())) {
-    return "Invalid Date"; // Handle invalid dates
+    return "Invalid Date";
   }
 
-  // Format the date as dd-MMM-yyyy
   const day = String(date.getDate()).padStart(2, "0");
   const month = date.toLocaleString("en-US", { month: "short" });
   const year = date.getFullYear();
@@ -95,10 +90,8 @@ export function formatHHLStringDate(inputDate: string): string {
     "Dec",
   ];
 
-  // Parse the input date string
   const [year, month, day] = inputDate.split("-");
 
-  // Format the date
   const formattedDate = `${parseInt(day)}-${
     months[parseInt(month) - 1]
   }-${year}`;
@@ -109,18 +102,16 @@ export function formatHHLStringDate(inputDate: string): string {
 import jsPDF from "jspdf";
 import autoTable, { CellInput, RowInput } from "jspdf-autotable";
 
-/** jspdf-autotable stores the last table's position on the document */
 type WithLastTable = jsPDF & { lastAutoTable: { finalY: number } };
 
 const renameMap: Record<string, string> = {
   id: "GS No.",
   fileGenrated: "REPORT GENERATED",
   visitStartDate: "DATE RANGE",
-  // Add other mappings as needed
 };
 
 export const formatKeyName = (key: string): string => {
-  return renameMap[key] || key.replace(/([A-Z])/g, " $1").toUpperCase(); // Default formatting
+  return renameMap[key] || key.replace(/([A-Z])/g, " $1").toUpperCase();
 };
 
 export const exportToPDF = (
@@ -130,43 +121,40 @@ export const exportToPDF = (
   label: string,
 ) => {
   const doc = new jsPDF("landscape");
-  doc.setFont("helvetica", "bold"); // Set font to bold
-  doc.setFontSize(16); // Set font size for the heading
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(16);
   const titleText = label;
   const pageWidth = doc.internal.pageSize.width;
   const textWidth = doc.getTextWidth(titleText);
   const xPosition = (pageWidth - textWidth) / 2;
-  doc.text(titleText, xPosition, 10); // Centered title at the top of the page
+  doc.text(titleText, xPosition, 10);
 
-  // Reset font style for the rest of the content
-  doc.setFont("helvetica", "normal"); // Change font back to normal for other text
-  doc.setFontSize(10); // Set a smaller font size for the rest of the content
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(10);
 
-  // Add table to PDF using autoTable plugin
   doc.autoTable({
     columns,
     body: tableRows as RowInput[],
-    theme: "grid", // Options: 'grid', 'plain', or 'striped'
+    theme: "grid",
 
     headStyles: {
-      fillColor: [12, 140, 233], // Darker background color
-      fontSize: 10, // Smaller text size
-      fontStyle: "bold", // Bold text
-      halign: "center", // Center the text horizontally
+      fillColor: [12, 140, 233],
+      fontSize: 10,
+      fontStyle: "bold",
+      halign: "center",
       valign: "middle",
 
-      textColor: [255, 255, 255], // Optional: White text for contrast
-      lineWidth: 0.2, // Border width for header cells
-      lineColor: [255, 255, 255], // Border color as RGB
+      textColor: [255, 255, 255],
+      lineWidth: 0.2,
+      lineColor: [255, 255, 255],
     },
     styles: {
       fontSize: 8,
-      halign: "left", // Horizontal text alignment: 'left', 'center', 'right'
-      valign: "middle", // Adjust table body font size if needed
+      halign: "left",
+      valign: "middle",
     },
   });
 
-  // Save the PDF
   doc.save(`${label}.pdf`);
 };
 
@@ -177,35 +165,31 @@ export const exportToPDFNew = (
   label: string,
 ) => {
   const doc = new jsPDF("landscape");
-  doc.setFont("helvetica", "bold"); // Set font to bold
-  doc.setFontSize(16); // Set font size for the heading
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(16);
   const titleText = `${label}`;
   const pageWidth = doc.internal.pageSize.width;
-  const margin = 20; // side margin
+  const margin = 20;
   const wrappedTitle = doc.splitTextToSize(titleText, pageWidth - margin * 2);
 
-  // Center each line of the wrapped title
   wrappedTitle.forEach((line: string, i: number) => {
     const textWidth = doc.getTextWidth(line);
     const xPosition = (pageWidth - textWidth) / 2;
     doc.text(line, xPosition, 15 + i * 8);
   });
 
-  // Reset font style for the rest of the content
-  doc.setFont("helvetica", "normal"); // Change font back to normal for other text
-  doc.setFontSize(16); // Set a smaller font size for the rest of the content
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(16);
 
-  // Add table to PDF using autoTable plugin
   doc.autoTable({
     columns,
     body: tableRows as RowInput[],
-    theme: "grid", // grid gives bordered cells like Bootstrap table
+    theme: "grid",
     startY: 25 + (wrappedTitle.length - 1) * 8,
 
-    // Header style (like .table thead-dark or .table-primary)
     headStyles: {
-      fillColor: [12, 140, 233], // Bootstrap primary blue
-      textColor: [255, 255, 255], // White text
+      fillColor: [12, 140, 233],
+      textColor: [255, 255, 255],
       fontSize: 10,
       fontStyle: "bold",
       halign: "center",
@@ -214,22 +198,19 @@ export const exportToPDFNew = (
       lineColor: [200, 200, 200],
     },
 
-    // Body cell styles (like .table-bordered .table-striped)
     styles: {
       fontSize: 9,
-      cellPadding: 3, // like Bootstrap padding
+      cellPadding: 3,
       halign: "left",
       valign: "middle",
       lineWidth: 0.5,
-      lineColor: [220, 220, 220], // light border like Bootstrap
+      lineColor: [220, 220, 220],
     },
 
-    // Alternate row colors (striped)
     alternateRowStyles: {
-      fillColor: [245, 245, 245], // light gray for stripes
+      fillColor: [245, 245, 245],
     },
 
-    // Optional: footer styling if needed
     footStyles: {
       fillColor: [230, 230, 230],
       textColor: [0, 0, 0],
@@ -238,25 +219,19 @@ export const exportToPDFNew = (
 
   });
 
-  // Save the PDF
   doc.save(`${label}.pdf`);
 };
 
 export const addDayToFormattedDate = (formattedDate: string): string => {
-  // Parse the input formatted date
   const [day, month, year] = formattedDate.split("-");
   const dateString = `${month}-${day}-${year}`;
 
-  // Create a Date object
   const date = new Date(dateString);
 
-  // Get the weekday name
   const weekday = date.toLocaleDateString("en-GB", { weekday: "short" });
 
-  // Get the month name
   const monthName = date.toLocaleDateString("en-GB", { month: "short" });
 
-  // Construct and return the final string
   return `${weekday}-${day}-${monthName}-${year}`;
 };
 
@@ -265,14 +240,14 @@ export const getTimeLeft = (deadline: string): string => {
   const targetDate = new Date(deadline);
   const diffInMs = targetDate.getTime() - now.getTime();
 
-  const isDelayed = diffInMs < 0; // Check if the deadline has passed
+  const isDelayed = diffInMs < 0;
   const absDiffInMs = Math.abs(diffInMs);
 
   const minutes = Math.floor(absDiffInMs / (1000 * 60));
   const hours = Math.floor(absDiffInMs / (1000 * 60 * 60));
   const days = Math.floor(absDiffInMs / (1000 * 60 * 60 * 24));
-  const months = Math.floor(days / 30); // Approximation for months
-  const years = Math.floor(days / 365); // Approximation for years
+  const months = Math.floor(days / 30);
+  const years = Math.floor(days / 365);
 
   if (years > 0) {
     return `${years} ${years === 1 ? "Year" : "Years"} ${
@@ -302,18 +277,14 @@ export const getTimeLeft = (deadline: string): string => {
   return "No Delay or Time Left";
 };
 
-// Utility function to calculate "x days ago"
 export const getDaysAgo = (targetDate: string) => {
   const today = new Date();
   const givenDate = new Date(targetDate);
 
-  // Calculate the difference in milliseconds
   const differenceInTime = today.getTime() - givenDate.getTime();
 
-  // Convert milliseconds to days
   const differenceInDays = Math.floor(differenceInTime / (1000 * 60 * 60 * 24));
 
-  // Return a formatted string
   if (differenceInDays === 0) {
     return "Today";
   } else if (differenceInDays === 1) {
@@ -342,13 +313,6 @@ export const getTimeAgo = (targetDate: string) => {
   return `${days} days ago`;
 };
 
-/**
- * Formats a number by placing commas as thousands separators.
- *
- * @param amount - The number to be formatted.
- * @param decimals - Number of decimal places to retain (default is 2).
- * @returns The formatted amount as a string.
- */
 export function formatAmountWithCommas(
   amount: number,
   decimals: number = 3,
@@ -357,16 +321,12 @@ export function formatAmountWithCommas(
     throw new Error("Invalid amount. Please provide a valid number.");
   }
 
-  // Convert the number to a fixed decimal string
   const fixedAmount = amount?.toFixed(decimals);
 
-  // Split into integer and decimal parts
   const [integerPart, decimalPart] = fixedAmount?.split(".");
 
-  // Add commas to the integer part
   const formattedInteger = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
-  // Return the formatted amount with decimals
   return decimalPart ? `${formattedInteger}.${decimalPart}` : formattedInteger;
 }
 
@@ -377,7 +337,7 @@ export const renderTinyMCEData = (info?: string | null) => {
   return null;
 };
 export const triggerEscapeKeyPress = () => {
-  if (typeof window === "undefined") return; // Prevents SSR crash
+  if (typeof window === "undefined") return;
   const escapeEvent = new KeyboardEvent("keydown", {
     key: "Escape",
     keyCode: 27,
@@ -397,7 +357,6 @@ import * as XLSX from "xlsx";
 import { OptionType } from "@/components/types";
 import { PdfColumn } from "./types";
 
-/** One row of the report analysis; groups and sub-groups are nested rows */
 interface ReportAnalysisRow {
   rowLabels: string;
   groups?: ReportAnalysisRow[];
@@ -409,7 +368,6 @@ export const downloadReportAnalysisToExcel = (
   data: Record<string, ReportAnalysisRow[]>,
   filename: string = "Report.xlsx",
 ) => {
-  // Flatten the data into rows
   const flattenData = (items: ReportAnalysisRow[], parentLabels: string[] = []) => {
     const rows: Record<string, unknown>[] = [];
     items.forEach((item) => {
@@ -432,20 +390,17 @@ export const downloadReportAnalysisToExcel = (
     return rows;
   };
 
-  // Generate worksheet for each dataset
   const sheets: { [key: string]: XLSX.WorkSheet } = {};
   for (const [sheetName, dataset] of Object.entries(data)) {
     const flattened = flattenData(dataset);
     sheets[sheetName] = XLSX.utils.json_to_sheet(flattened);
   }
 
-  // Create workbook and add sheets
   const workbook = XLSX.utils.book_new();
   Object.entries(sheets).forEach(([sheetName, worksheet]) => {
     XLSX.utils.book_append_sheet(workbook, worksheet, sheetName);
   });
 
-  // Write workbook to file
   XLSX.writeFile(workbook, filename);
 };
 
@@ -470,17 +425,9 @@ export const displayStatusText = (statusId: number) => {
                 ? "ISSUED"
                 : "";
 };
-/**
- * Converts a hex color code to an RGBA string.
- * @param hex - The hex color code (e.g., "#ff0000" or "ff0000").
- * @param alpha - The alpha value (between 0 and 1). Defaults to 1.
- * @returns A string in the form "rgba(r, g, b, a)"
- */
 export function hexToRgba(hex: string, alpha: number = 1): string {
-  // Remove # if present
   hex = hex.replace(/^#/, "");
 
-  // Handle shorthand hex (e.g., "f00")
   if (hex.length === 3) {
     hex = hex
       .split("")
@@ -580,18 +527,11 @@ export const allPagesPath = [
   "/pc-iv-referback-review/:path",
 ];
 
-// for new-visit-plan starts
-
-/**
- * Converts a date to local date string (YYYY-MM-DD) without timezone offset
- * This prevents the "day behind" issue when copying dates
- */
 export const toLocalDateString = (date: Date | string | null): string => {
   if (!date) return "";
 
   const d = date instanceof Date ? date : new Date(date);
 
-  // Check if date is valid
   if (isNaN(d.getTime())) return "";
 
   const year = d.getFullYear();
@@ -601,22 +541,14 @@ export const toLocalDateString = (date: Date | string | null): string => {
   return `${year}-${month}-${day}`;
 };
 
-/**
- * Creates a Date object from YYYY-MM-DD string at local midnight
- * Prevents timezone conversion issues
- */
 export const fromLocalDateString = (dateString: string): Date | null => {
   if (!dateString || !isValidDate(dateString)) return null;
 
   const [year, month, day] = dateString.split("-").map(Number);
 
-  // Create date at local midnight (not UTC midnight)
   return new Date(year, month - 1, day, 0, 0, 0, 0);
 };
 
-/**
- * Converts ISO string to local date string
- */
 export const isoToLocalDateString = (isoString: string): string => {
   if (!isoString) return "";
 
@@ -624,13 +556,9 @@ export const isoToLocalDateString = (isoString: string): string => {
   return toLocalDateString(date);
 };
 
-/**
- * Enhanced date validation
- */
 export const isValidDate = (dateString: string): boolean => {
   if (!dateString) return false;
 
-  // Check format YYYY-MM-DD
   const regex = /^\d{4}-\d{2}-\d{2}$/;
   if (!regex.test(dateString)) return false;
 
@@ -694,7 +622,6 @@ export const exportDataToPDFNEW = (
 
   let currentY = 25;
 
-  // Patient Details
   if (beforeTable) {
     autoTable(doc, {
       startY: currentY,
@@ -712,7 +639,6 @@ export const exportDataToPDFNEW = (
     currentY = (doc as WithLastTable).lastAutoTable.finalY + 10;
   }
 
-  // Main Table
   autoTable(doc, {
     startY: currentY,
     head: [headers],
@@ -731,7 +657,6 @@ export const exportDataToPDFNEW = (
 
   currentY = (doc as WithLastTable).lastAutoTable.finalY + 10;
 
-  // Summary Table
   if (afterTable) {
     autoTable(doc, {
       startY: currentY,
@@ -796,12 +721,6 @@ export const getCpiStatus = (cpi: number) => {
   };
 };
 
-/**
- * URL of a file the backend stored. Paths come back in more than one form
- * ("/upload/x.png", "UserImages\TD\132\x.png"), so slashes are fixed and a
- * leading "/" added; full URLs are returned as they are. User pictures are
- * served under /upload even when the path leaves it out.
- */
 export const backendFileUrl = (path?: string | null) => {
   if (!path) return "";
   if (/^https?:\/\//i.test(path)) return path;

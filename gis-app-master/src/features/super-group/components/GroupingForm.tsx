@@ -22,7 +22,7 @@ interface Props {
 
 const GroupingForm = ({ id, options, dashboardType, superGroups }: Props) => {
   const [selectedOptions, setSelectedOptions] = useState<Option[]>([]);
-  const modalId = `groupModal-${id}`; // Unique modal ID
+  const modalId = `groupModal-${id}`;
   const [refresh, setRefresh] = useState(false);
   const [show, setShow] = useState(false);
   const handleShow = async () => {
@@ -42,23 +42,20 @@ const GroupingForm = ({ id, options, dashboardType, superGroups }: Props) => {
       );
 
       if (matchedSuperGroup) {
-        // Get the list of group IDs from groupsList in the superGroup
         const selectedGroupIds = matchedSuperGroup.groupsList.map(
           (group) => group.id
         );
 
-        // Match these group IDs with available options to pre-select them
         const preSelectedOptions = options.filter((option) =>
           selectedGroupIds.includes(option.id)
         );
-        setSelectedOptions(preSelectedOptions); // Set the selected groups as objects
+        setSelectedOptions(preSelectedOptions);
       }
     } catch (error) {
       console.error("Error fetching selected groups:", error);
     }
   };
 
-  // Fetch previously selected groups
   const onIdChange = useEffectEvent(() => {
     fetchSelectedOptions(superGroups);
   });
@@ -67,7 +64,6 @@ const GroupingForm = ({ id, options, dashboardType, superGroups }: Props) => {
   const handleSelectGroup = (
     newValue: MultiValue<{ value: string; label: string }>
   ) => {
-    // Map selected groups to the original format (GroupOption)
     const selectedOptions = newValue
       ? newValue.map((option) => ({
           id: Number(option.value),
@@ -80,7 +76,6 @@ const GroupingForm = ({ id, options, dashboardType, superGroups }: Props) => {
 
 
 
-  // Handle form submission
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const optionIds = selectedOptions.map((group) => group.id);
@@ -100,13 +95,11 @@ const GroupingForm = ({ id, options, dashboardType, superGroups }: Props) => {
     }
   };
 
-  // Prepare options for react-select in {value, label} format
   const availableOptions: OptionType[] = options.map((group) => ({
     value: group.id.toString(),
     label: group.name,
   }));
 
-  // Prepare selected values for react-select in {value, label} format
   const selectedValues: OptionType[] = selectedOptions.map((group) => ({
     value: group.id.toString(),
     label: group.name,
@@ -148,9 +141,9 @@ const GroupingForm = ({ id, options, dashboardType, superGroups }: Props) => {
                   <CustomSelect
                     id="groupSelect"
                     isMulti
-                    options={availableOptions} // Correctly mapped options
-                    value={selectedValues} // Correctly mapped selected values
-                    onChangeMulti={handleSelectGroup} // Correct handler
+                    options={availableOptions}
+                    value={selectedValues}
+                    onChangeMulti={handleSelectGroup}
                     closeMenuOnSelect={false}
                     placeholder="Choose Attribute Groups..."
                   />

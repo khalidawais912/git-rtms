@@ -142,24 +142,21 @@ const Form = ({ method, id, setRefresh }: Props) => {
         setValue("department.email", itemData.department.email);
         setValue("department.phoneNumber", itemData.department.phoneNumber);
 
-        // Reverse map: string fieldName → numeric key
         const reverseFiledList: Record<string, string> = {};
         Object.entries(filedList).forEach(([key, value]) => {
           reverseFiledList[value] = key;
         });
 
         if (itemData.departmentRights && itemData.departmentRights.length > 0) {
-          // Replace with numeric key instead of string label
           const updatedRights = itemData.departmentRights.map((item) => ({
             ...item,
-            fieldName: reverseFiledList[item.fieldName] || "", // convert to number key
+            fieldName: reverseFiledList[item.fieldName] || "",
           }));
 
           replace(updatedRights);
 
-          // Fetch options for each field
           updatedRights.forEach((item, index) => {
-            const fieldNameId = Number(item.fieldName); // Make sure it's numeric
+            const fieldNameId = Number(item.fieldName);
             if (fieldNameId) {
               getDataAgainstFiled(fieldNameId, index);
             }
@@ -175,7 +172,7 @@ const Form = ({ method, id, setRefresh }: Props) => {
   const onSubmit = async (formData: DepartmentWithRights) => {
 
     const modifiedFormData = {
-      ...formData, // your form data
+      ...formData,
       departmentRights: formData.departmentRights?.map((right) => ({
         ...right,
         fieldName:
@@ -326,7 +323,6 @@ const Form = ({ method, id, setRefresh }: Props) => {
                   </div>
                   <hr />
 
-                  {/* Rights Fields */}
                   {fields?.map((field, index) => (
                     <div className="row mb-2 m-0" key={field.id}>
                       <div className="col-md-6 ps-0">
@@ -375,7 +371,6 @@ const Form = ({ method, id, setRefresh }: Props) => {
                                   return;
                                 }
 
-                                // Fetch new options if a valid field is selected
                                 getDataAgainstFiled(selectedId, index);
                               }}
                             />
@@ -401,7 +396,6 @@ const Form = ({ method, id, setRefresh }: Props) => {
                               closeMenuOnSelect={false}
                               options={fieldValueOptionsMap[index] || []}
                               onChangeMulti={(selectedOptions) => {
-                                // Store as comma-separated string or JSON depending on backend
                                 field.onChange(
                                   selectedOptions
                                     .map((opt) => opt.value)
@@ -427,12 +421,10 @@ const Form = ({ method, id, setRefresh }: Props) => {
                     </div>
                   ))}
 
-                  {/* Centralized Remove Buttons */}
                   {fields.length > 0 && (
                     <div className="row mt-2 m-0">
                       <div className="col ps-0">
                         {fields.map((field, index) => {
-                          // Get current fieldName value from form state
                           const selectedFieldNameId = watch(
                             `departmentRights.${index}.fieldName`,
                           );
@@ -447,7 +439,6 @@ const Form = ({ method, id, setRefresh }: Props) => {
                               className="me-2 mb-2 btn rounded-pill btn-outline-danger fs13px"
                               onClick={() => remove(index)}
                             >
-                              {/* Remove Right #{index + 1} */}
                               {selectedFieldNameLabel} <RxCross2 />
                             </Button>
                           );

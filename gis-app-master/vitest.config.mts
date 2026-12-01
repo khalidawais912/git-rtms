@@ -11,7 +11,6 @@ export default defineConfig({
     alias: [
       { find: /^@\/public\/(.*)$/, replacement: r("public/$1") },
       { find: /^@\/(.*)$/, replacement: r("src/$1") },
-      // next/font only works inside the Next.js compiler
       { find: /^next\/font\/(google|local)$/, replacement: r("src/test/mocks/next-font.ts") },
     ],
   },

@@ -3,7 +3,6 @@
   transition: all 0.3s ease-in-out;
 }
 
-/* ───────── Top bar · RTMES "Bold Blue" design ───────── */
 .topbar {
   --tb-950: #0e2142; --tb-900: #133461; --tb-800: #184686; --tb-700: #1f58a8; --tb-600: #2d66b4;
   --gold: #c9a54c;
@@ -14,7 +13,6 @@
   color: #fff;
   box-shadow: 0 4px 16px rgba(10, 25, 45, .18);
 }
-/* Evaluation: vivid azure */
 .topbarEval { --tb-950: #04263f; --tb-900: #063a5f; --tb-800: #085a99; --tb-700: #0b74c2; --tb-600: #137dcc; }
 
 .inner { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 28px; }
@@ -24,7 +22,6 @@
 .brandLogo { width: 54px; height: 54px; border-radius: 50%; background: #fff; display: grid; place-items: center; flex: none; box-shadow: 0 0 0 3px rgba(255,255,255,.18); }
 .brandLogo img { width: 46px; height: 46px; }
 .brandTitle { font-size: 22px; font-weight: 800; letter-spacing: .3px; line-height: 1.15; display: flex; align-items: baseline; gap: 10px; }
-/* "GIS · AI" under RTMES */
 .brandText { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
 .brandTags { display: inline-flex; border: 1px solid var(--gold); border-radius: 6px; overflow: hidden; font-size: 10.5px; font-weight: 800; letter-spacing: .6px; line-height: 1; }
 .brandTags > span { display: inline-flex; align-items: center; gap: 4px; padding: 3px 7px; }
@@ -57,7 +54,6 @@
   background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); color: #fff !important;
 }
 .iconBtn:hover { background: rgba(255,255,255,.2); }
-/* Video tutorials: the YouTube mark in red on a white button */
 .youtube, .youtube:hover { background: #fff; border-color: #fff; }
 .youtube:hover { box-shadow: 0 0 0 3px rgba(255,255,255,.3); }
 .youtubeIcon { width: 28px; height: 28px; flex: none; }
@@ -66,7 +62,6 @@
   color: #fff; font-size: 11.5px; font-weight: 800; display: grid; place-items: center; border: 2px solid var(--tb-800);
 }
 
-/* User menu trigger */
 .user {
   display: flex; align-items: center; gap: 10px; padding: 5px 12px 5px 5px; background: rgba(255,255,255,.12);
   border: 1px solid rgba(255,255,255,.22); border-radius: 14px; color: #fff; position: relative; cursor: pointer;

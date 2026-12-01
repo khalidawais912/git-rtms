@@ -27,19 +27,15 @@ const AssignProjectPartTwoBarChartTile = ({
 
   const color = "rgba(117, 117, 117, 0.15)";
 
-  // We convert total into two stacked parts:
-  // gain + remaining = total
-
-  // Now stacking works correctly.
 
   const myChartData: MyStackBarChartType[] = data.map((item, i) => ({
     label: item.officerName,
     value1: {
-      value: item.completedCount, //gain
+      value: item.completedCount,
       gradient: getBlueGradientColor(`owv-gradient-color-${i}`),
     },
     value2: {
-      value: item.scheduledCount, // total === remaining
+      value: item.scheduledCount,
       color,
     },
   }));
@@ -50,13 +46,13 @@ const AssignProjectPartTwoBarChartTile = ({
 
     stacks: [
       {
-        key: "value1", // 👈 MUST match data
+        key: "value1",
         color: "#22C55E",
         name: "Completed",
         radius: [0, 0, 20, 20],
       },
       {
-        key: "value2", // 👈 MUST match data
+        key: "value2",
         color: "#F59E0B",
         name: "Scheduled",
         radius: [20, 20, 0, 0],
@@ -93,13 +89,13 @@ const AssignProjectPartTwoBarChartTile = ({
 
     stacks: [
       {
-        key: "value1", // 👈 MUST match data
+        key: "value1",
         name: "Completed",
         color: "#22C55E",
         radius: [0, 0, 20, 20],
       },
       {
-        key: "value2", // 👈 MUST match data
+        key: "value2",
         color: "#F59E0B",
         name: "Scheduled",
         radius: [20, 20, 0, 0],

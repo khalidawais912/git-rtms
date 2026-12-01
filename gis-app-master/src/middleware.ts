@@ -7,11 +7,6 @@ const isDev = process.env.NODE_ENV === "development";
 const redirectTo = (path: string, request: NextRequest) =>
   NextResponse.redirect(new URL(path, request.url));
 
-/**
- * Reads the "rights" cookie (a JSON array of right names).
- * Returns null if it is not a valid array, so the user is sent back to login.
- * Empty names are dropped: with startsWith matching, "" would allow every page.
- */
 const parseRights = (value: string | undefined): string[] | null => {
   if (!value) return [];
   try {
@@ -25,8 +20,6 @@ const parseRights = (value: string | undefined): string[] | null => {
   }
 };
 
-// Page protection only: the cookies can be edited in the browser,
-// so the backend must still check the token and rights on every API call.
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
@@ -35,14 +28,12 @@ export function middleware(request: NextRequest) {
   const rights = parseRights(request.cookies.get("rights")?.value);
   if (!rights) return redirectTo(LOGIN_PATH, request);
 
-  // A right also allows every page whose path starts with it ("projects" → "/projects-live-view").
   const requiredRight = pathname.slice(1);
   if (rights.some((right) => requiredRight.startsWith(right))) {
     return NextResponse.next();
   }
 
   const fallbackPath = rights.length ? `/${rights[0]}` : NOT_AUTHORIZED_PATH;
-  // Never redirect a page to itself.
   if (pathname === fallbackPath) return NextResponse.next();
 
   if (isDev) {

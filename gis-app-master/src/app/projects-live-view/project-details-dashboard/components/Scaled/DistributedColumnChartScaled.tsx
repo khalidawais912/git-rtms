@@ -54,12 +54,10 @@ const DistributedColumnChartScaled = ({
           (attribute) => attribute.label.toLowerCase() === "pc-i cost",
         )?.values[0]?.value;
 
-      // Convert values to numbers
       const allocationValue = parseFloat(allocation || "0");
       const releasesValue = parseFloat(releases || "0");
       const utilizationValue = parseFloat(utilization || "0");
 
-      // Calculate percentages
       const allocationPercentage =
         Number(accumulativePC1Cost) !== 0
           ? (allocationValue / Number(accumulativePC1Cost)) * 100
@@ -71,14 +69,12 @@ const DistributedColumnChartScaled = ({
       const utilizationPercentage =
         releasesValue !== 0 ? (utilizationValue / releasesValue) * 100 : 0;
 
-      // Create an array of percentages
       const percentages = [
         ``,
         `${Math.round(allocationPercentage)}`,
         `${Math.round(releasesPercentage)}`,
         `${Math.round(utilizationPercentage)}`,
       ];
-      // Set the percentages in state
       setCalculatedData(percentages);
     }
 
@@ -150,10 +146,7 @@ const DistributedColumnChartScaled = ({
           categories,
         },
 
-        // 2. Y-AXIS: Now holds the text label styling (for the vertical axis)
         yaxis: {
-          // **DO NOT put categories here** - it causes the TypeScript error.
-          // Categories are implicitly applied to the Y-axis when horizontal: true.
           show: true,
           labels: {
             style: {
@@ -163,8 +156,7 @@ const DistributedColumnChartScaled = ({
           },
         },
         dataLabels: {
-          // You may need to adjust the positioning for horizontal bars
-          offsetX: 30, // Adjust this value (e.g., from offsetY to offsetX)
+          offsetX: 30,
           enabled: true,
           formatter: (value, opts) => {
             const index = opts.dataPointIndex;
@@ -204,7 +196,6 @@ const DistributedColumnChartScaled = ({
 
       chart.render();
 
-      // Cleanup the chart on unmount
       return () => {
         chart.destroy();
       };
@@ -238,9 +229,9 @@ const DistributedColumnChartScaled = ({
           <div
             className="position-absolute d-flex flex-wrap justify-content-between w-100"
             style={{
-              bottom: "-10px", // Move it *below* the chart container slightly
+              bottom: "-10px",
               left: 0,
-              padding: "0px 0px 10px 0px", // Add a little horizontal padding for edges
+              padding: "0px 0px 10px 0px",
             }}
           >
             <span

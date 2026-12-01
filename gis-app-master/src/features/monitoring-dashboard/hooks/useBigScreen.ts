@@ -1,10 +1,6 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 
-/**
- * Projector / TV mode: larger text and the browser goes full screen.
- * Leaving full screen (Esc) also turns the mode off.
- */
 export const useBigScreen = () => {
   const [bigScreen, setBigScreen] = useState(false);
 
@@ -23,7 +19,6 @@ export const useBigScreen = () => {
       if (on && !document.fullscreenElement) await document.documentElement.requestFullscreen();
       if (!on && document.fullscreenElement) await document.exitFullscreen();
     } catch {
-      // Full screen can be blocked by the browser; the larger text still applies
     }
   }, [bigScreen]);
 

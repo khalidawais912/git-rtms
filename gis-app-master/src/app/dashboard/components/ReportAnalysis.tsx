@@ -58,11 +58,11 @@ const ReportAnalysis = () => {
     }
   };
 
-  const fetchedIds = new Set(); // Tracks already fetched visitId-userId combinations
+  const fetchedIds = new Set();
 
   const onFilteredDataChange = useEffectEvent(() => {
     if (filteredData) {
-      const fetchPromises = []; // Collect promises for batching
+      const fetchPromises = [];
       for (let i = 0; i < filteredData.length; i++) {
         const userId = users.find(
           (user) => user.fullName === filteredData[i].userName,
@@ -72,7 +72,7 @@ const ReportAnalysis = () => {
         if (userId && visitId) {
           const fetchKey = `${userId}-${visitId}`;
           if (!fetchedIds.has(fetchKey)) {
-            fetchedIds.add(fetchKey); // Mark this combination as fetched
+            fetchedIds.add(fetchKey);
             fetchPromises.push(
               fetchRecordingData({
                 userId,
@@ -81,14 +81,13 @@ const ReportAnalysis = () => {
               }),
             );
           } else {
-            fetchPromises.push(Promise.resolve(null)); // Maintain alignment
+            fetchPromises.push(Promise.resolve(null));
           }
         } else {
-          fetchPromises.push(Promise.resolve(null)); // Maintain alignment
+          fetchPromises.push(Promise.resolve(null));
         }
       }
 
-      // Batch update state after all API calls resolve
       Promise.all(fetchPromises)
         .then((results) => {
           const placeholder: StaffTracking = {
@@ -124,7 +123,7 @@ const ReportAnalysis = () => {
             endAddressLong: "",
           };
 
-          const alignedResults = results.map((item) => item ?? placeholder); // Replace null/undefined with a valid placeholder
+          const alignedResults = results.map((item) => item ?? placeholder);
           setRecordingData([...alignedResults]);
         })
         .catch((err) => console.error("Error fetching recording data:", err));
@@ -204,8 +203,6 @@ const ReportAnalysis = () => {
       }
 
       setLatLngsOfVisits(newLatLngs);
-       // For debugging
-       // Debugging the input data
     }, 20000);
   }, [recordingData]);
 
@@ -237,11 +234,11 @@ const ReportAnalysis = () => {
     startLng: number,
     endLat: number,
     endLng: number,
-    averageSpeed: number = 50, // Average speed in km/h
+    averageSpeed: number = 50,
   ): string {
     const toRadians = (degrees: number) => (degrees * Math.PI) / 180;
 
-    const earthRadiusKm = 6371; // Earth's radius in km
+    const earthRadiusKm = 6371;
     const dLat = toRadians(endLat - startLat);
     const dLng = toRadians(endLng - startLng);
 
@@ -254,17 +251,16 @@ const ReportAnalysis = () => {
 
     const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 
-    const distance = earthRadiusKm * c; // Distance in km
-    const time = distance / averageSpeed; // Time in hours
+    const distance = earthRadiusKm * c;
+    const time = distance / averageSpeed;
 
-    // Convert time to hours and minutes
     const hours = Math.floor(time);
     const minutes = Math.round((time - hours) * 60);
 
     if (hours > 0) {
-      return `${hours} h ${minutes} mins`; // Return travel time as a string
+      return `${hours} h ${minutes} mins`;
     } else {
-      return `${minutes} mins`; // Return travel time as a string
+      return `${minutes} mins`;
     }
   }
 
@@ -283,7 +279,7 @@ const ReportAnalysis = () => {
   };
 
   const formatMinutesToReadableTime = (minutes: number): string => {
-    const absMinutes = Math.abs(minutes); // Handle negative durations
+    const absMinutes = Math.abs(minutes);
     const hours = Math.floor(absMinutes / 60);
     const remainingMinutes = absMinutes % 60;
 
@@ -293,7 +289,6 @@ const ReportAnalysis = () => {
         ? `${remainingMinutes} min${remainingMinutes > 1 ? "s" : ""}`
         : "";
 
-    // Combine non-empty parts
     return [hourString, minuteString].filter(Boolean).join(", ");
   };
 
@@ -314,7 +309,6 @@ const ReportAnalysis = () => {
 
 
   const exportTimeSpentonProjectSiteToExcel = () => {
-    // Prepare data for export
     if (projectsData) {
       const data = projectsData.map((project, i) => {
         const visitData = latLngsOfVisits.find(
@@ -362,14 +356,11 @@ const ReportAnalysis = () => {
         };
       });
 
-      // Create a worksheet from the data
       const worksheet = XLSX.utils.json_to_sheet(data);
 
-      // Create a workbook
       const workbook = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(workbook, worksheet, "TableData");
 
-      // Write the workbook to a file
       XLSX.writeFile(workbook, "Time Spent on Project Site.xlsx");
     }
   };

@@ -1,4 +1,3 @@
-// components/DistributedColumnChart.tsx
 import { ApexOptions } from "apexcharts";
 import dynamic from "next/dynamic";
 import Image from "next/image";
@@ -6,7 +5,6 @@ import { useState } from "react";
 import blueCircle from "@/public/icons/blueCircle.svg";
 import greenCircle from "@/public/icons/greenCircle.svg";
 
-// Dynamically import the ApexChart component
 const ApexChart = dynamic(() => import("react-apexcharts"), { ssr: false });
 
 const DistributedColumnChart = () => {
@@ -15,7 +13,6 @@ const DistributedColumnChart = () => {
   const greenDarkColor = "#36F097";
   const greenLightColor = "#36F09733";
 
-  // Chart options and data
   const [chartData] = useState({
     series: [
       {
@@ -28,7 +25,7 @@ const DistributedColumnChart = () => {
         type: "bar",
         height: 350,
         toolbar: {
-          show: false, // Disable the toolbar, which includes the download button
+          show: false,
         },
       },
       plotOptions: {
@@ -44,10 +41,10 @@ const DistributedColumnChart = () => {
         },
       },
       fill: {
-        type: "gradient", // Specify gradient type for fill
+        type: "gradient",
         gradient: {
           shade: "light",
-          type: "horizontal", // Gradient direction
+          type: "horizontal",
           shadeIntensity: 0.25,
           gradientToColors: [
             blueDarkColor,
@@ -56,7 +53,7 @@ const DistributedColumnChart = () => {
             blueDarkColor,
             blueDarkColor,
             greenDarkColor,
-          ], // End gradient colors
+          ],
           inverseColors: false,
           opacityFrom: 1,
           opacityTo: 1,
@@ -72,12 +69,12 @@ const DistributedColumnChart = () => {
         greenLightColor,
       ],
       grid: {
-        show: false, // Hide grid lines
+        show: false,
         padding: {
           left: 0,
           right: 0,
           top: 0,
-          bottom: 0, // Adjust padding if needed
+          bottom: 0,
         },
       },
       dataLabels: {

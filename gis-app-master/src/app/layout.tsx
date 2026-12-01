@@ -16,7 +16,7 @@ import "./globals.css";
 const plusJakartaSans = localFont({
   src: "../../public/fonts/PlusJakartaSans-VariableFont_wght.ttf",
   variable: "--font-plus-jakarta-sans",
-  weight: "100 900", // full variable weight range
+  weight: "100 900",
   style: "normal",
 });
 

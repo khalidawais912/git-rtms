@@ -20,7 +20,6 @@ import { exportToExcelNewOne } from "@/utils/exportToExcel";
 
 const TITLE = "Mark to Evaluation Projects";
 
-/** The table's columns, for the PDF and Excel downloads */
 const EXPORT_COLUMNS = [
   { header: "ID", dataKey: "id" },
   { header: "Project ID", dataKey: "projectId" },
@@ -73,11 +72,9 @@ const MarkToProjects = ({ role }: Props) => {
         });
         setData(response.data.data);
       } catch (error) {
-        // Ignore errors triggered by intentional controller.abort()
         if (axios.isCancel(error)) {
           return;
         }
-        // Handle actual network or API errors here
         console.error("Failed to fetch projects:", error);
       }
     };
@@ -144,7 +141,6 @@ const MarkToProjects = ({ role }: Props) => {
             </div>
           </div>
         </div>
-        {/* Leaves room for the modal's close button on the right */}
         {!!data?.length && (
           <div className="col-auto p-0" style={{ marginRight: 48 }}>
             <DownloadDropDown
@@ -188,7 +184,6 @@ const MarkToProjects = ({ role }: Props) => {
                 <TableData>{d.id}</TableData>
                 <TableData>{d.projectId}</TableData>
                 <TableData>{d.projectName}</TableData>
-                {/* createdAt: when the project was marked to evaluation */}
                 <TableData className="text-nowrap">{d.createdAt ? dateTime(d.createdAt) : "–"}</TableData>
                 <TableData>{d.pciCost}</TableData>
                 <TableData>{d.utilization}</TableData>

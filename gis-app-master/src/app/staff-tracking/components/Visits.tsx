@@ -11,15 +11,12 @@ const Visits = () => {
   const [constraints, setConstraints] = useState({});
 
   useEffect(() => {
-    // Wait until both container and content are rendered
     if (refContainer.current && refContent.current) {
-      // Calculate the width difference between container and content
       const containerWidth = refContainer.current.offsetWidth;
       const contentWidth = refContent.current.scrollWidth;
-      // Set drag constraints dynamically based on the difference
       setConstraints({ right: 0, left: -(contentWidth - containerWidth) });
     }
-  }, []); // Recalculate if the items change
+  }, []);
 
   return (
     <div
@@ -37,8 +34,8 @@ const Visits = () => {
         <motion.div
           className="d-flex"
           ref={refContent}
-          drag="x" // Allow horizontal dragging
-          dragConstraints={constraints} // Adjust based on content size
+          drag="x"
+          dragConstraints={constraints}
           whileTap={{ cursor: "grabbing" }}
         >
           {items.map((d, i) => (

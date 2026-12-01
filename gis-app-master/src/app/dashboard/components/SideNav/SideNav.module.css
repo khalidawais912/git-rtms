@@ -3,15 +3,15 @@
   top: 0;
   left: 0;
   height: 100%;
-  width: 60px; /* Collapsed width */
+  width: 60px;
   background-color: #111;
   overflow-x: hidden;
-  transition: width 0.3s ease; /* Smooth transition */
+  transition: width 0.3s ease;
   padding-top: 10px;
 }
 
 .sidenav.expanded {
-  width: 250px; /* Expanded width */
+  width: 250px;
 }
 
 .sidenav .btn {

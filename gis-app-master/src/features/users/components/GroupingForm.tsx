@@ -18,7 +18,7 @@ interface Props {
 
 const GroupingForm = ({ id, options, userName }: Props) => {
   const [selectedOptions, setSelectedOptions] = useState<Option[]>([]);
-  const modalId = `groupModal-${id}`; // Unique modal ID
+  const modalId = `groupModal-${id}`;
   const [refresh, setRefresh] = useState(false);
   const [show, setShow] = useState(false);
 
@@ -44,7 +44,6 @@ const GroupingForm = ({ id, options, userName }: Props) => {
 
 
 
-  // Handle form submission
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const roleName = selectedOptions
@@ -59,19 +58,15 @@ const GroupingForm = ({ id, options, userName }: Props) => {
     }
   };
 
-  // Prepare options for react-select in {value, label} format
   const availableOptions: OptionType[] = options.map((group) => ({
     value: group.id.toString(),
     label: group.name,
   }));
 
-  // Prepare selected values for react-select in {value, label} format
   const selectedValues: OptionType[] = selectedOptions.map((group) => ({
     value: group.id.toString(),
     label: group.name,
   }));
-
-  // Custom styles for react-select options
 
   return (
     <>
@@ -108,9 +103,9 @@ const GroupingForm = ({ id, options, userName }: Props) => {
                 >
                   <CustomSelect
                     id="role"
-                    options={availableOptions} // Correctly mapped options
-                    value={selectedValues} // Correctly mapped selected values
-                    onChangeSingle={handleSelectGroup} // Correct handler
+                    options={availableOptions}
+                    value={selectedValues}
+                    onChangeSingle={handleSelectGroup}
                     placeholder="Choose Role"
                     closeMenuOnSelect
                   />

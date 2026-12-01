@@ -18,41 +18,41 @@ const colors: ChartGradient[] = [
     id: "ETP1",
     from: "#036CCF",
     to: "#013769",
-    direction: "vertical", // optional
+    direction: "vertical",
   },
   {
     id: "ETP2",
     from: "#00E331",
     to: "#00911F",
-    direction: "vertical", // optional
+    direction: "vertical",
   },
   {
     id: "ETP3",
     from: "#E27D02",
     to: "#BB6802",
-    direction: "vertical", // optional
+    direction: "vertical",
   },
   {
     id: "ETP4",
     from: "#CFB303",
     to: "#A38D00",
-    direction: "vertical", // optional
+    direction: "vertical",
   },
   {
     id: "ETP5",
     from: "#A4A4A4",
     to: "#4A4A4A",
-    direction: "vertical", // optional
+    direction: "vertical",
   },
   {
     id: "ETP6",
-    from: "#8E2DE2", // purple
+    from: "#8E2DE2",
     to: "#4A00E0",
     direction: "vertical",
   },
   {
     id: "ETP7",
-    from: "#FF4E50", // red
+    from: "#FF4E50",
     to: "#B31217",
     direction: "vertical",
   },
@@ -61,7 +61,7 @@ const colors: ChartGradient[] = [
 const BarChartTileTotalProjects = ({ chartSize = "small", data }: Props) => {
   const myChartData: MyBarChartType[] = data.map((item, i) => ({
     label: item.userName,
-    value: item.totalAssignedProjects, // 🔥 dynamic field access
+    value: item.totalAssignedProjects,
     gradient: colors[i],
   }));
 

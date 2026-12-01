@@ -8,7 +8,6 @@ import { PCIV_ACTION_LABEL } from "../constants";
 import { PcivReportTrail } from "../types";
 
 interface Props {
-  /** Newest first. */
   history: PcivReportTrail[];
   users: ReportHistoryUser[];
 }

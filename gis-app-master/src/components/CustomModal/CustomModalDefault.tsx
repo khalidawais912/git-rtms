@@ -1,11 +1,9 @@
-// this component uses default aniamtion, and you can change animation via props
 "use client";
 import { ReactNode, useState } from "react";
 import { Modal } from "react-bootstrap";
 import "./CustomModal.css";
 import { AnimationSpeed } from "../types";
 
-// Animation type definitions
 export type ModalAnimationType =
   | "none"
   | "slide-right"
@@ -35,7 +33,6 @@ interface Props {
   buttonColumn?: string;
   dialogClassName?: string;
 
-  // 🎨 ANIMATION PROPS
   animation?: ModalAnimationType;
   animationSpeed?: AnimationSpeed;
   backdropAnimation?: boolean;
@@ -82,7 +79,6 @@ const CustomModalDefault = ({
     return body;
   };
 
-  // 🎨 Build animation class names
   const getAnimationClassName = () => {
     if (animation === "none") return "";
 
@@ -112,7 +108,6 @@ const CustomModalDefault = ({
         onHide={handleClose}
         aria-labelledby="position-relative contained-modal-title-vcenter"
         centered
-        // 🔥 FIX: Apply animation class to Modal's className, NOT dialogClassName
         className={getAnimationClassName()}
         dialogClassName={dialogClassName}
         fullscreen={isFullscreen ? true : undefined}

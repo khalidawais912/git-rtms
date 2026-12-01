@@ -33,7 +33,6 @@ const VideoTypeFilter = () => {
       style={{ padding: "4px" }}
       role="group"
     >
-      {/* SLIDING GRADIENT DIV */}
       <div
         className={`position-absolute rounded-pill border-0 fw-normal`}
         style={{
@@ -62,24 +61,21 @@ const VideoTypeFilter = () => {
       >
         <div className="d-flex aling-items-center" style={{ gap: "3px" }}>
           <div className="position-relative ps-1">
-            {/* Larger, Outer Circle (Background/Shadow) - No changes needed here */}
             <div className="position-absolute" style={{ top: 0, right: 0 }}>
               <FaCircle size={7} style={{ color: "rgba(159, 0, 0, 0.5)" }} />
             </div>
 
-            {/* Smaller, Inner Circle (Foreground/Dot) - THIS NEEDS CENTERING */}
             <div
               className="position-absolute"
               style={{
                 top: 2,
                 right: 0,
-                width: "7px", // Set width/height equal to the size of the outer FaCircle
-                height: "7px", // This is crucial for absolute positioning to work predictably
+                width: "7px",
+                height: "7px",
 
-                // 👇 ADD FLEXBOX CENTERING TO ALIGN THE INNER ICON 👇
                 display: "flex",
-                justifyContent: "center", // Centers horizontally
-                alignItems: "center", // Centers vertically
+                justifyContent: "center",
+                alignItems: "center",
               }}
             >
               <FaCircle

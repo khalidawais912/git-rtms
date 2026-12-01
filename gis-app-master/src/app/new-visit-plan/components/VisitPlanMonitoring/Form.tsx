@@ -34,7 +34,7 @@ const schema = z.object({
   vehicalId: z.number({ invalid_type_error: "Please add vehicle!" }),
 });
 
-export type COUTempTourPlan = z.infer<typeof schema>; //create or update temp tour plan
+export type COUTempTourPlan = z.infer<typeof schema>;
 
 interface Props {
   planData: TempTourPlan;
@@ -85,7 +85,6 @@ const Form = ({
   useEffect(() => {
     const subscription = watch((value) => {
       setFormsData((prev) => {
-        // Convert array to Map for O(1) lookups
         const formDataMap = new Map(prev.map((item) => [item?.id, item]));
 
         const updatedFormData: COUTempTourPlan = {
@@ -106,10 +105,8 @@ const Form = ({
           userId: value.userId !== undefined ? Number(value.userId) : 0,
         };
 
-        // Update or add the form data
         formDataMap.set(planData.tempId, updatedFormData);
 
-        // Convert Map back to array, filtering out undefined values
         return Array.from(formDataMap.values()).filter(
           (item) => item !== undefined
         );
@@ -128,7 +125,6 @@ const Form = ({
       setValue("userId", planData.userId);
       setValue("section", planData.section ? planData.section : "");
 
-      // ✅ FIX: Convert ISO strings to local date strings
       setValue("dateFrom", isoToLocalDateString(planData.dateFrom));
       setValue("dateTo", isoToLocalDateString(planData.dateTo));
 
@@ -225,7 +221,6 @@ const Form = ({
       setCopiedRowIndex(index);
       const values = getValues();
 
-      // ✅ FIX: Store dates as local date strings
       setCopiedFormData({
         district_Id: values.district_Id,
         type: values.type,
@@ -243,7 +238,6 @@ const Form = ({
       setValue("type", copiedFormData.type);
       setValue("userId", copiedFormData.userId);
 
-      // ✅ FIX: Use dates directly (already in YYYY-MM-DD format)
       setValue("dateFrom", copiedFormData.dateFrom);
       setValue("dateTo", copiedFormData.dateTo);
 
@@ -291,10 +285,9 @@ const Form = ({
             render={({ field }) => (
               <CustomSelect
                 {...field}
-                options={districtOptions} // must be in format { value, label }
+                options={districtOptions}
                 closeMenuOnSelect={true}
                 placeholder="Select"
-                // Convert between react-select and raw value
                 value={
                   districtOptions.find(
                     (opt) =>
@@ -348,11 +341,10 @@ const Form = ({
             render={({ field }) => (
               <CustomSelect
                 {...field}
-                options={typeStatusOptions} // must be in format { value, label }
+                options={typeStatusOptions}
                 closeMenuOnSelect={true}
                 placeholder="Select"
                 isDisabled={true}
-                // Convert between react-select and raw value
                 value={
                   typeStatusOptions.find(
                     (opt) =>
@@ -392,10 +384,9 @@ const Form = ({
             render={({ field }) => (
               <CustomSelect
                 {...field}
-                options={userOptions} // must be in format { value, label }
+                options={userOptions}
                 closeMenuOnSelect={true}
                 placeholder="Select"
-                // Convert between react-select and raw value
                 value={
                   userOptions.find(
                     (opt) =>
@@ -444,7 +435,6 @@ const Form = ({
                 {...field}
                 value={field.value}
                 onChange={(date) => {
-                  // ✅ FIX: Store as local date string, not ISO
                   const localDateString = toLocalDateString(date);
                   field.onChange(localDateString);
                 }}
@@ -472,7 +462,6 @@ const Form = ({
                 {...field}
                 value={field.value ?? null}
                 onChange={(date) => {
-                  // ✅ FIX: Store as local date string, not ISO
                   const localDateString = toLocalDateString(date);
                   field.onChange(localDateString);
                 }}
@@ -497,10 +486,9 @@ const Form = ({
             render={({ field }) => (
               <CustomSelect
                 {...field}
-                options={driverOptions} // must be in format { value, label }
+                options={driverOptions}
                 closeMenuOnSelect={true}
                 placeholder="Select"
-                // Convert between react-select and raw value
                 value={
                   driverOptions.find(
                     (opt) =>
@@ -548,9 +536,8 @@ const Form = ({
               <CustomSelect
                 {...field}
                 closeMenuOnSelect={true}
-                options={vehicleOptions} // must be in format { value, label }
+                options={vehicleOptions}
                 placeholder="Select"
-                // Convert between react-select and raw value
                 value={
                   vehicleOptions.find(
                     (opt) =>

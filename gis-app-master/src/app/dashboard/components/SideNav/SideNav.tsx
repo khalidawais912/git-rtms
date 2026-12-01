@@ -11,7 +11,7 @@ const SideNav: React.FC<SideNavProps> = ({ onToggle }) => {
   const toggleSidenav = () => {
     const newState = !isExpanded;
     setIsExpanded(newState);
-    onToggle(newState); // Notify parent about the change
+    onToggle(newState);
   };
 
   return (

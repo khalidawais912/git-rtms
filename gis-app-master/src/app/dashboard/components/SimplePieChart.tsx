@@ -1,10 +1,9 @@
 "use client";
 import { formatAmountWithCommas } from "@/utils";
-import { ApexOptions } from "apexcharts"; // Import ApexOptions type
+import { ApexOptions } from "apexcharts";
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 
-// Dynamically import the react-apexcharts library
 const ReactApexChart = dynamic(() => import("react-apexcharts"), {
   ssr: false,
 });
@@ -21,7 +20,6 @@ const SimplePieChart = ({ data, activeFilter }: Props) => {
     setSeries([data.totalRevenueCost, data.totalCapitalCost]);
   }, [data]);
 
-  // Define the chart options with ApexOptions type
   const chartOptions: ApexOptions = {
     chart: {
       type: "pie",
@@ -40,10 +38,10 @@ const SimplePieChart = ({ data, activeFilter }: Props) => {
           (acc: number, cur: number) => acc + cur,
           0
         );
-        const percentage = ((value / total) * 100).toFixed(2); // Calculate percentage
+        const percentage = ((value / total) * 100).toFixed(2);
         return `${formatAmountWithCommas(value)} M (${Math.round(
           parseFloat(percentage)
-        )}%)`; // Combine value and percentage
+        )}%)`;
       },
       style: {
         fontSize: "14px",
@@ -54,7 +52,7 @@ const SimplePieChart = ({ data, activeFilter }: Props) => {
       position: "bottom",
       fontSize: "14px",
       onItemHover: {
-        highlightDataSeries: false, // Disable highlighting on hover
+        highlightDataSeries: false,
       },
     },
     responsive: [

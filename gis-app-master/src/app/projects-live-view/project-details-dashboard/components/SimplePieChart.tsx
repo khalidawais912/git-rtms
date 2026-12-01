@@ -26,8 +26,6 @@ const SimplePieChart = ({ financialAnalysis, projectProfile, data }: Props) => {
       )?.values[0]?.value;
     setCalculatedData(["30%", "70%"]);
 
-    // Initialize series and labels
-
     const parsedLabels = financialAnalysis?.attributes
       .slice(1, -2)
       .map((attribute) => attribute.label);
@@ -42,7 +40,6 @@ const SimplePieChart = ({ financialAnalysis, projectProfile, data }: Props) => {
   useEffect(() => onFinancialAnalysisChange(), [financialAnalysis, projectProfile, onFinancialAnalysisChange]);
 
   const onSeriesChange = useEffectEvent(() => {
-    // Render chart only when both series and labels are initialized
     if (chartRef?.current && series?.length && labels?.length) {
       const chartOptions: ApexOptions = {
         chart: {
@@ -61,16 +58,16 @@ const SimplePieChart = ({ financialAnalysis, projectProfile, data }: Props) => {
         labels: ["Revenue Cost", "Capital Cost"],
         colors: ["#FEB019", "#37B5EF"],
         stroke: {
-          show: true, // MUST be true
-          width: 1.24, // Thickness of the border (e.g., 2 pixels)
-          colors: ["#141518"], // Black border for the segments
+          show: true,
+          width: 1.24,
+          colors: ["#141518"],
           lineCap: "round",
         },
         legend: {
-          show: false, // Keep the legend visible if needed
+          show: false,
         },
         dataLabels: {
-          enabled: true, // Enable data labels on the chart slices
+          enabled: true,
           formatter: function (val, opts) {
             return (
               opts.w.globals.series[opts.seriesIndex].toString() +
@@ -94,7 +91,6 @@ const SimplePieChart = ({ financialAnalysis, projectProfile, data }: Props) => {
 
       chart.render();
 
-      // Cleanup the chart on component unmount
       return () => {
         chart.destroy();
       };
@@ -118,9 +114,9 @@ const SimplePieChart = ({ financialAnalysis, projectProfile, data }: Props) => {
         <div
           className="position-absolute w-100"
           style={{
-            bottom: "-15px", // Move it *below* the chart container slightly
+            bottom: "-15px",
             left: 0,
-            padding: "0px 0px 10px 0px", // Add a little horizontal padding for edges
+            padding: "0px 0px 10px 0px",
             borderTop: ".43px solid rgba(226, 232, 240, 0.07)",
           }}
         >

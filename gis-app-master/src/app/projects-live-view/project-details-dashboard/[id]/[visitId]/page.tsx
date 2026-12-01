@@ -8,11 +8,11 @@ import { SINGLE_PROJECT_DASHBOARD_API } from "@/services/endpoints";
 import Loader from "@/components/Loader/Loader";
 
 interface Props {
-  params: { id: string; visitId: number }; // Change to string to match the routing expectations
+  params: { id: string; visitId: number };
 }
 
 const SingleProjectDashboardPage = ({ params }: Props) => {
-  const { id, visitId } = params; // Use the id as a string here, if necessary convert it later
+  const { id, visitId } = params;
   const [data, setData] = useState<SingleProjectDashboard>();
   const [isLoading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState("");

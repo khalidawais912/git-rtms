@@ -55,11 +55,11 @@ const TimeSpendOnProjectSiteData = ({
     }
   };
 
-  const fetchedIds = new Set(); // Tracks already fetched visitId-userId combinations
+  const fetchedIds = new Set();
 
   const onFilteredDataChange = useEffectEvent(() => {
     if (filteredData) {
-      const fetchPromises = []; // Collect promises for batching
+      const fetchPromises = [];
       for (let i = 0; i < filteredData.length; i++) {
         const userId = users.find(
           (user) => user.fullName === filteredData[i].userName,
@@ -69,7 +69,7 @@ const TimeSpendOnProjectSiteData = ({
         if (userId && visitId) {
           const fetchKey = `${userId}-${visitId}`;
           if (!fetchedIds.has(fetchKey)) {
-            fetchedIds.add(fetchKey); // Mark this combination as fetched
+            fetchedIds.add(fetchKey);
             fetchPromises.push(
               fetchRecordingData({
                 userId,
@@ -78,14 +78,13 @@ const TimeSpendOnProjectSiteData = ({
               }),
             );
           } else {
-            fetchPromises.push(Promise.resolve(null)); // Maintain alignment
+            fetchPromises.push(Promise.resolve(null));
           }
         } else {
-          fetchPromises.push(Promise.resolve(null)); // Maintain alignment
+          fetchPromises.push(Promise.resolve(null));
         }
       }
 
-      // Batch update state after all API calls resolve
       Promise.all(fetchPromises)
         .then((results) => {
           const placeholder: StaffTracking = {
@@ -121,7 +120,7 @@ const TimeSpendOnProjectSiteData = ({
             endAddressLong: "",
           };
 
-          const alignedResults = results.map((item) => item ?? placeholder); // Replace null/undefined with a valid placeholder
+          const alignedResults = results.map((item) => item ?? placeholder);
           setRecordingData([...alignedResults]);
         })
         .catch((err) => console.error("Error fetching recording data:", err));
@@ -201,8 +200,6 @@ const TimeSpendOnProjectSiteData = ({
       }
 
       setLatLngsOfVisits(newLatLngs);
-       // For debugging
-       // Debugging the input data
     }, 20000);
   }, [recordingData]);
 

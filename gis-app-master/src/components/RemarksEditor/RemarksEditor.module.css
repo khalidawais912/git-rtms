@@ -1,5 +1,3 @@
-/* Remarks editor: toolbar, writing area, then lines / words (RTMES design ".rte"),
-   plus grammar suggestions under it. Uses the page's --tc / --td when set. */
 .editor {
   --re-tc: var(--tc, #3570bd);
   --re-td: var(--td, #24508c);
@@ -164,7 +162,6 @@
   pointer-events: none;
 }
 
-/* a word the grammar check flagged */
 .area :global(.grammar-flag) {
   text-decoration: underline wavy #c47f0a;
   text-decoration-thickness: 1.5px;
@@ -181,7 +178,6 @@
   color: var(--re-muted);
 }
 
-/* grammar suggestions */
 .suggest {
   border-top: 1px solid var(--re-line-2);
   background: var(--re-subtle);

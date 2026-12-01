@@ -6,17 +6,13 @@ import rr from "./ReportReview.module.css";
 
 interface Props {
   icon: ReactNode;
-  /** "Documents", "Issued" (words in rr.lw drop in a narrow panel) */
   label: ReactNode;
-  /** The full name, for the tooltip and the menu, e.g. "Relevant Documents". */
   title: string;
-  /** undefined while they load. */
   files?: ReportFile[];
   activeId?: string;
   onSelect: (file: ReportFile) => void;
 }
 
-/** A toolbar dropdown in the PDF panel: one row per file; choosing one opens it in the centre panel. */
 const FileMenu = ({
   icon,
   label,
@@ -28,7 +24,6 @@ const FileMenu = ({
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
 
-  // Outside click, a click into the PDF (the window loses focus) or Escape closes the menu.
   useEffect(() => {
     if (!open) return;
     const close = () => setOpen(false);

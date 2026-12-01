@@ -1,4 +1,3 @@
-// app/api/api-client-server.ts (Server-side only)
 import axios from "axios";
 import { cookies } from "next/headers";
 

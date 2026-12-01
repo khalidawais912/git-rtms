@@ -38,7 +38,6 @@ const toLatLng = (p: { latitude: string; longitude: string }): [number, number] 
   parseFloat(p.longitude),
 ];
 
-/** Moves the view to the chosen district, its projects, or back to all of Punjab */
 const ViewController = ({
   activeDistrict,
   districtProjects,
@@ -56,7 +55,6 @@ const ViewController = ({
     }
   }, [map, activeDistrict, districtProjects]);
 
-  // Leaflet must re-measure after full screen or layout changes
   useEffect(() => {
     const resize = () => map.invalidateSize();
     document.addEventListener("fullscreenchange", resize);
@@ -70,7 +68,6 @@ const ViewController = ({
   return null;
 };
 
-/** Leaflet map: one circle per district, sized by reports and coloured by worst finding */
 const VisitsMapCanvas = ({
   districts,
   activeDistrict,
@@ -83,7 +80,7 @@ const VisitsMapCanvas = ({
   const shown = (activeDistrict ? [activeDistrict] : districts)
     .filter(hasCoords)
     .map((d) => ({ d, reports: d.good + d.average + d.crtical }))
-    .sort((a, b) => b.reports - a.reports); // big circles first, small ones stay clickable on top
+    .sort((a, b) => b.reports - a.reports);
 
   return (
     <MapContainer

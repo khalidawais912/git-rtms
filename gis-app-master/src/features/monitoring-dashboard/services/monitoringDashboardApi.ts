@@ -30,13 +30,8 @@ export const fetchProjectsByStatus = async (status: string, filters: FilterData[
   return data.data as ProjectsList[];
 };
 
-/** A row of the 800M+ lists: the usual list row plus actExpUpTo (expenditure up to last 30 June) */
 export type Project800M = ProjectsList & { actExpUpTo?: number | null };
 
-/**
- * Projects with PC-I cost ≥ 800M (card cost800MAndAbove) or, with withUtilization, those of them with
- * utilization ≥ 20% (card cost800MAndAboveUtilization20Plus). Same filter body as the dashboard.
- */
 export const fetchProjects800M = async (withUtilization: boolean, filters: FilterData[]) => {
   const { data } = await apiClient.post(
     `${MAIN_DASHBOARD_API}/${withUtilization ? "Projects800MAndAboveUtilization20" : "Projects800MAndAbove"}`,
@@ -45,7 +40,6 @@ export const fetchProjects800M = async (withUtilization: boolean, filters: Filte
   return (data.data ?? []) as Project800M[];
 };
 
-/** Adds a project to the monitoring visit plan (same call as the Projects page); returns the server's message */
 export const addToVisitPlan = async (projectId: number) => {
   const { data } = await apiClient.post(`${TEMP_TOUR_PLAN_API}/add-tour-plan?projectid=${projectId}`);
   return data?.message as string | undefined;
@@ -65,7 +59,6 @@ export const fetchDistrictProjects = async (districtId: number) => {
   return data.data as DistrictProjects[];
 };
 
-/** True when the project has a monitoring dashboard to open */
 export const isProjectMonitored = async (projectId: number) => {
   const { data } = await apiClient.get(
     `${SINGLE_PROJECT_DASHBOARD_API}?projectid=${projectId}`,

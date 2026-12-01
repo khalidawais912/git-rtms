@@ -7,10 +7,6 @@ import useSharedData from "@/hooks/useSharedData";
 import { DISTRICT_API, SECTOR_API } from "@/services/endpoints";
 import { useMemo } from "react";
 
-/**
- * Filter options of a projects table. Every card on the dashboard has a table, so the three lists
- * are loaded once and shared (useSharedData), not once per card.
- */
 const useProjectsTableUtils = () => {
   const { data: districts } = useSharedData<District>(DISTRICT_API);
   const { data: sectors } = useSharedData<Sector>(SECTOR_API);

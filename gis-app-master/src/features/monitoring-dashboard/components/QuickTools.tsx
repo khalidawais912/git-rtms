@@ -45,7 +45,6 @@ const ToolFace = ({ icon, color, label, badge, title }: {
 const toolStyle = (color: string) => ({ "--tc": color }) as CSSProperties;
 const toolClass = `${styles.click} ${styles.tool}`;
 
-/** Shortcuts to the tracking, planning and analysis screens */
 const QuickTools = ({ program, projects, role, isSpecial, isPnd }: Props) => {
   const roleKey = role.toLowerCase();
   const canSeeUtilizationGap = ([ROLES.superAdmin, ROLES.deputyDirector, ROLES.director] as string[]).includes(roleKey);

@@ -24,7 +24,6 @@ const CustomLabel = ({ children, inputNode, ...rest }: Props) => {
   );
 };
 
-// 💡 Add this line to resolve the lint error
 CustomLabel.displayName = "CustomLabel";
 
 export default CustomLabel;

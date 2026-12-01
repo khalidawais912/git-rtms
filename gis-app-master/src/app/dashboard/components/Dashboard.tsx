@@ -124,7 +124,7 @@ const Dashboard = ({ dashboardType }: Props) => {
       setIsInRange(width >= 992 && width <= 1264);
     };
 
-    handleResize(); // Check on initial render
+    handleResize();
     window.addEventListener("resize", handleResize);
 
     return () => window.removeEventListener("resize", handleResize);
@@ -159,7 +159,6 @@ const Dashboard = ({ dashboardType }: Props) => {
   const [otherFilters, setOtherFilters] = useState<FilterData[]>([]);
   const [combinedFilters, setCombinedFilters] = useState<FilterData[]>([]);
 
-  // Combine active filter with other filters
   useEffect(() => {
     setCombinedFilters(
       activeFilter === "cmInitiative"
@@ -214,7 +213,6 @@ const Dashboard = ({ dashboardType }: Props) => {
     }
   };
 
-  // Filter and map keys
   const filteredCMADPKeys =
     projectsData &&
     projectsData.length > 0 &&
@@ -256,7 +254,6 @@ const Dashboard = ({ dashboardType }: Props) => {
       )
       .map((key) => key as keyof ProjectsList);
 
-  // Filter and map keys
   const filteredKeys =
     projectsData &&
     projectsData.length > 0 &&
@@ -297,14 +294,13 @@ const Dashboard = ({ dashboardType }: Props) => {
         ),
       }));
 
-      setOpenUtilizationData(updatedProjects); // Store filtered projects with utilPercent
+      setOpenUtilizationData(updatedProjects);
 
-      // Now apply the filter based on computed utilPercent
       const filteredProjects = updatedProjects.filter(
         (project) => project.utilPercent >= 20 && project.utilPercent <= 80,
       );
 
-      setUtilizationData(filteredProjects); // Store filtered projects with utilPercent
+      setUtilizationData(filteredProjects);
     }
   }, [projectsData]);
 

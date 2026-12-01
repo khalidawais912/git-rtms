@@ -22,7 +22,7 @@ const DistrictWiseProjectsBarChartTile = ({
 }: Props) => {
   const myChartData: MyBarChartType[] = data.map((item, i) => ({
     label: item.districtName,
-    value: item.totalProject, // 🔥 dynamic field access
+    value: item.totalProject,
     gradient: getBlueGradientColor(`dp-gradient-color-${i}`),
   }));
 

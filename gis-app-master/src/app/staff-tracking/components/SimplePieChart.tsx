@@ -1,33 +1,30 @@
-// components/SimplePie.tsx
 import Button from "@/components/Button";
-import { ApexOptions } from "apexcharts"; // Import ApexOptions type
+import { ApexOptions } from "apexcharts";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useState } from "react";
 import downArrowWhite from "@/public/icons/downArrowWhite.svg";
 
-// Dynamically import the ApexChart component (for SSR)
 const ApexChart = dynamic(() => import("react-apexcharts"), { ssr: false });
 
 const SimplePieChart = () => {
-  // Define chart options and data
   const [chartData] = useState<{
-    options: ApexOptions; // Set the type as ApexOptions
-    series: number[]; // The series type is an array of numbers
+    options: ApexOptions;
+    series: number[];
   }>({
-    series: [20, 30, 10, 35], // Data for the pie chart
+    series: [20, 30, 10, 35],
     options: {
       chart: {
-        type: "pie", // Correct type as per ApexOptions
+        type: "pie",
       },
-      labels: ["Allocated", "Expenditure", "Releases", "Approved Cost"], // Labels for each slice
+      labels: ["Allocated", "Expenditure", "Releases", "Approved Cost"],
       colors: ["#5A3FFF", "#1ED6FF", "#ADE1FF", "#3DFFDC"],
       stroke: {
         show: false,
         width: 0,
       },
       legend: {
-        show: false, // Keep the legend visible if needed
+        show: false,
       },
       dataLabels: {
         dropShadow: {

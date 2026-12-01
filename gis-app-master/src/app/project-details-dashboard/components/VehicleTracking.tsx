@@ -115,9 +115,9 @@ const VehicleTracking = ({ data }: Props) => {
                 <div
                   className="col-auto"
                   style={{
-                    position: "absolute", // Absolute positioning relative to the parent
-                    bottom: "-25px", // 20px from the bottom of the parent
-                    right: "20px", // 20px from the right of the parent
+                    position: "absolute",
+                    bottom: "-25px",
+                    right: "20px",
                   }}
                 >
                   <Link
@@ -242,6 +242,4 @@ const VehicleTracking = ({ data }: Props) => {
 };
 
 export default VehicleTracking;
-
-//       ></iframe>
 

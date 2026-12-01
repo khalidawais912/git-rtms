@@ -3,14 +3,12 @@ import type { MapPin } from "./EvaluationLeafletCanvas";
 
 export type Outcome = "successful" | "partial" | "notSuccessful";
 
-/** Same colours as the Monitoring map's findings. */
 export const OUTCOME_COLOR: Record<Outcome, string> = {
   successful: "#1a8150",
   partial: "#c47f0a",
   notSuccessful: "#bf3530",
 };
 
-/** A district's worst result, as on the Monitoring map; undefined when nothing was evaluated there. */
 export const districtOutcome = (d: DistrictList): Outcome | undefined => {
   if (d.notSuccessful > 0) return "notSuccessful";
   if (d.partiallySuccessful > 0) return "partial";
@@ -18,7 +16,6 @@ export const districtOutcome = (d: DistrictList): Outcome | undefined => {
   return undefined;
 };
 
-/** One pin per district that has a result and a location. */
 export const outcomePins = (districts: DistrictList[]): MapPin[] =>
   districts.flatMap((d) => {
     const outcome = districtOutcome(d);

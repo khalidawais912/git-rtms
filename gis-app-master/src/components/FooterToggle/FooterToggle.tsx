@@ -16,10 +16,10 @@ const FooterToggle = () => {
       setShowFooter(isShortPage || isBottomReached);
     };
 
-    handleScroll(); // run initially
+    handleScroll();
 
     window.addEventListener("scroll", handleScroll);
-    window.addEventListener("resize", handleScroll); // handle resizes
+    window.addEventListener("resize", handleScroll);
 
     return () => {
       window.removeEventListener("scroll", handleScroll);

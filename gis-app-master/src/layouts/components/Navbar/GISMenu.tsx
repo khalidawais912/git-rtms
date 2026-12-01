@@ -7,7 +7,6 @@ import { createPortal } from "react-dom";
 import styles from "./GISMenu.module.css";
 import navStyles from "./Navbar.module.css";
 
-/* Line icons from the RTMES design (24×24, stroke = currentColor) */
 const ICONS: Record<string, ReactNode> = {
   home: <><path d="m3 11 9-8 9 8" /><path d="M5 10v10h14V10" /></>,
   fingerprint: <path d="M12 11v3a8 8 0 0 1-1.5 4.5M8 13a4 4 0 0 1 8-2v3a12 12 0 0 1-.6 3.8M5 16.5A10 10 0 0 1 5 9a7 7 0 0 1 12-2.8M19.5 9a9 9 0 0 1 .5 3v1" />,
@@ -46,13 +45,11 @@ const Svg = ({ name, className = styles.icon }: { name: string; className?: stri
 
 interface Module {
   name: string;
-  /** Right that shows this module */
   nameId: string;
   link: string;
   icon: string;
 }
 
-/** The Administrative Secretary's menu (old Secretary screen): two options only. */
 const SECRETARY_MODULES: (Module & { color: string })[] = [
   { name: "Main Dashboard", nameId: "dashboard", link: "/dashboard", icon: "grid", color: "var(--cat-brand)" },
   { name: "Users", nameId: "users", link: "/users", icon: "users", color: "var(--cat-indigo)" },
@@ -64,7 +61,6 @@ interface Group {
   modules: Module[];
 }
 
-/** Modules by group; a user sees only those their rights allow */
 const GROUPS: Group[] = [
   {
     title: "Dashboards",
@@ -152,7 +148,6 @@ const GISMenu = ({ dashboardType }: { dashboardType: string | null | undefined }
     setSecretary(getSession("role")?.toLowerCase() === "administrative secretary");
   }, [router]);
 
-  // Groups with only the modules this user may open
   const allowed = useMemo(() => {
     const has = new Set(rights.map((r) => r.toLowerCase()));
     return GROUPS.map((g) => ({ ...g, modules: g.modules.filter((m) => has.has(m.nameId)) })).filter(
@@ -180,13 +175,12 @@ const GISMenu = ({ dashboardType }: { dashboardType: string | null | undefined }
     };
   }, [show]);
 
-  // The Secretary sees Main Dashboard always, and Users when the right allows it.
   const secretaryTiles = SECRETARY_MODULES.filter(
     (m) => m.nameId === "dashboard" || rights.some((r) => r.toLowerCase() === m.nameId),
   ).map((m, i) => ({ ...m, i }));
 
   const q = query.trim().toLowerCase();
-  let index = 0; // tile order, for the slide-in delay
+  let index = 0;
   const tiles = allowed.flatMap((g, gi) =>
     activeGroup !== "all" && activeGroup !== gi
       ? []

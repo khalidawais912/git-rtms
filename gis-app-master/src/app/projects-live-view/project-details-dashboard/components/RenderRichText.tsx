@@ -2,7 +2,6 @@ const RenderRichText = ({ data }: { data: string }) => {
   let parsedContent;
 
   try {
-    // Parse the JSON string
     const parsed = JSON.parse(data);
     parsedContent = parsed[0]?.insert || "No data available";
   } catch (error) {
@@ -13,8 +12,8 @@ const RenderRichText = ({ data }: { data: string }) => {
   return (
     <span
       className="col"
-      style={{ whiteSpace: "pre-line" }} // Preserve new line characters
-      dangerouslySetInnerHTML={{ __html: parsedContent }} // Render bold and other HTML formatting
+      style={{ whiteSpace: "pre-line" }}
+      dangerouslySetInnerHTML={{ __html: parsedContent }}
     />
   );
 };

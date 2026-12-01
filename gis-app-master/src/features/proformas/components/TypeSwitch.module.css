@@ -1,6 +1,3 @@
-/* PC-IV / PC-V choice (RTMES design, revised 2026-11-04): a plain question above it, then one framed bar
-   with two options. CHOSEN = solid in its colour, a white circle with a tick, a "Showing" tag and a small
-   pointer towards the list. OTHER = light grey, empty circle, "Click to view" in its colour. */
 .wrap {
   --pc4: #3570bd;
   --pc4-dark: #24508c;
@@ -148,7 +145,6 @@
   box-shadow: 0 6px 16px color-mix(in srgb, var(--oc) 30%, transparent);
 }
 
-/* the small pointer under the chosen option, towards the list */
 .active::after {
   content: "";
   position: absolute;
@@ -162,7 +158,6 @@
   border-color: #fff;
 }
 
-/* the tick */
 .active .radio::after {
   content: "";
   width: 7px;

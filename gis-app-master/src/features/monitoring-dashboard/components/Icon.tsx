@@ -1,6 +1,5 @@
 import styles from "./MonitoringDashboard.module.css";
 
-/** Line icons from the RTMES design (24×24, stroke = currentColor) */
 const PATHS = {
   home: <><path d="m3 11 9-8 9 8" /><path d="M5 10v10h14V10" /></>,
   chevR: <path d="m9 6 6 6-6 6" />,

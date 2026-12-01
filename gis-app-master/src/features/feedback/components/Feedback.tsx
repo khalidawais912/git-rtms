@@ -73,13 +73,10 @@ const Feedback = () => {
 
   const [status, setStatus] = useState(0);
 
-  // State for search input
   const [searchTerm, setSearchTerm] = useState("");
 
-  // State for filtered data
   const [filteredData, setFilteredData] = useState<FeedbackItem[]>([]);
 
-  // Handle search logic
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
     const filtered =
       data &&
@@ -91,7 +88,7 @@ const Feedback = () => {
           item.status.toString(),
           item.userId.toString(),
         ]
-          .filter((field) => field) // Remove undefined fields
+          .filter((field) => field)
           .map((field) => field.toLowerCase())
           .some((field) => field.includes(e.target.value.toLowerCase())),
       );
@@ -99,7 +96,6 @@ const Feedback = () => {
     if (filtered) setFilteredData(filtered);
   };
 
-  // Update searchTerm and clear search if empty
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchTerm(e.target.value);
     handleSearch(e);
@@ -109,7 +105,7 @@ const Feedback = () => {
     if (status === -1) {
       setFilteredData(
         data
-          ?.filter((d) => d) // Apply any additional filters if needed
+          ?.filter((d) => d)
           .sort((a, b) =>
             a.status === 0 ? -1 : b.status === 0 ? 1 : 0,
           ),

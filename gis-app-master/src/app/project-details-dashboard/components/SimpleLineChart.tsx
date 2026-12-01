@@ -111,7 +111,7 @@ const SimpleLineChart = ({ data }: Props) => {
         },
         yaxis: {
           labels: {
-            formatter: (value) => `${value}%`, // Append '%' to y-axis labels
+            formatter: (value) => `${value}%`,
           },
         },
       };

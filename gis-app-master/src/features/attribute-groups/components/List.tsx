@@ -39,31 +39,26 @@ const List = ({ dashboardType }: { dashboardType?: string }) => {
   const notifyCreate = (message: string) => toast.success(message);
   const notifyError = (message: string) => toast.error(message);
 
-  // State for search input
   const [searchTerm, setSearchTerm] = useState("");
 
-  // State for filtered data
   const [filteredData, setFilteredData] = useState<AttributeGroup[]>([]);
 
-  // Handle search logic
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
     setCurrentPage(1);
     const filtered = [...(data || [])].reverse().filter((item) =>
       [item.id.toString(), item.name, item.parentName]
-        .filter((field) => field) // Remove undefined fields
+        .filter((field) => field)
         .map((field) => field.toLowerCase())
         .some((field) => field.includes(e.target.value.toLowerCase())),
     );
     setFilteredData(filtered);
   };
 
-  // Update searchTerm and clear search if empty
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchTerm(e.target.value);
     handleSearch(e);
   };
 
-  // for sorting
   const [sortConfig, setSortConfig] = useState<{
     key: keyof AttributeGroup;
     direction: "asc" | "desc";
@@ -87,7 +82,6 @@ const List = ({ dashboardType }: { dashboardType?: string }) => {
   const handleDelete = async (id: number) => {
     try {
       await apiClient.delete(`${ATTRIBUTE_GROUPS_API_ENDPOINT}/${id}`);
-      // remove the deleted item from the data array
       setData((prevData) => prevData.filter((item) => item.id !== id));
       notifyCreate(deleteMessage);
     } catch (err) {
@@ -97,11 +91,9 @@ const List = ({ dashboardType }: { dashboardType?: string }) => {
     }
   };
 
-  // for selecting rows per page
-  const [rows, setRows] = useState(10); // Default to 11 rows per page
-  const [currentPage, setCurrentPage] = useState(1); // Track the current page
+  const [rows, setRows] = useState(10);
+  const [currentPage, setCurrentPage] = useState(1);
 
-  // Paginate data to display only the current page's rows
   const paginatedData = (
     searchTerm ? filteredData : [...(data || [])].reverse()
   ).slice((currentPage - 1) * rows, currentPage * rows);

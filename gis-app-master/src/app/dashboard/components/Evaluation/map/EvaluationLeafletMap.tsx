@@ -7,7 +7,6 @@ import { EvaluationMainDashboard } from "../types";
 import type { MapPin } from "./EvaluationLeafletCanvas";
 import styles from "./EvaluationLeafletMap.module.css";
 
-// Leaflet needs the browser
 const EvaluationLeafletCanvas = dynamic(() => import("./EvaluationLeafletCanvas"), {
   ssr: false,
   loading: () => <div className={styles.loading}>Loading map…</div>,
@@ -19,10 +18,6 @@ const coords = (p: { latitude: string; longitude: string }) => {
   return Number.isFinite(lat) && Number.isFinite(lng) ? { lat, lng } : undefined;
 };
 
-/**
- * The Secretary dashboard map (RTMES design): one pin per evaluated project from
- * `projectsList`; when there are none, one pin per district from `districtList`.
- */
 const EvaluationLeafletMap = ({ data }: { data: EvaluationMainDashboard }) => {
   const cardRef = useRef<HTMLDivElement>(null);
 

@@ -7,7 +7,6 @@ import {
   PcivInboxRow,
 } from "@/features/pciv";
 
-/** "Mon, 02 Nov 2026" */
 export const formatDate = (value?: string | null) =>
   value
     ? new Date(value)
@@ -15,11 +14,9 @@ export const formatDate = (value?: string | null) =>
         .replace(/^(\w+) /, "$1, ")
     : "";
 
-/** "03:10 PM" */
 export const formatTime = (value?: string | null) =>
   value ? new Date(value).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: true }) : "";
 
-/** "Mon, 02 Nov 2026 (03:10 PM)" */
 export const formatDateTime = (value?: string | null) =>
   value ? `${formatDate(value)} (${formatTime(value)})` : "–";
 
@@ -33,7 +30,6 @@ export type ProformaTabId =
   | "completed"
   | "cancelled";
 
-/** Which set of tabs the list shows: the Referback tile has its own. */
 export type ProformaListId = "main" | "referback";
 
 interface TabDefinition {
@@ -42,10 +38,6 @@ interface TabDefinition {
   match: (row: PcivInboxRow, userId: number) => boolean;
 }
 
-/**
- * Submitted and referred-back proformas can share a status, so the newest history action
- * (`lastAction`, loaded by the list) tells them apart.
- */
 export const PROFORMA_TABS: TabDefinition[] = [
   {
     id: "attached",
@@ -84,7 +76,6 @@ const LIST_TABS: Record<ProformaListId, ProformaTabId[]> = {
 
 const tabById = (id: ProformaTabId) => PROFORMA_TABS.find((t) => t.id === id)!;
 
-/** The DGME officers' tabs, with the same names and order as their PC-IV lists. */
 const ROLE_TABS: Record<string, [ProformaTabId, string][]> = {
   "department head": [
     ["attached", "Submitted by (Administrative Department)"],
@@ -106,13 +97,8 @@ const ROLE_TABS: Record<string, [ProformaTabId, string][]> = {
   ],
 };
 
-/** Everyone else (the department user, the Assistant Director): same as their PC-IV list. */
 const DEFAULT_TABS: ProformaTabId[] = ["inprogress", "sent", "completed", "cancelled"];
 
-/**
- * The tabs this role sees, in order; the first is where the list opens. The Secretary's
- * tabs depend on the tile that opened the list. `role` is lower case, undefined until known.
- */
 export const tabsOf = (list: ProformaListId, role?: string): TabDefinition[] => {
   if (!role || role === "administrative secretary") return LIST_TABS[list].map(tabById);
   const named = ROLE_TABS[role];
@@ -124,11 +110,9 @@ export const isProformaList = (value: unknown): value is ProformaListId => value
 export const isProformaTab = (value: unknown): value is ProformaTabId =>
   PROFORMA_TABS.some((t) => t.id === value);
 
-/** PC-IV and PC-V share the status numbers and names. */
 export const statusText = (row: { status: number; statusName?: string }) =>
   row.statusName || PCIV_STATUS_NAME[row.status] || `Status ${row.status}`;
 
-/** Dot colour of the status: done, waiting, or stopped. */
 export const statusTone = (status: number): "ok" | "wait" | "no" => {
   if (status === PCIV_STATUS.CANCELLED) return "no";
   if (
@@ -144,7 +128,6 @@ export const statusTone = (status: number): "ok" | "wait" | "no" => {
 
 export const plural = (n: number) => `${n} ${n === 1 ? "proforma" : "proformas"}`;
 
-/** "PDF · 2.4 MB · Uploaded 02 Nov 2026"; parts the server does not send are left out. */
 export const documentLine = (doc: { name: string; path: string; fileType?: string; sizeBytes?: number; uploadedAt?: string }) => {
   const ext = doc.fileType || doc.path.split("?")[0].split(".").pop() || "";
   const size =

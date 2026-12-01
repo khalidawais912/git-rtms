@@ -17,7 +17,6 @@ import HistoryList from "./HistoryList";
 
 import Loader from "@/components/Loader/Loader";
 import PdfIframe from "./pdf/PdfIframe";
-// TipTap needs the browser
 const RemarksEditor = dynamic(() => import("@/components/RemarksEditor/RemarksEditor"), {
   ssr: false,
 });
@@ -54,7 +53,7 @@ interface Props {
   directors: Officer[];
   departmentHead: Officer;
   officers: Officer[];
-  onCommentSubmitted?: () => void; //Add callback prop
+  onCommentSubmitted?: () => void;
 }
 const ReportNoting = ({
   data,
@@ -77,7 +76,7 @@ const ReportNoting = ({
   } = useForm<ReportNoting>({
     resolver: zodResolver(schema),
     defaultValues: {
-      remarks: "", // 👈 make sure it starts as empty string, not undefined
+      remarks: "",
     },
   });
 
@@ -213,7 +212,6 @@ const ReportNoting = ({
         triggerEscapeKeyPress();
         setRefresh((prev) => !prev);
 
-        // 👇 NEW: Call the callback after successful submission
         if (onCommentSubmitted) {
           onCommentSubmitted();
         }
@@ -481,9 +479,9 @@ const ReportNoting = ({
                                           setValue(
                                             "submittedTo",
                                             departmentHead.id,
-                                          ); //department head-id
+                                          );
                                         } else {
-                                          setValue("submittedTo", undefined); //department head-id
+                                          setValue("submittedTo", undefined);
                                         }
                                       }}
                                     />
@@ -491,7 +489,6 @@ const ReportNoting = ({
                                       className="form-check-label"
                                       htmlFor="mark"
                                     >
-                                      {/* Mark To: {officers[4]?.fullName} */}
                                       Mark To: DEPARTMENT HEAD
                                     </label>
                                   </div>

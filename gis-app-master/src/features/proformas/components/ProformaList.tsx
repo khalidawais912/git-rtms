@@ -17,9 +17,7 @@ import TypeSwitch from "./TypeSwitch";
 
 interface Props {
   initialType: ProformaType;
-  /** The Referback tile opens its own set of tabs. */
   list: ProformaListId;
-  /** Left out, or not a tab of this role: the role's first tab. */
   initialTab?: ProformaTabId;
 }
 
@@ -27,12 +25,6 @@ type Inboxes = Partial<Record<ProformaType, PcivInboxReport[]>>;
 
 const toneClass = { ok: styles.statusOk, wait: styles.statusWait, no: "" };
 
-/**
- * List of Proformas (RTMES design): PC-IV and PC-V the user has now or last acted on,
- * one type at a time, split by step. A proforma waiting for the user gets "Take Action",
- * every other one "View History"; both open the drawer. The first waiting proforma opens
- * by itself, and after each action the next one does, so the user works through the queue.
- */
 const ProformaList = ({ initialType, list, initialTab }: Props) => {
   const router = useRouter();
   const { userId, role } = useUserInfo();
@@ -46,7 +38,6 @@ const ProformaList = ({ initialType, list, initialTab }: Props) => {
   const [inboxes, setInboxes] = useState<Inboxes>({});
   const [errors, setErrors] = useState<Partial<Record<ProformaType, string>>>({});
   const [open, setOpen] = useState<{ row: PcivInboxReport; mode: DrawerMode; type: ProformaType }>();
-  /** Open the next waiting proforma once the list (re)loads. */
   const [openNext, setOpenNext] = useState(true);
 
   const adapter = PROFORMA_ADAPTERS[type];
@@ -72,7 +63,6 @@ const ProformaList = ({ initialType, list, initialTab }: Props) => {
     load();
   }, [load]);
 
-  // Keep the type and tab in the address, so a refresh or a shared link opens the same list.
   useEffect(() => {
     if (!role) return;
     const listParam = list === "referback" ? "&list=referback" : "";
@@ -104,7 +94,6 @@ const ProformaList = ({ initialType, list, initialTab }: Props) => {
     return userId ? found.filter((r) => definition.match(r, userId)) : [];
   }, [found, tab, userId]);
 
-  // The first proforma waiting for this user opens by itself (on load and after each action).
   useEffect(() => {
     if (!openNext || !rows || !userId || open) return;
     setOpenNext(false);

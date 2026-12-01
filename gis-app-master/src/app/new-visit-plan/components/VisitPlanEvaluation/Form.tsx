@@ -35,7 +35,7 @@ const schema = z.object({
   isFocalPerson: z.boolean().default(false),
 });
 
-export type COUTempTourPlan = z.infer<typeof schema>; //create or update temp tour plan
+export type COUTempTourPlan = z.infer<typeof schema>;
 
 interface Props {
   planData: TempTourPlan;
@@ -100,7 +100,6 @@ const Form = ({
             type: value.type !== undefined ? Number(value.type) : 0,
             section: value.section !== undefined ? value.section : "",
 
-            // ✅ FIX: Handle dates without timezone conversion
             dateFrom: value.dateFrom ? toLocalDateString(value.dateFrom) : "",
             dateTo: value.dateTo ? toLocalDateString(value.dateTo) : "",
 
@@ -134,7 +133,6 @@ const Form = ({
       setValue("userId", planData.userId);
       setValue("section", planData.section ? planData.section : "");
 
-      // ✅ FIX: Convert ISO strings to local date strings
       setValue("dateFrom", isoToLocalDateString(planData.dateFrom));
       setValue("dateTo", isoToLocalDateString(planData.dateTo));
 
@@ -232,7 +230,6 @@ const Form = ({
       setCopiedRowIndex(index);
       const values = getValues();
 
-      // ✅ FIX: Store dates as local date strings
       setCopiedFormData({
         district_Id: values.district_Id,
         type: values.type,
@@ -250,7 +247,6 @@ const Form = ({
       setValue("type", copiedFormData.type);
       setValue("userId", copiedFormData.userId);
 
-      // ✅ FIX: Use dates directly (already in YYYY-MM-DD format)
       setValue("dateFrom", copiedFormData.dateFrom);
       setValue("dateTo", copiedFormData.dateTo);
 
@@ -298,10 +294,9 @@ const Form = ({
             render={({ field }) => (
               <CustomSelect
                 {...field}
-                options={districtOptions} // must be in format { value, label }
+                options={districtOptions}
                 closeMenuOnSelect={true}
                 placeholder="Select"
-                // Convert between react-select and raw value
                 value={
                   districtOptions.find(
                     (opt) =>
@@ -355,11 +350,10 @@ const Form = ({
             render={({ field }) => (
               <CustomSelect
                 {...field}
-                options={typeStatusOptions} // must be in format { value, label }
+                options={typeStatusOptions}
                 closeMenuOnSelect={true}
                 placeholder="Select"
                 isDisabled={true}
-                // Convert between react-select and raw value
                 value={
                   typeStatusOptions.find(
                     (opt) =>
@@ -399,10 +393,9 @@ const Form = ({
             render={({ field }) => (
               <CustomSelect
                 {...field}
-                options={userOptions} // must be in format { value, label }
+                options={userOptions}
                 closeMenuOnSelect={true}
                 placeholder="Select"
-                // Convert between react-select and raw value
                 value={
                   userOptions.find(
                     (opt) =>
@@ -451,7 +444,6 @@ const Form = ({
                 {...field}
                 value={field.value}
                 onChange={(date) => {
-                  // ✅ FIX: Store as local date string, not ISO
                   const localDateString = toLocalDateString(date);
                   field.onChange(localDateString);
                 }}
@@ -479,7 +471,6 @@ const Form = ({
                 {...field}
                 value={field.value ?? null}
                 onChange={(date) => {
-                  // ✅ FIX: Store as local date string, not ISO
                   const localDateString = toLocalDateString(date);
                   field.onChange(localDateString);
                 }}
@@ -505,9 +496,8 @@ const Form = ({
               <CustomSelect
                 {...field}
                 closeMenuOnSelect={true}
-                options={driverOptions} // must be in format { value, label }
+                options={driverOptions}
                 placeholder="Select"
-                // Convert between react-select and raw value
                 value={
                   driverOptions.find(
                     (opt) =>
@@ -555,9 +545,8 @@ const Form = ({
               <CustomSelect
                 {...field}
                 closeMenuOnSelect={true}
-                options={vehicleOptions} // must be in format { value, label }
+                options={vehicleOptions}
                 placeholder="Select"
-                // Convert between react-select and raw value
                 value={
                   vehicleOptions.find(
                     (opt) =>
@@ -599,17 +588,15 @@ const Form = ({
             <CustomSelect
               {...field}
               defaultValue={focalPersonOptions[0]}
-              options={focalPersonOptions} // must be in format { value, label }
+              options={focalPersonOptions}
               placeholder="Select"
               closeMenuOnSelect={true}
-              // Convert between react-select and raw value
               value={focalPersonOptions.find(
                 (opt) =>
                   opt.value ===
                   (field.value !== undefined ? (field.value ? "1" : "0") : "0"),
               )}
               onChangeSingle={(selectedOption) => {
-                // convert "0"/"1" to boolean
                 const boolValue = selectedOption
                   ? Number(selectedOption.value) === 1
                   : false;

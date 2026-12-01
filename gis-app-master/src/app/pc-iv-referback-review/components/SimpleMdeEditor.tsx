@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 import SimpleMdeReact from "react-simplemde-editor";
-import type { Options } from "easymde"; // ✅ Import the correct type
+import type { Options } from "easymde";
 
 export const SimpleMdeEditor = () => {
   const [value, setValue] = useState("Initial");

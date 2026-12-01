@@ -51,12 +51,10 @@ const DistributedColumnChart = ({ data }: Props) => {
           (attribute) => attribute.label.toLowerCase() === "pc-i cost",
         )?.values[0]?.value;
 
-      // Convert values to numbers
       const allocationValue = parseFloat(allocation || "0");
       const releasesValue = parseFloat(releases || "0");
       const utilizationValue = parseFloat(utilization || "0");
 
-      // Calculate percentages
       const allocationPercentage =
         Number(accumulativePC1Cost) !== 0
           ? (allocationValue / Number(accumulativePC1Cost)) * 100
@@ -68,14 +66,12 @@ const DistributedColumnChart = ({ data }: Props) => {
       const utilizationPercentage =
         releasesValue !== 0 ? (utilizationValue / releasesValue) * 100 : 0;
 
-      // Create an array of percentages
       const percentages = [
         ``,
         `${Math.round(allocationPercentage)}`,
         `${Math.round(releasesPercentage)}`,
         `${Math.round(utilizationPercentage)}`,
       ];
-      // Set the percentages in state
       setCalculatedData(percentages);
     }
 
@@ -145,7 +141,7 @@ const DistributedColumnChart = ({ data }: Props) => {
         },
         yaxis: {
           labels: {
-            formatter: (value) => `${Math.round(value)}M`, // Append '%' to y-axis labels
+            formatter: (value) => `${Math.round(value)}M`,
           },
         },
         dataLabels: {
@@ -189,7 +185,6 @@ const DistributedColumnChart = ({ data }: Props) => {
 
       chart.render();
 
-      // Cleanup the chart on unmount
       return () => {
         chart.destroy();
       };

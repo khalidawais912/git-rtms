@@ -75,12 +75,12 @@ const StaffMember = ({ setLiveTrackingRequestBody, setMapStatus }: Props) => {
                   getStaffWithCoordinates({
                     userId: 0,
                     visitId: 0,
-                    date: getCurrentDate(), //remember to set current date
+                    date: getCurrentDate(),
                   });
                   setLiveTrackingRequestBody({
                     userId: 0,
                     visitId: 0,
-                    date: getCurrentDate(), //remember to set current date
+                    date: getCurrentDate(),
                   });
                   setMapStatus(false);
                 }}
@@ -118,12 +118,12 @@ const StaffMember = ({ setLiveTrackingRequestBody, setMapStatus }: Props) => {
                     getStaffWithCoordinates({
                       userId: parseInt(d.userId),
                       visitId: 0,
-                      date: getCurrentDate(), //remember to set current date
+                      date: getCurrentDate(),
                     });
                     setLiveTrackingRequestBody({
                       userId: parseInt(d.userId),
                       visitId: 0,
-                      date: getCurrentDate(), //remember to set current date
+                      date: getCurrentDate(),
                     });
                     setMapStatus(false);
                   }}

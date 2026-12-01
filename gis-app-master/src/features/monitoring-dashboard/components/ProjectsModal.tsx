@@ -12,14 +12,11 @@ interface Props {
   config: ProjectsModalConfig;
   projects: ProjectsListState;
   role: string;
-  /** The card that opens the table */
   trigger: ReactNode;
-  /** False keeps the card shut (count is 0) */
   allowOpen?: boolean;
   buttonColumn?: string;
 }
 
-/** A dashboard card that loads one status and shows it in the full-screen projects table */
 const ProjectsModal = ({
   config,
   projects,

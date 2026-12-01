@@ -50,32 +50,27 @@ const MapWithMarkers = () => {
   const map = useMap();
 
   const [open, setOpen] = useState(false);
-   // To track map centering
 
-  const [position, setPosition] = useState<Position>(); // Starting position (latitude, longitude)
-  const [path, setPath] = useState<Position[]>([]); // Empty path initially
-  const [direction, setDirection] = useState<string>("north"); // Empty path initially
-  const [rotationAngle, setRotationAngle] = useState<number>(0); // Track rotation angle
+  const [position, setPosition] = useState<Position>();
+  const [path, setPath] = useState<Position[]>([]);
+  const [direction, setDirection] = useState<string>("north");
+  const [rotationAngle, setRotationAngle] = useState<number>(0);
   const [apiData, setAPIData] = useState<Tracking>();
   const [arrayIndex, setArrayIndex] = useState(0);
 
   const [isError, setError] = useState(false);
 
-  const [followCar] = useState(false); // Follow mode flag
-  const [initialCenterDone, setInitialCenterDone] = useState(false); // Initial centering flag
-
-  // Function to toggle follow mode
+  const [followCar] = useState(false);
+  const [initialCenterDone, setInitialCenterDone] = useState(false);
 
   useEffect(() => {
     if (map && position) {
-      // Initial centering only once
       if (!initialCenterDone) {
         map.setCenter(position);
         map.setZoom(12);
         setInitialCenterDone(true);
       }
 
-      // Follow car if enabled
       if (followCar) {
         map.setCenter(position);
       }
@@ -105,8 +100,7 @@ const MapWithMarkers = () => {
     }
   };
 
-  const duration = 500; // Duration between each move (in ms)
-  // Helper function to interpolate between two points
+  const duration = 500;
   const lerp = (start: number, end: number, t: number) => {
     return start + t * (end - start);
   };
@@ -167,7 +161,7 @@ const MapWithMarkers = () => {
       }
     };
 
-    fetchCoordinates(); // Fetch initially
+    fetchCoordinates();
     const interval = setInterval(fetchCoordinates, 5000);
 
     return () => clearInterval(interval);
@@ -233,9 +227,8 @@ const MapWithMarkers = () => {
       }
     },
     300
-  ); // Adjust debounce timing as needed
+  );
 
-  // Debounce utility
   function debounce<A extends unknown[]>(fn: (...args: A) => void, delay: number) {
     let timeoutId: ReturnType<typeof setTimeout> | null = null;
     return (...args: A) => {

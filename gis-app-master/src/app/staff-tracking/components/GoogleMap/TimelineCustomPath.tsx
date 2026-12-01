@@ -126,26 +126,22 @@ function RoutePolyline({
       setDistance(`${(distanceInMeters / 1000).toFixed(2)} km`);
     }
 
-    // Create a new Polyline
     const routePath = new google.maps.Polyline({
       path: routeCoordinates,
       geodesic: true,
-      strokeColor: "#FF0000", // Line color
+      strokeColor: "#FF0000",
       strokeOpacity: 0.8,
-      strokeWeight: 8, // Line thickness
+      strokeWeight: 8,
     });
 
-    // Add the Polyline to the map
     routePath.setMap(map);
 
-    // Optional: Adjust the viewport to include all the coordinates
     const bounds = new google.maps.LatLngBounds();
     routeCoordinates.forEach((coord) => bounds.extend(coord));
     map.fitBounds(bounds);
 
     setOfficerDuration(calculateDuration(recordingData));
 
-    // Cleanup function to remove the Polyline when the component unmounts
     return () => {
       routePath.setMap(null);
     };

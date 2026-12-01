@@ -10,7 +10,6 @@ export function calculateLeftMargin<T extends { label: string; value: number }>(
   scale = 1,
 ) {
   if (layout === "vertical") {
-    // Y axis shows category labels (long text)
     const longestLabel = data.reduce(
       (longest, d) => (d.label?.length > longest.length ? d.label : longest),
       "",
@@ -18,7 +17,6 @@ export function calculateLeftMargin<T extends { label: string; value: number }>(
     return estimateTextWidth(longestLabel, fontSize) * scale + 16;
   }
 
-  // horizontal layout — Y axis shows numeric tick values
   const maxValue = Math.max(...data.map((d) => d.value));
   const longestTick = `${maxValue.toLocaleString()}${suffix}`;
 
@@ -33,7 +31,7 @@ export function calculateXAxisHeight(
   baseOffset = 16,
 ) {
   if (xAxisLabelOrientation === "horizontal") {
-    return fontSize + baseOffset; // default recharts height is fine, no calculation needed
+    return fontSize + baseOffset;
   }
 
   const longestLabel = labels.reduce(
@@ -41,7 +39,6 @@ export function calculateXAxisHeight(
     "",
   );
 
-  // each character is approximately 0.6x the fontSize wide
   const estimatedTextWidth = longestLabel.length * fontSize * 0.6;
 
   return estimatedTextWidth + baseOffset;

@@ -198,30 +198,28 @@ const ProjectReportOverviewModal = ({ value, id, visitId }: Props) => {
                     width: "500px",
                     maxHeight: "90vh",
                     borderRadius: "10px",
-                    overflow: "hidden", // keeps rounded corners
+                    overflow: "hidden",
                     pointerEvents: "none",
                   }}
                 >
                   <div
                     style={{
                       maxHeight: "90vh",
-                      overflowY: "auto", // scrollbar lives inside
+                      overflowY: "auto",
                       pointerEvents: "auto",
                     }}
                   >
                     <Accordion>
                       {projectsData &&
                         projectsData.groups.map((group) => {
-                          // Try to find an icon based on group.name
                           let itemIcon = icons.find(
                             (icon) => icon.label === group.name.trim(),
                           );
 
-                          // If not found, or if name starts with "Work BreakDown Structure", use a specific one
                           if (
                             group.name.startsWith("Work BreakDown Structure")
                           ) {
-                            itemIcon = icons[3]; // the desired fallback icon
+                            itemIcon = icons[3];
                           }
 
                           return (

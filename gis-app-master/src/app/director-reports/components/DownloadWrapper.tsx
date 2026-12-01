@@ -14,7 +14,7 @@ interface Props {
 export const getColumns = (fileName: string) => [
   { label: "GS No.", value: "gsNo" },
   { label: "Report Type", value: "reportType" },
-  { label: "Officer Name", value: "officerName" }, //also include this "intiallyDesignation"
+  { label: "Officer Name", value: "officerName" },
   { label: `${fileName} Date`, value: "submittedDate" },
   { label: "Project Name", value: "projectName" },
 ];
@@ -22,7 +22,7 @@ export const getColumns = (fileName: string) => [
 export const getIssuedColumns = () => [
   { label: "GS No.", value: "gsNo" },
   { label: "Report Type", value: "reportType" },
-  { label: "Officer Name", value: "officerName" }, //also include this "intiallyDesignation"
+  { label: "Officer Name", value: "officerName" },
   { label: `Submitted Date`, value: "submittedDate" },
   { label: `Issued Date`, value: "issuanceDate" },
   { label: "Project Name", value: "projectName" },

@@ -45,9 +45,7 @@ const EvaluationVisitPlanList = ({
     : TEMP_TOUR_PLAN_API;
 
   const [isSubmitting, setSubmitting] = useState(false);
-  // State for search input
 
-  // State for filtered data
   const [, setFilteredData] = useState<TempTourPlan[]>([]);
 
   const [formsData, setFormsData] = useState<COUTempTourPlan[]>([]);
@@ -55,18 +53,7 @@ const EvaluationVisitPlanList = ({
     TempCopyForm | undefined
   >();
 
-  // Handle search logic
 
-  // Update searchTerm and clear search if empty
-
-  // for sorting
-
-
-  // for selecting rows per page
-   // Default to 11 rows per page
-   // Track the current page
-
-  // Paginate data to display only the current page's rows
 
   const saveFormsData = async (formsData: COUTempTourPlan[]) => {
     const filteredFormsData = formsData.filter((form) => form !== undefined);
@@ -78,9 +65,8 @@ const EvaluationVisitPlanList = ({
 
       toast.success(response.data.message);
 
-      // If backend returns updated records with real IDs, replace state
       if (response.data.data) {
-        setFormsData(response.data.data); // or reset([...response.data.data])
+        setFormsData(response.data.data);
       }
 
       setRefresh((prev) => !prev);
@@ -102,17 +88,17 @@ const EvaluationVisitPlanList = ({
       projectId: form.projectid,
       department_Id: form.department_id ?? 0,
       assignedTo: form.userId,
-      status: 0, // or whatever logic you need
-      latitude: "", // default or calculate if needed
-      longitude: "", // default or calculate if needed
+      status: 0,
+      latitude: "",
+      longitude: "",
       vehicleID: form.vehicalId,
       districtID: form.district_Id,
-      eriValue: 0, // provide default or calculate
+      eriValue: 0,
       driverID: form.driverId,
       fromDate: form.dateFrom,
       toDate: form.dateTo,
-      createdAt: new Date().toISOString(), // or another appropriate value
-      updatedAt: new Date().toISOString(), // or another appropriate value
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
       complete_at: null,
       submitted_at: null,
       issued_at: null,
@@ -138,7 +124,7 @@ const EvaluationVisitPlanList = ({
       console.error(err);
       toast.error((err as AxiosError).message);
     } finally {
-      setSubmitting(false); // Always run after try/catch
+      setSubmitting(false);
     }
     setFormsData([]);
     setFilteredData([]);
@@ -154,9 +140,6 @@ const EvaluationVisitPlanList = ({
   });
 
   const exportToExcel = (data: TempTourPlan[]) => {
-    // Prepare data for export
-
-    // Map the modifiedFormData to the desired Excel column structure
     const dataForExcel = data.map((item, index) => {
       return {
         "Sr. No.": index + 1,
@@ -187,24 +170,20 @@ const EvaluationVisitPlanList = ({
       };
     });
 
-    // Create a worksheet from the data
     const worksheet = XLSX.utils.json_to_sheet(dataForExcel);
 
-    // Create a workbook
     const workbook = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(workbook, worksheet, "Visit Plans"); // Changed sheet name
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Visit Plans");
 
-    // Write the workbook to a file
     XLSX.writeFile(
       workbook,
       `Generated Visit Plans ${new Date().toLocaleDateString()}.xlsx`,
-    ); // Changed filename
+    );
   };
 
   const handleDelete = async (tempId: number) => {
     try {
       await apiClient.delete(`${TEMP_TOUR_PLAN_API}/${tempId}`);
-      // remove the deleted item from the data array
       setRefresh((prev) => !prev);
       setFormsData((prevData) =>
         prevData.filter((item) => item !== undefined && item.id !== tempId),

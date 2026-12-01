@@ -51,13 +51,10 @@ const List = ({ refresh, setRefresh }: ListProps) => {
   const notifyCreate = (message: string) => toast.success(message);
   const notifyError = (message: string) => toast.error(message);
 
-  // State for search input
   const [searchTerm, setSearchTerm] = useState("");
 
-  // State for filtered data
   const [filteredData, setFilteredData] = useState<Visit[]>([]);
 
-  // Handle search logic
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
     setCurrentPage(1);
 
@@ -69,7 +66,7 @@ const List = ({ refresh, setRefresh }: ListProps) => {
         item.vehicleID.toString(),
         item.driverID.toString(),
       ]
-        .filter((field) => field) // Remove undefined fields
+        .filter((field) => field)
         .map((field) => field.toLowerCase())
         .some((field) => field.includes(e.target.value.toLowerCase())),
     );
@@ -77,13 +74,11 @@ const List = ({ refresh, setRefresh }: ListProps) => {
   };
 
 
-  // Update searchTerm and clear search if empty
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchTerm(e.target.value);
     handleSearch(e);
   };
 
-  // for sorting
   const [sortConfig, setSortConfig] = useState<{
     key: keyof Visit;
     direction: "asc" | "desc";
@@ -107,7 +102,6 @@ const List = ({ refresh, setRefresh }: ListProps) => {
   const handleDelete = async (id: number) => {
     try {
       await apiClient.delete(`${VISIT_API}/${id}`);
-      // remove the deleted item from the data array
       setData((prevData) => prevData.filter((item) => item.id !== id));
       notifyCreate(deleteMessage);
     } catch (err) {
@@ -117,36 +111,30 @@ const List = ({ refresh, setRefresh }: ListProps) => {
     }
   };
 
-  // for selecting rows per page
-  const [rows, setRows] = useState(10); // Default to 11 rows per page
-  const [currentPage, setCurrentPage] = useState(1); // Track the current page
+  const [rows, setRows] = useState(10);
+  const [currentPage, setCurrentPage] = useState(1);
 
   const handleRowsPerPage = (e: React.ChangeEvent<HTMLSelectElement>) => {
     setRows(parseInt(e?.target.value, 10));
     setCurrentPage(1);
   };
 
-  // Determine the data to display for the current page
   const indexOfLastRow = currentPage * rows;
   const indexOfFirstRow = indexOfLastRow - rows;
 
-  // for pagination buttons
   const totalPages = Math.ceil(data.length / rows);
-  // Handle previous page
   const handlePreviousPage = () => {
     if (currentPage > 1) {
       setCurrentPage(currentPage - 1);
     }
   };
 
-  // Handle next page
   const handleNextPage = () => {
     if (currentPage < totalPages) {
       setCurrentPage(currentPage + 1);
     }
   };
 
-  // Paginate data to display only the current page's rows
   const paginatedData = data.slice(
     (currentPage - 1) * rows,
     currentPage * rows,
@@ -162,7 +150,7 @@ const List = ({ refresh, setRefresh }: ListProps) => {
 
   const renderPageNumbers = () => {
     const pageNumbers = [];
-    const maxPageNumbers = 5; // Maximum visible page numbers
+    const maxPageNumbers = 5;
     const startPage = Math.max(1, currentPage - Math.floor(maxPageNumbers / 2));
     const endPage = Math.min(totalPages, startPage + maxPageNumbers - 1);
 
@@ -219,7 +207,6 @@ const List = ({ refresh, setRefresh }: ListProps) => {
   };
 
   const handleFilterData = (data: Visit[], status: string) => {
-    // The API sends status as text ("pending", "scheduled")
     setFilteredData(data?.filter((d) => String(d.status) === status));
   };
 
@@ -590,7 +577,6 @@ const List = ({ refresh, setRefresh }: ListProps) => {
                           <td colSpan={18} className="p-0">
                             <div className="row d-flex mb-3 m-0">
                               <div className="col-lg-3 col-md-4 col mt-2">
-                                {/* Display the current range and total */}
                                 {indexOfFirstRow + 1} -{" "}
                                 {Math.min(indexOfLastRow, data.length)} of{" "}
                                 {data.length}
@@ -1040,7 +1026,6 @@ const List = ({ refresh, setRefresh }: ListProps) => {
                           <td colSpan={18} className="p-0">
                             <div className="row d-flex mb-3 m-0">
                               <div className="col-lg-3 col-md-4 col mt-2">
-                                {/* Display the current range and total */}
                                 {indexOfFirstRow + 1} -{" "}
                                 {Math.min(indexOfLastRow, data.length)} of{" "}
                                 {data.length}

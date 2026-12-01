@@ -27,7 +27,7 @@ const ProgressBar = ({ value }: Props) => {
             duration: 1,
             ease: "easeIn",
           }}
-          viewport={{ once: true }} // Automatically triggers only once when in view
+          viewport={{ once: true }}
         ></motion.div>
       </div>
     </div>

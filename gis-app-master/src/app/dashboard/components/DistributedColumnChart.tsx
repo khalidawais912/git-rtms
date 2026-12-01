@@ -1,10 +1,9 @@
 import { formatAmountWithCommas } from "@/utils";
-import { ApexOptions } from "apexcharts"; // Import ApexOptions
+import { ApexOptions } from "apexcharts";
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { ProjectsList } from "./ProjectsTable/ProjectsTable";
 
-// Dynamically import the ApexChart component
 const ApexChart = dynamic(() => import("react-apexcharts"), { ssr: false });
 
 interface Props {
@@ -22,7 +21,6 @@ const DistributedColumnChart = ({ data, activeFilter }: Props) => {
     if (data) {
       const accumulativePC1Cost = data.cost;
 
-      // Directly calculate percentages using `data`
       const allocationValue = parseFloat(String(data.revisedAllocation) || "0");
       const releasesValue = parseFloat(String(data.pnDReleases) || "0");
       const utilizationValue = parseFloat(String(data.utilization) || "0");
@@ -38,7 +36,6 @@ const DistributedColumnChart = ({ data, activeFilter }: Props) => {
       const utilizationPercentage =
         releasesValue !== 0 ? (utilizationValue / releasesValue) * 100 : 0;
 
-      // Create an array of percentages
       const percentages = [
         "",
         `${Math.round(allocationPercentage)}%`,
@@ -46,10 +43,8 @@ const DistributedColumnChart = ({ data, activeFilter }: Props) => {
         `${Math.round(utilizationPercentage)}%`,
       ];
 
-      // Set the percentages in state
       setCalculatedData(percentages);
 
-      // Update the series and categories directly
       setSeries([
         accumulativePC1Cost,
         allocationValue,
@@ -115,7 +110,7 @@ const DistributedColumnChart = ({ data, activeFilter }: Props) => {
         },
       },
       grid: { show: false },
-    } as ApexOptions, // Explicitly type here
+    } as ApexOptions,
   };
 
   return (

@@ -140,7 +140,6 @@ const DashboardMonitoring = () => {
   const [otherFilters, setOtherFilters] = useState<FilterData[]>([]);
   const [combinedFilters, setCombinedFilters] = useState<FilterData[]>([]);
 
-  // Combine active filter with other filters
   const onActiveFilterChange = useEffectEvent(() => {
     setCombinedFilters(
       activeFilter === "cmInitiative"
@@ -224,7 +223,6 @@ const DashboardMonitoring = () => {
     }
   };
 
-  // Filter and map keys
   const filteredCMADPKeys =
     projectsData &&
     projectsData.length > 0 &&
@@ -245,8 +243,6 @@ const DashboardMonitoring = () => {
       )
       .map((key) => key as keyof ProjectsList);
 
-  // CM Initiatives card table: same columns plus the "Marked to Evaluation" toggle
-  // (as in the Utilization table). Other tables keep filteredCMADPKeys unchanged.
   const filteredCMInitiativeKeys =
     filteredCMADPKeys &&
     activeFilter === "cmInitiative" &&
@@ -255,7 +251,6 @@ const DashboardMonitoring = () => {
       ? [...filteredCMADPKeys, "markToEvaluation" as keyof ProjectsList]
       : filteredCMADPKeys;
 
-  // Filter and map keys
   const baseKeys = [
     "gSno",
     "projectName",
@@ -316,7 +311,6 @@ const DashboardMonitoring = () => {
       )
       .map((key) => key as keyof ProjectsList);
 
-  // Filter and map keys
   const filteredKeys =
     projectsData &&
     projectsData.length > 0 &&
@@ -338,7 +332,6 @@ const DashboardMonitoring = () => {
       )
       .map((key) => key as keyof ProjectsList);
 
-  // Filter and map keys
   const filteredScheduledAndCompletedKeys =
     projectsData &&
     projectsData.length > 0 &&
@@ -376,14 +369,13 @@ const DashboardMonitoring = () => {
         ),
       }));
 
-      setOpenUtilizationData(updatedProjects); // Store filtered projects with utilPercent
+      setOpenUtilizationData(updatedProjects);
 
-      // Now apply the filter based on computed utilPercent
       const filteredProjects = updatedProjects.filter(
         (project) => project.utilPercent >= 20 && project.utilPercent <= 80,
       );
 
-      setUtilizationData(filteredProjects); // Store filtered projects with utilPercent
+      setUtilizationData(filteredProjects);
     }
   }, [projectsData]);
 

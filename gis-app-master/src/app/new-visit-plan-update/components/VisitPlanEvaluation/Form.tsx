@@ -35,7 +35,7 @@ const schema = z.object({
   isFocalPerson: z.boolean().default(false),
 });
 
-export type COUTempTourPlan = z.infer<typeof schema>; //create or update temp tour plan
+export type COUTempTourPlan = z.infer<typeof schema>;
 
 interface Props {
   planData: TempTourPlan;
@@ -124,7 +124,7 @@ const Form = ({
         ];
       });
     });
-    return () => subscription.unsubscribe(); // Clean up on unmount
+    return () => subscription.unsubscribe();
   }, [watch, index, setFormsData]);
 
   useEffect(() => {
@@ -265,7 +265,7 @@ const Form = ({
     } else {
       toast.info("Copied");
       setCopiedRowIndex(index);
-      const values = getValues(); // Get all current form values
+      const values = getValues();
       setCopiedFormData({
         district_Id: values.district_Id,
         type: values.type,
@@ -326,9 +326,8 @@ const Form = ({
             render={({ field }) => (
               <CustomSelect
                 {...field}
-                options={districtOptions} // must be in format { value, label }
+                options={districtOptions}
                 placeholder="Select"
-                // Convert between react-select and raw value
                 value={
                   districtOptions.find(
                     (opt) =>
@@ -382,10 +381,9 @@ const Form = ({
             render={({ field }) => (
               <CustomSelect
                 {...field}
-                options={typeStatues} // must be in format { value, label }
+                options={typeStatues}
                 placeholder="Select"
                 isDisabled={true}
-                // Convert between react-select and raw value
                 value={
                   typeStatues.find(
                     (opt) =>
@@ -425,9 +423,8 @@ const Form = ({
             render={({ field }) => (
               <CustomSelect
                 {...field}
-                options={userNames} // must be in format { value, label }
+                options={userNames}
                 placeholder="Select"
-                // Convert between react-select and raw value
                 value={
                   userNames.find(
                     (opt) =>
@@ -521,9 +518,8 @@ const Form = ({
             render={({ field }) => (
               <CustomSelect
                 {...field}
-                options={driverNames} // must be in format { value, label }
+                options={driverNames}
                 placeholder="Select"
-                // Convert between react-select and raw value
                 value={
                   driverNames.find(
                     (opt) =>
@@ -570,9 +566,8 @@ const Form = ({
             render={({ field }) => (
               <CustomSelect
                 {...field}
-                options={vehicleNumbers} // must be in format { value, label }
+                options={vehicleNumbers}
                 placeholder="Select"
-                // Convert between react-select and raw value
                 value={
                   vehicleNumbers.find(
                     (opt) =>
@@ -614,17 +609,15 @@ const Form = ({
             <CustomSelect
               {...field}
               defaultValue={focalPersonOptions[0]}
-              options={focalPersonOptions} // must be in format { value, label }
+              options={focalPersonOptions}
               placeholder="Select"
               closeMenuOnSelect={true}
-              // Convert between react-select and raw value
               value={focalPersonOptions.find(
                 (opt) =>
                   opt.value ===
                   (field.value !== undefined ? (field.value ? "1" : "0") : "0")
               )}
               onChangeSingle={(selectedOption) => {
-                // convert "0"/"1" to boolean
                 const boolValue = selectedOption
                   ? Number(selectedOption.value) === 1
                   : false;

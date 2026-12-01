@@ -1,6 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-// The store keeps module-level state, so every test gets a fresh copy
 let store: typeof import("./loaderStore");
 beforeEach(async () => {
   vi.resetModules();

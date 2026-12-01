@@ -3,10 +3,8 @@ import { REQUIRED_FOR_TYPES, RequiredForCode } from "../requiredFor";
 import styles from "./DocumentCategories.module.css";
 
 interface Props {
-  /** The ticked proformas; [] = optional. */
   value: RequiredForCode[];
   onChange: (codes: RequiredForCode[]) => void;
-  /** Ticked "Required document"; kept by the caller so an untick remembers the proformas. */
   required: boolean;
   onRequiredChange: (required: boolean) => void;
   disabled?: boolean;
@@ -14,10 +12,6 @@ interface Props {
 
 const ALL = REQUIRED_FOR_TYPES.map((t) => t.code);
 
-/**
- * "Required document" and, when ticked, "Required for": All, or one or more of PC-IV, PC-V and Monitoring.
- * All is the same as ticking the three.
- */
 const RequiredForFields = ({ value, onChange, required, onRequiredChange, disabled }: Props) => {
   const allOn = ALL.every((c) => value.includes(c));
 
@@ -38,7 +32,6 @@ const RequiredForFields = ({ value, onChange, required, onRequiredChange, disabl
           checked={required}
           disabled={disabled}
           onChange={() => {
-            // Every proforma by default, as most documents are needed everywhere
             if (!required && !value.length) onChange(ALL);
             onRequiredChange(!required);
           }}

@@ -8,21 +8,18 @@ import styles from "./MonitoringDashboard.module.css";
 interface Props {
   open: boolean;
   onClose: () => void;
-  /** Fields from the filter settings API (District, Year, …) */
   fields?: Filter[];
   applied: FilterData[];
   onApply: (filters: FilterData[]) => void;
   onReset: () => void;
 }
 
-/** Side panel with the user's filter fields; nothing is sent until "Show results" */
 const FiltersPanel = ({ open, onClose, fields, applied, onApply, onReset }: Props) => {
   const [draft, setDraft] = useState<FilterData[]>(applied);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => setMounted(true), []);
 
-  // Start from the applied filters every time the panel opens
   useEffect(() => {
     if (open) setDraft(applied);
   }, [open, applied]);
@@ -44,7 +41,6 @@ const FiltersPanel = ({ open, onClose, fields, applied, onApply, onReset }: Prop
 
   if (!mounted) return null;
 
-  // Portal: the panel must sit above the app's top bar
   return createPortal(
     <div className={styles.root} style={{ padding: 0, background: "none" }}>
       <div className={`${styles.backdrop} ${open ? styles.backdropOpen : ""}`} onClick={onClose} />

@@ -13,7 +13,7 @@ interface Props {
 
 const DeleteModal = ({ handleDelete, id, icon }: Props) => {
   const [isHover, setIsHover] = useState(false);
-  const modalId = `deleteModal-${id}`; // Unique modal ID
+  const modalId = `deleteModal-${id}`;
   return (
     <>
       <Button

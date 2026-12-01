@@ -20,7 +20,6 @@ import PdfIframe from "./pdf/PdfIframe";
 const SimpleMDE = dynamic(() => import("react-simplemde-editor"), {
   ssr: false,
 });
-// EasyMDE styles (required)
 import "easymde/dist/easymde.min.css";
 import type { Options as SimpleMDEOptions } from "easymde";
 import AlertMessage from "@/components/AlertMessage";
@@ -56,7 +55,7 @@ interface Props {
   directors: Officer[];
   departmentHead: Officer;
   officers: Officer[];
-  onCommentSubmitted?: () => void; //Add callback prop
+  onCommentSubmitted?: () => void;
 }
 const ReportNoting = ({
   data,
@@ -79,7 +78,7 @@ const ReportNoting = ({
   } = useForm<ReportNoting>({
     resolver: zodResolver(schema),
     defaultValues: {
-      remarks: "", // 👈 make sure it starts as empty string, not undefined
+      remarks: "",
     },
   });
 
@@ -215,7 +214,6 @@ const ReportNoting = ({
         triggerEscapeKeyPress();
         setRefresh((prev) => !prev);
 
-        // 👇 NEW: Call the callback after successful submission
         if (onCommentSubmitted) {
           onCommentSubmitted();
         }
@@ -501,9 +499,9 @@ const ReportNoting = ({
                                           setValue(
                                             "submittedTo",
                                             departmentHead.id,
-                                          ); //department head-id
+                                          );
                                         } else {
-                                          setValue("submittedTo", undefined); //department head-id
+                                          setValue("submittedTo", undefined);
                                         }
                                       }}
                                     />
@@ -511,7 +509,6 @@ const ReportNoting = ({
                                       className="form-check-label"
                                       htmlFor="mark"
                                     >
-                                      {/* Mark To: {officers[4]?.fullName} */}
                                       Mark To: DEPARTMENT HEAD
                                     </label>
                                   </div>

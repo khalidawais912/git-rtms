@@ -13,7 +13,6 @@ interface Props {
   role: string;
 }
 
-/** Approved / unapproved / dropped split, then umbrella vs single projects */
 const ProjectStatusPanel = ({ data, projects, role }: Props) => {
   const approved = data?.approved ?? 0;
   const unapproved = data?.unapproved ?? 0;

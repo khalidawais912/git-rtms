@@ -1,14 +1,14 @@
 import { format } from "date-fns";
 import { useState } from "react";
 import { DateRange, RangeKeyDict } from "react-date-range";
-import "react-date-range/dist/styles.css"; // Main style file
+import "react-date-range/dist/styles.css";
 import "react-date-range/dist/theme/default.css";
 import { RangeType } from "../types";
 const DateRangeFilter = () => {
   const [state, setState] = useState<RangeType[]>([
     {
-      startDate: undefined, // Initially no start date selected
-      endDate: undefined, // Initially no end date selected
+      startDate: undefined,
+      endDate: undefined,
       key: "selection",
     },
   ]);
@@ -17,8 +17,8 @@ const DateRangeFilter = () => {
     const { selection } = ranges;
     setState([
       {
-        startDate: selection.startDate, // Assign directly; already Date | undefined
-        endDate: selection.endDate, // Assign directly; already Date | undefined
+        startDate: selection.startDate,
+        endDate: selection.endDate,
         key: selection.key || "selection",
       },
     ]);
@@ -40,7 +40,7 @@ const DateRangeFilter = () => {
         ranges={state}
         onChange={handleSelect}
         moveRangeOnFirstSelection={false}
-        maxDate={new Date()} // Optional: Restrict future dates
+        maxDate={new Date()}
         dateDisplayFormat="dd/MM/yyyy"
       />
       <p>

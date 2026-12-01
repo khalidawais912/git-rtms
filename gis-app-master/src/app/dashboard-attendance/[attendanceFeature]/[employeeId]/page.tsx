@@ -50,29 +50,18 @@ const EmployeeProfilePage = ({ params }: Props) => {
   });
   useEffect(() => onMount(), [onMount]);
 
-  // State for search input
   const [searchTerm] = useState("");
 
-  // State for filtered data
   const [filteredData] = useState<AttendanceList[]>([]);
 
-  // Handle search logic
 
-  // Update searchTerm and clear search if empty
+  const [rows, setRows] = useState(10);
+  const [currentPage, setCurrentPage] = useState(1);
 
-  // for sorting
-
-
-  // for selecting rows per page
-  const [rows, setRows] = useState(10); // Default to 11 rows per page
-  const [currentPage, setCurrentPage] = useState(1); // Track the current page
-
-  // Paginate data to display only the current page's rows
   const paginatedData = (
     searchTerm ? filteredData : data?.dailyAttandance
   )?.slice((currentPage - 1) * rows, currentPage * rows);
 
-  // download with pdf or excel
   const keys = Object.keys(
     data && data?.dailyAttandance.length > 0 ? data.dailyAttandance[0] : "",
   );
@@ -80,13 +69,13 @@ const EmployeeProfilePage = ({ params }: Props) => {
     (key) => key !== "employeePicture" && key !== "employeeDesignation",
   );
   const columns = keysForPDF.map((key) => ({
-    header: formatKeyName(key), // Format key for header
-    dataKey: key, // Use the key for data mapping
+    header: formatKeyName(key),
+    dataKey: key,
   }));
 
   const tableRows = (searchTerm ? filteredData : data?.dailyAttandance)?.map(
     (data, index: number) => {
-      const row: Record<string, unknown> = { srNo: index + 1 }; // Initialize row with srNo
+      const row: Record<string, unknown> = { srNo: index + 1 };
 
       keysForPDF.forEach((key) => {
         switch (key) {
@@ -109,7 +98,7 @@ const EmployeeProfilePage = ({ params }: Props) => {
             }`;
             break;
           default:
-            row[key] = data[key as keyof AttendanceList]; // Handle any additional keys dynamically
+            row[key] = data[key as keyof AttendanceList];
         }
       });
 
@@ -154,8 +143,6 @@ const EmployeeProfilePage = ({ params }: Props) => {
   }, Today`;
 
 
-  // Export to Excel function
-
   return (
     <>
       {isLoading && <Loader />}
@@ -175,7 +162,6 @@ const EmployeeProfilePage = ({ params }: Props) => {
 
           <section className="px-5 pt-2 pb-3 ">
             <div className="row">
-              {/* Box 1: Present */}
               <div className="col-lg-2 col-md-3 col-sm-4 mb-4">
                 <div
                   className="px-3 pt-3 pb-1 shadow h-100"
@@ -194,7 +180,6 @@ const EmployeeProfilePage = ({ params }: Props) => {
                 </div>
               </div>
 
-              {/* Box 2: Late Arrival */}
               <div className="col-lg-2 col-md-3 col-sm-4 mb-4">
                 <div
                   className="rounded-5 px-3 pt-3 pb-1 shadow h-100"
@@ -213,7 +198,6 @@ const EmployeeProfilePage = ({ params }: Props) => {
                 </div>
               </div>
 
-              {/* Box 3: Left Early */}
               <div className="col-lg-2 col-md-3 col-sm-4 mb-4">
                 <div
                   className="rounded-5 px-3 pt-3 pb-1 shadow h-100"
@@ -232,7 +216,6 @@ const EmployeeProfilePage = ({ params }: Props) => {
                 </div>
               </div>
 
-              {/* Box 4: Visit */}
               <div className="col-lg-2 col-md-3 col-sm-4 mb-4">
                 <div
                   className="rounded-5 px-3 pt-3 pb-1 shadow h-100"
@@ -251,7 +234,6 @@ const EmployeeProfilePage = ({ params }: Props) => {
                 </div>
               </div>
 
-              {/* Box 5: Leave */}
               <div className="col-lg-2 col-md-3 col-sm-4 mb-4">
                 <div
                   className="rounded-5 px-3 pt-3 pb-1 shadow h-100"
@@ -270,7 +252,6 @@ const EmployeeProfilePage = ({ params }: Props) => {
                 </div>
               </div>
 
-              {/* Box 6: Absent */}
               <div className="col-lg-2 col-md-3 col-sm-4 mb-4">
                 <div
                   className="rounded-5 px-3 pt-3 pb-1 shadow h-100"
@@ -302,12 +283,11 @@ const EmployeeProfilePage = ({ params }: Props) => {
                   </p>
                 </div>
 
-                {/* Dotted border and form section */}
                 <div
                   className="col-12 col-sm-12 col-md-6 position-relative"
                   style={{
                     borderLeft: "none",
-                  }} /* Remove border from small devices */
+                  }}
                 >
                   <div className="mt-3 mt-md-0 ">
                     <h3 className="h5 h-md-3" style={{ fontSize: "24px" }}>
@@ -333,8 +313,6 @@ const EmployeeProfilePage = ({ params }: Props) => {
               </div>
             </div>
           </section>
-
-          {/* Custom styles for responsive dotted border */}
 
           <section className="mx-5 pt-2 pb-2">
             <div className="row d-flex justify-content-between">

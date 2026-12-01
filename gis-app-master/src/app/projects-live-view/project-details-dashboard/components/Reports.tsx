@@ -72,10 +72,9 @@ const Reports = ({ reports }: Props) => {
                             width: "17px",
                             height: "17px",
                             padding: "4.3px",
-                            // 👇 ADD THESE THREE FLEXBOX PROPERTIES 👇
                             display: "flex",
-                            justifyContent: "center", // Centers horizontally
-                            alignItems: "center", // Centers vertically
+                            justifyContent: "center",
+                            alignItems: "center",
                           }}
                         >
                           <PiFilePdfBold

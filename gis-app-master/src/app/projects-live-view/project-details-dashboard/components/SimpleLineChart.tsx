@@ -127,7 +127,7 @@ const SimpleLineChart = ({ data }: Props) => {
         },
         yaxis: {
           labels: {
-            formatter: (value) => `${value}%`, // Append '%' to y-axis labels
+            formatter: (value) => `${value}%`,
             style: {
               colors: "#fff",
               fontSize: "0.269rem",
@@ -172,9 +172,9 @@ const SimpleLineChart = ({ data }: Props) => {
             <div
               className="position-absolute d-flex flex-wrap justify-content-between w-100"
               style={{
-                bottom: "-15px", // Move it *below* the chart container slightly
+                bottom: "-15px",
                 left: 0,
-                padding: "0px 30px 10px 30px", // Add a little horizontal padding for edges
+                padding: "0px 30px 10px 30px",
               }}
             >
               <div className="d-flex align-items-center gap-1">

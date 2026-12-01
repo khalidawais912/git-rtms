@@ -15,7 +15,6 @@ import Button from "@/components/Button";
 import SubmitButton from "@/components/Form/SubmitButton";
 import CustomLabel from "@/components/Form/CustomLabel";
 
-// FileList only exists in the browser, so check it lazily to keep SSR from crashing
 const fileList = z.custom<FileList>(
   (value) => typeof FileList !== "undefined" && value instanceof FileList,
 );

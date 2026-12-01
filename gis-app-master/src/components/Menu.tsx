@@ -73,9 +73,9 @@ const Menu = ({
       {showTides && (
         <>
           <motion.div
-            initial={{ x: -200, y: 200 }} // Start from Y position (dynamic)
-            animate={{ x: 0, y: randomValue1 }} // Move to Y = 0 (top)
-            transition={{ duration: 3, ease: "easeInOut" }} // Control duration and easing
+            initial={{ x: -200, y: 200 }}
+            animate={{ x: 0, y: randomValue1 }}
+            transition={{ duration: 3, ease: "easeInOut" }}
             style={{ position: "absolute", zIndex: 1, left: -50, right: 0 }}
           >
             <Image unoptimized width={170} height={170}
@@ -86,9 +86,9 @@ const Menu = ({
           </motion.div>
 
           <motion.div
-            initial={{ x: 200, y: 200 }} // Start from Y position (dynamic)
-            animate={{ x: -200, y: randomValue2 }} // Move to Y = 0 (top)
-            transition={{ duration: 2, ease: "easeInOut" }} // Control duration and easing
+            initial={{ x: 200, y: 200 }}
+            animate={{ x: -200, y: randomValue2 }}
+            transition={{ duration: 2, ease: "easeInOut" }}
             style={{ position: "absolute", zIndex: 0, left: -35, right: 0 }}
           >
             <Image unoptimized width={170} height={170}

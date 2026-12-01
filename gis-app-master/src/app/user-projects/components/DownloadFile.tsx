@@ -646,7 +646,6 @@ const DownloadFile = () => {
               </div>
             </div>
 
-            {/* <!--Table 01 Start--> */}
             <div className="col mb-5">
               <div className="row d-flex justify-content-start">
                 <div className="col-9 border border-2 border-dark p-5 pt-3">
@@ -688,10 +687,8 @@ const DownloadFile = () => {
                 </div>
               </div>
             </div>
-            {/* <!--Table 01 End--> */}
             <div style={{ marginBottom: "300px" }}></div>
 
-            {/* <!--Table 02 Start--> */}
             <div className="col mb-5">
               <div className="row d-flex flex-column justify-content-start align-items-start">
                 <div className="col-9 border border-2 border-dark p-5 pt-3">
@@ -773,8 +770,6 @@ const DownloadFile = () => {
                       </tbody>
                     </table>
                   </>
-                  {/* <!--Table 02 End--> */}
-                  {/* <!--Table 03 Start--> */}
                   <>
                     <h4 className="fw-bold pt-3" style={{ color: "#0070C0" }}>
                       3. Major Deliverables{" "}
@@ -890,9 +885,7 @@ const DownloadFile = () => {
                       </tbody>
                     </table>
                   </>
-                  {/* <!--Table 03 End--> */}
                   <>
-                    {/* <!--Table 04 Start--> */}
                     <h4
                       className="fw-bold pt-5 pb-5"
                       style={{ color: "#0070C0" }}
@@ -963,14 +956,12 @@ const DownloadFile = () => {
                       </tbody>
                     </table>
 
-                    {/* <!--Table 04 End--> */}
                   </>
                 </div>
               </div>
             </div>
             <div style={{ marginBottom: "190px" }}></div>
 
-            {/* <!--Table 05 Start--> */}
             <div className="col mb-5">
               <div className="row d-flex flex-column justify-content-start align-items-start">
                 <div className="col-9 border border-2 border-dark p-5 pt-3">
@@ -1047,9 +1038,7 @@ const DownloadFile = () => {
                       </tbody>
                     </table>
                   </>
-                  {/* <!--Table 05 End--> */}
                   <>
-                    {/* <!--Table 06 Start--> */}
 
                     <h4 className="fw-bold" style={{ color: "#0070C0" }}>
                       6. Financial Analysis
@@ -1206,7 +1195,6 @@ const DownloadFile = () => {
                       </tbody>
                     </table>
 
-                    {/* <!--Table 06 End--> */}
                   </>
                 </div>
               </div>
@@ -1214,7 +1202,6 @@ const DownloadFile = () => {
 
             <div style={{ marginBottom: "110px" }}></div>
 
-            {/* <!--Table 07 Start--> */}
             <div className="col mb-5">
               <div className="row d-flex justify-content-start">
                 <div className="col-9 border border-2 border-dark p-5 pt-3">
@@ -1263,11 +1250,9 @@ const DownloadFile = () => {
                 </div>
               </div>
             </div>
-            {/* <!--Table 07 End--> */}
 
             <div style={{ marginBottom: "100px" }}></div>
 
-            {/* <!--Photo Gallery--> */}
             <div className="col mb-5">
               <div className="row d-flex justify-content-start">
                 <div className="col-9 border border-2 border-dark p-5 pt-3">

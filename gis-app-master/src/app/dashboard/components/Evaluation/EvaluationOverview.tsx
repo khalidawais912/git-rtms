@@ -44,11 +44,9 @@ const VISIT_COLUMNS = [...SUBMITTED_COLUMNS, "userName"];
 
 interface Config {
   modalId: string;
-  /** The `filter` of GetProjectsListByStatus. */
   filter: string;
   label: string;
   columns: string[];
-  /** A count of 0 has nothing to show. */
   allowOpen?: boolean;
 }
 
@@ -59,7 +57,6 @@ interface Props {
   onFiltersChange: (filters: FilterData[]) => void;
 }
 
-/** Evaluation Dashboard, in the same design as the Monitoring one. Every number opens its projects. */
 const EvaluationOverview = ({ data, role, filters, onFiltersChange }: Props) => {
   const fields = useUserFilters();
   const { bigScreen, toggleBigScreen } = useBigScreen();
@@ -120,8 +117,6 @@ const EvaluationOverview = ({ data, role, filters, onFiltersChange }: Props) => 
     return opens(config, <MiniCard icon={icon} value={fmt(value ?? 0)} label={label} color={color} disabled={none} />);
   };
 
-  // PC-IV numbers come from the dashboard (with its filters); PC-V numbers from
-  // /api/pcv/overview/counts (no filters). Each half opens the list of that type.
   const listHref = (view: ProjectView) => (type: string) => `/proformas/all?type=${type}&view=${view}&dashboardType=EVALUATION`;
   const statusTiles: SplitTile[] = [
     {

@@ -8,13 +8,11 @@ import { DistrictList } from "../types";
 import type { BaseLayer } from "./EvaluationLeafletCanvas";
 import { OUTCOME_COLOR, outcomePins } from "./outcome";
 
-// Leaflet needs the browser
 const EvaluationLeafletCanvas = dynamic(() => import("./EvaluationLeafletCanvas"), {
   ssr: false,
   loading: () => <div className={mon.mapLoading}>Loading map…</div>,
 });
 
-/** "Where we evaluated": one pin per district, coloured by its evaluation outcome. */
 const EvaluationOutcomeMap = ({ districts }: { districts: DistrictList[] }) => {
   const cardRef = useRef<HTMLDivElement>(null);
   const [baseLayer, setBaseLayer] = useState<BaseLayer>("map");

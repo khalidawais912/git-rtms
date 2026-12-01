@@ -1,17 +1,12 @@
-// this component uses dynamic aniamtion selection if no animation is passed via props
-
 "use client";
 import { ReactNode, useState, useMemo } from "react";
 import { Modal } from "react-bootstrap";
 import "./CustomModal.css";
 import { AnimationSpeed } from "../types";
 
-// Animation type definitions
 export type ModalAnimationType =
   | "none"
   | "slide-right"
-  // | "slide-left"
-  // | "slide-top"
   | "slide-bottom"
   | "zoom-in";
 interface Props {
@@ -27,7 +22,6 @@ interface Props {
   buttonColumn?: string;
   dialogClassName?: string;
 
-  // 🎨 ANIMATION PROPS
   animation?: ModalAnimationType;
   animationSpeed?: AnimationSpeed;
   backdropAnimation?: boolean;
@@ -62,7 +56,6 @@ const CustomModal = ({
 }: Props) => {
   const [show, setShow] = useState(false);
 
-  // 🎲 Pick random animation only if props not provided
   const randomAnimation = useMemo<ModalAnimationType>(
     () =>
       animation ??
@@ -99,7 +92,6 @@ const CustomModal = ({
     return body;
   };
 
-  // 🎨 Build animation class names
   const getAnimationClassName = () => {
     if (randomAnimation === "none") return "";
 

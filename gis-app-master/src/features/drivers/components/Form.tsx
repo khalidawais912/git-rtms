@@ -97,7 +97,6 @@ const Form = ({ api, method, id, setRefresh }: Props) => {
     e.preventDefault();
     if (e.dataTransfer.files && e.dataTransfer.files[0]) {
       setSelectedFile(e.dataTransfer.files[0]);
-      // Do your upload logic here
     }
   };
 

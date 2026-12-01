@@ -25,8 +25,6 @@ const SimplePieChart = ({ financialAnalysis, projectProfile, data }: Props) => {
       )?.values[0]?.value;
     setCalculatedData(["30%", "70%"]);
 
-    // Initialize series and labels
-
     const parsedLabels = financialAnalysis?.attributes
       .slice(1, -2)
       .map((attribute) => attribute.label);
@@ -41,7 +39,6 @@ const SimplePieChart = ({ financialAnalysis, projectProfile, data }: Props) => {
   useEffect(() => onFinancialAnalysisChange(), [financialAnalysis, projectProfile, onFinancialAnalysisChange]);
 
   const onSeriesChange = useEffectEvent(() => {
-    // Render chart only when both series and labels are initialized
     if (chartRef?.current && series?.length && labels?.length) {
       const chartOptions: ApexOptions = {
         chart: {
@@ -54,16 +51,16 @@ const SimplePieChart = ({ financialAnalysis, projectProfile, data }: Props) => {
           width: 0,
         },
         legend: {
-          show: true, // Keep the legend visible if needed
-          position: "bottom", // Position legend at the bottom
+          show: true,
+          position: "bottom",
           onItemHover: {
-            highlightDataSeries: false, // Disable highlighting on hover
+            highlightDataSeries: false,
           },
           fontSize: "16px",
           fontWeight: "500",
         },
         dataLabels: {
-          enabled: true, // Enable data labels on the chart slices
+          enabled: true,
           formatter: function (val, opts) {
             return (
               opts.w.globals.series[opts.seriesIndex].toString() +
@@ -161,7 +158,6 @@ const SimplePieChart = ({ financialAnalysis, projectProfile, data }: Props) => {
 
       chart.render();
 
-      // Cleanup the chart on component unmount
       return () => {
         chart.destroy();
       };

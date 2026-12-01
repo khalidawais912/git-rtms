@@ -7,17 +7,11 @@ interface Props {
   label: string;
   placeholder: string;
   hint: string;
-  /**
-   * Throw to keep the pop-up open and show the message under the input.
-   * `addMore` is true for "Save & add more": the caller keeps the pop-up open.
-   */
   onSave: (name: string, addMore: boolean) => Promise<void>;
   onClose: () => void;
-  /** Show "Save & add more" (used for documents). */
   allowAddMore?: boolean;
 }
 
-/** Add pop-up for every level (main category, sub-category, document): one name, Cancel and Save. */
 const AddCategoryModal = ({
   title,
   label,
@@ -30,7 +24,6 @@ const AddCategoryModal = ({
   const [name, setName] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState<"save" | "more" | null>(null);
-  /** Names saved with "Save & add more" while this pop-up was open. */
   const [added, setAdded] = useState<string[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -52,7 +45,6 @@ const AddCategoryModal = ({
     try {
       await onSave(name, addMore);
       if (addMore) {
-        // Ready for the next one
         setAdded((prev) => [...prev, name.trim()]);
         setName("");
         setBusy(null);

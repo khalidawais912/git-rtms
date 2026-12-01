@@ -5,9 +5,7 @@ import { useEffect, useState } from "react";
 import { fetchPcivSubmittedReports, fetchSubmittedReports } from "../services";
 
 export interface ReviewCount {
-  /** Reports sent to or by this user */
   total: number;
-  /** Reports waiting for this user as focal person (the red badge) */
   pending: number;
 }
 
@@ -16,7 +14,6 @@ const count = (reports: SubmittedReport[] | undefined, userId: number): ReviewCo
   pending: reports?.filter((r) => r.submittedTo === userId && r.isFocalPerson === true).length ?? 0,
 });
 
-/** Report Review and PC-IV Review counts, same sources as the old dashboard cards */
 export const useReviewCounts = ({ withPciv }: { withPciv: boolean }) => {
   const { userId } = useUserInfo();
   const [reports, setReports] = useState<SubmittedReport[]>();

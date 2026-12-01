@@ -66,8 +66,6 @@ const RecordingStaffTrackingMap = ({
     }
   };
 
-  // Helper function to interpolate between two points
-
   const onMount = useEffectEvent(() => {
     fetchRecordingData();
   });
@@ -79,7 +77,7 @@ const RecordingStaffTrackingMap = ({
 
       const animate = (timestamp: number) => {
         if (!startTime) startTime = timestamp;
-        const progress = (timestamp - startTime) / 1000; // 1 second per movement
+        const progress = (timestamp - startTime) / 1000;
         const start = path[arrayIndex];
         const end = path[arrayIndex + 1];
 
@@ -88,10 +86,10 @@ const RecordingStaffTrackingMap = ({
         setPosition({ lat, lng });
 
         if (progress < 1) {
-          requestAnimationFrame(animate); // Continue animation until progress is complete
+          requestAnimationFrame(animate);
         } else {
-          setPosition(end); // Snap to end position at the end
-          setArrayIndex((prevIndex) => prevIndex + 1); // Move to the next point
+          setPosition(end);
+          setArrayIndex((prevIndex) => prevIndex + 1);
         }
       };
 

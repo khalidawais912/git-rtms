@@ -1,8 +1,4 @@
 "use client";
-/* RTMES loader for loading states.
-   - variant="page": route loading / redirects. Keeps the full-screen RTMES loader (AppLoader) on screen.
-   - variant="inline" (default): the same design, compact, covering its container (tables, modals, panels).
-     The logo fills and the count rises towards 90% until the content arrives and this unmounts. */
 import styles from "@/components/AppLoader/AppLoader.module.css";
 import { stepMessage } from "@/components/AppLoader/AppLoader";
 import LoaderLogo from "@/components/AppLoader/LoaderLogo";

@@ -21,12 +21,11 @@ const WorkInProgressScaled = () => {
               style={{
                 background: "#141518",
                 border: ".43px solid #1D1F25",
-                padding: "8px", // smaller vertical padding
-                lineHeight: 1, // makes height tight
+                padding: "8px",
+                lineHeight: 1,
               }}
             >
               <GiHamburgerMenu style={{ padding: "2px 1px" }} size={16} />{" "}
-              {/* increased icon size */}
             </Button>
             <Button
               className="btn rounded-start rounded-pill text-white d-flex align-items-center justify-content-center"

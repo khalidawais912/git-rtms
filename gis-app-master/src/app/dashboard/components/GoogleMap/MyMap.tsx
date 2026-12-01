@@ -91,7 +91,6 @@ const MyMap = ({
       (district) => district.id === districtId,
     )?.districtName;
 
-    // Update otherFilters
     setOtherFilters((prevFilters) => {
       const updatedFilters = [...prevFilters];
       const districtFilterIndex = updatedFilters.findIndex(
@@ -99,18 +98,16 @@ const MyMap = ({
       );
 
       if (districtFilterIndex !== -1) {
-        // If "District" filter exists, update it
         updatedFilters[districtFilterIndex].filterValues = districtName!;
       } else {
-        // Otherwise, add a new filter
         updatedFilters.push({
           filterIdentifier: "District",
           filterValues: districtName!,
         });
       }
-      return updatedFilters; // Return updated filters
+      return updatedFilters;
     });
-    handleDistrictClick(districtId, !isActive); // Toggle project markers
+    handleDistrictClick(districtId, !isActive);
     if (
       activeFilter === "cmInitiative"
     ) {
@@ -164,8 +161,7 @@ const MyMap = ({
 
   const handleBackButtonClick = async () => {
     setShowButton(false);
-    setActiveDistrict(null); // Reset to show all districts
-    // Update otherFilters
+    setActiveDistrict(null);
     setOtherFilters((prevFilters) => {
       const updatedFilters = [...prevFilters];
       const districtFilterIndex = updatedFilters.findIndex(
@@ -173,14 +169,13 @@ const MyMap = ({
       );
 
       if (districtFilterIndex !== -1) {
-        // If "District" filter exists, remove it
         return prevFilters.filter(
           (filter) =>
             filter.filterIdentifier !==
             updatedFilters[districtFilterIndex].filterIdentifier,
         );
       }
-      return updatedFilters; // Return updated filters
+      return updatedFilters;
     });
     if (
       activeFilter === "cmInitiative"
@@ -218,7 +213,7 @@ const MyMap = ({
       setIsInRange(width <= 768);
     };
 
-    handleResize(); // Check on initial render
+    handleResize();
     window.addEventListener("resize", handleResize);
 
     return () => window.removeEventListener("resize", handleResize);
@@ -256,11 +251,11 @@ const MyMap = ({
             </div>
             <div className="col position-relative">
               <motion.span
-                animate={{ opacity: [0, 1, 1, 0] }} // Keyframes: fade in and out
+                animate={{ opacity: [0, 1, 1, 0] }}
                 transition={{
-                  duration: 2, // Time for one complete cycle
-                  repeat: Infinity, // Loop animation infinitely
-                  ease: "easeInOut", // Smoother transition
+                  duration: 2,
+                  repeat: Infinity,
+                  ease: "easeInOut",
                 }}
               >
                 <Image
@@ -448,7 +443,6 @@ const MapUpdater = ({
       });
       map.fitBounds(bounds);
     } else {
-      // Reset to default center if needed
       map.panTo({ lat: 31.1704, lng: 72.7097 });
       map.setZoom(7);
     }

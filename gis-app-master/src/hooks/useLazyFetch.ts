@@ -5,8 +5,8 @@ import apiClient, { AxiosError, CanceledError } from "@/services/client";
 
 interface FetchProps {
   endpoint: string;
-  method?: "GET" | "PUT" | "POST"; // Specify request type (default is "GET")
-  body?: unknown; // Request config for GET or body data for PUT
+  method?: "GET" | "PUT" | "POST";
+  body?: unknown;
 }
 
 const useLazyFetch = <T>() => {

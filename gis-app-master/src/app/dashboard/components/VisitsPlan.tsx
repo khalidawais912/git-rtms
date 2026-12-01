@@ -41,7 +41,6 @@ interface Props {
   getProjectsList: (status: string) => Promise<void>;
   projectsData: ProjectsList[];
   setProjectsData: Dispatch<SetStateAction<ProjectsList[] | undefined>>;
-  /** Custom card that opens the plan (the monitoring dashboard's Quick tools) */
   trigger?: ReactNode;
   buttonColumn?: string;
 }
@@ -80,7 +79,6 @@ const VisitsPlan = ({
     handleSubmit();
   }, []);
 
-  // Filter and map keys
   const filteredKeys =
     projectsData.length > 0 &&
     Object.keys(projectsData[0])
@@ -101,7 +99,6 @@ const VisitsPlan = ({
       .map((key) => key as keyof ProjectsList);
 
 
-  // Export to Excel function
   const exportToExcel = (plan: VisitsPlan) => {
     const headers = [
       "Sr No.",

@@ -26,13 +26,12 @@ const TableHeader = ({
   status,
   searchClassName,
 }: Props) => {
-  const [, setIsInputFocused] = useState(false); // Detect input focus
+  const [, setIsInputFocused] = useState(false);
 
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Handle clicks outside the input field
   useEffect(() => {
-    if (typeof window === "undefined") return; // Prevents SSR crash
+    if (typeof window === "undefined") return;
     const handleClickOutside = (event: MouseEvent) => {
       if (
         inputRef.current &&

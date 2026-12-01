@@ -12,7 +12,6 @@ const useBackground = (background: string, isImage: boolean = false) => {
       document.body.style.background = background;
     }
 
-    // Cleanup function
     return () => {
       document.body.style.background = "";
       document.body.style.backgroundImage = "";

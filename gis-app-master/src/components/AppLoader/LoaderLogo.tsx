@@ -1,7 +1,6 @@
 import { CSSProperties } from "react";
 import styles from "./AppLoader.module.css";
 
-/** Official logo: a grey copy underneath, the colour copy revealed from the bottom up as progress grows */
 const LoaderLogo = ({ progress, className }: { progress: number; className: string }) => (
   <div className={className} aria-hidden="true">
     <div className={`${styles.layer} ${styles.gray}`}>

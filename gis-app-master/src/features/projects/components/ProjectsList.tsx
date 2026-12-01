@@ -34,32 +34,28 @@ const ProjectsList = ({ dashboardType }: { dashboardType?: string }) => {
   const { data: sectorsData } = useSectors();
   const { data: superGroups } = useSuperGroups();
   const { data: users } = useAuthentication();
-  const [, setOriginalData] = useState<Project[]>([]); // Store the original data
+  const [, setOriginalData] = useState<Project[]>([]);
   const [isPageLimit, setPageLimit] = useState(false);
 
 
   const notifyCreate = (message: string) => toast.success(message);
   const notifyError = (message: string) => toast.error(message);
 
-  // State for search input
   const [searchTerm, setSearchTerm] = useState("");
 
-  // State for filtered data
   const [filteredData, setFilteredData] = useState<Project[]>([]);
 
-  // Handle search logic
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
     setCurrentPage(1);
     const filtered = data.filter((item) =>
       [item.id.toString(), item.gsNo, item.name, item.status]
-        .filter((field) => field) // Remove undefined fields
+        .filter((field) => field)
         .map((field) => field.toLowerCase())
         .some((field) => field.includes(e.target.value.toLowerCase())),
     );
     setFilteredData(filtered);
   };
 
-  // Update searchTerm and clear search if empty
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchTerm(e.target.value);
     handleSearch(e);
@@ -69,7 +65,6 @@ const ProjectsList = ({ dashboardType }: { dashboardType?: string }) => {
     setOriginalData(data);
   }, [data]);
 
-  // for sorting
   const [sortConfig, setSortConfig] = useState<{
     key: keyof Project;
     direction: "asc" | "desc";
@@ -91,13 +86,9 @@ const ProjectsList = ({ dashboardType }: { dashboardType?: string }) => {
   };
 
 
-  // for selecting rows per page
-  const [rows, setRows] = useState(11); // Default to 11 rows per page
-  const [currentPage, setCurrentPage] = useState(1); // Track the current page
+  const [rows, setRows] = useState(11);
+  const [currentPage, setCurrentPage] = useState(1);
 
-  // Determine the data to display for the current page
-
-  // Paginate data to display only the current page's rows
   const paginatedData = (searchTerm ? filteredData : data).slice(
     (currentPage - 1) * rows,
     currentPage * rows,

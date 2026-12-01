@@ -61,7 +61,6 @@ const TimelineBothCustomAndGoogle = ({
 
 export default TimelineBothCustomAndGoogle;
 
-// for google map routes
 interface DirectionProps {
   setGoogleDuration: Dispatch<SetStateAction<string | undefined>>;
   recordingData: StaffTracking[];
@@ -89,7 +88,7 @@ function Directions({ setGoogleDuration, recordingData }: DirectionProps) {
       new routesLibrary.DirectionsRenderer({
         map,
         polylineOptions: {
-          strokeColor: "#25b814", // Change this to your desired color
+          strokeColor: "#25b814",
           strokeOpacity: 1,
           strokeWeight: 6,
         },
@@ -100,11 +99,10 @@ function Directions({ setGoogleDuration, recordingData }: DirectionProps) {
   const onDirectionsServiceChange = useEffectEvent(() => {
     if (!directionsService || !directionsRenderer) return;
 
-    // Add an outline polyline
     const outlinePolyline = new google.maps.Polyline({
-      strokeColor: "#198a0c", // Outline color
+      strokeColor: "#198a0c",
       strokeOpacity: 0.6,
-      strokeWeight: 13, // Thickness of the outline (greater than the route)
+      strokeWeight: 13,
       map,
     });
 
@@ -132,7 +130,6 @@ function Directions({ setGoogleDuration, recordingData }: DirectionProps) {
       .then((response) => {
         directionsRenderer.setDirections(response);
         setRoutes(response?.routes);
-        // Extract the route and apply it to the outline polyline
         const path = response.routes[0].overview_path;
         outlinePolyline.setPath(path);
       });
@@ -146,7 +143,7 @@ function Directions({ setGoogleDuration, recordingData }: DirectionProps) {
 
   if (!leg) return null;
 
-  setGoogleDuration(leg.duration?.text); // Send duration to parent
+  setGoogleDuration(leg.duration?.text);
   return (
     <div
       className="col-auto position-absolute p-2"
@@ -165,7 +162,6 @@ function Directions({ setGoogleDuration, recordingData }: DirectionProps) {
   );
 }
 
-// for custom routes
 interface RoutePolylineProps {
   routeCoordinates: { lat: number; lng: number }[];
   recordingData: StaffTracking[];
@@ -238,31 +234,27 @@ function RoutePolyline({
     const outerRoutePath = new google.maps.Polyline({
       path: routeCoordinates,
       geodesic: true,
-      strokeColor: "#FF0000", // Line color
+      strokeColor: "#FF0000",
       strokeOpacity: 0.6,
-      strokeWeight: 13, // Line thickness
+      strokeWeight: 13,
     });
-    // Create a new Polyline
     const routePath = new google.maps.Polyline({
       path: routeCoordinates,
       geodesic: true,
-      strokeColor: "#db6969", // Line color
+      strokeColor: "#db6969",
       strokeOpacity: 1,
-      strokeWeight: 6, // Line thickness
+      strokeWeight: 6,
     });
 
-    // Add the Polyline to the map
     outerRoutePath.setMap(map);
     routePath.setMap(map);
 
-    // Optional: Adjust the viewport to include all the coordinates
     const bounds = new google.maps.LatLngBounds();
     routeCoordinates.forEach((coord) => bounds.extend(coord));
     map.fitBounds(bounds);
 
     setOfficerDuration(calculateDuration(recordingData));
 
-    // Cleanup function to remove the Polyline when the component unmounts
     return () => {
       routePath.setMap(null);
     };

@@ -139,7 +139,6 @@ const Form = ({
   ]);
 
   const [show, setShow] = useState(false);
-  // error messages
   const errorMessages = {
     created: "Created Successfully",
     labelError: "Please add Label!",
@@ -153,7 +152,6 @@ const Form = ({
     setShow(true);
     if (method === "PUT") {
       try {
-        // send a POST request to the server to add the product
         const response = await apiClient.get(`${api}/${id}`);
         const itemData = response.data.data;
         setFormData({
@@ -270,7 +268,6 @@ const Form = ({
     }));
   }
 
-  // Function to handle adding new option
   const addNewOption = () => {
     setOptionsData((prevOptions) => [
       ...prevOptions,
@@ -309,10 +306,9 @@ const Form = ({
     isReadOnly,
     isRemoveable,
     isMaster,
-    formData.attributeType, // ✅ only include this specific key
+    formData.attributeType,
   ]);
 
-  // Update optionsData state when activeStates change
   useEffect(() => {
     setOptionsData((prevOptions) =>
       prevOptions.map((option, i) => ({
@@ -343,31 +339,30 @@ const Form = ({
             removeable: isRemoveable ? 1 : 0,
             isMaster: isMaster ? 1 : 0,
             attributeCode:
-              formData.attributeCode === "" ? null : formData.attributeCode, // Change 0 to null
+              formData.attributeCode === "" ? null : formData.attributeCode,
             validationRegx:
-              formData.validationRegx === "" ? null : formData.validationRegx, // Change 0 to null
+              formData.validationRegx === "" ? null : formData.validationRegx,
             placeholder:
-              formData.placeholder === "" ? null : formData.placeholder, // Change 0 to null
+              formData.placeholder === "" ? null : formData.placeholder,
             attributeType:
-              formData.attributeType === "" ? null : formData.attributeType, // Change 0 to null
-            unit: formData.unit === "" ? null : formData.unit, // Change 0 to null
+              formData.attributeType === "" ? null : formData.attributeType,
+            unit: formData.unit === "" ? null : formData.unit,
             verificationType:
               formData.verificationType === ""
                 ? null
-                : formData.verificationType, // Change 0 to null
+                : formData.verificationType,
             evaluationFormula:
               formData.evaluationFormula === ""
                 ? null
-                : formData.evaluationFormula, // Change 0 to null
+                : formData.evaluationFormula,
             errorMessage:
-              formData.errorMessage === "" ? null : formData.errorMessage, // Change 0 to null
-            remarks: formData.remarks === "" ? null : formData.remarks, // Change 0 to null
-            parentId: formData.parentId === 0 ? null : formData.parentId, // Change 0 to null
+              formData.errorMessage === "" ? null : formData.errorMessage,
+            remarks: formData.remarks === "" ? null : formData.remarks,
+            parentId: formData.parentId === 0 ? null : formData.parentId,
             smdpIdentifier:
-              formData.smdpIdentifier === "" ? null : formData.smdpIdentifier, // Change 0 to null
+              formData.smdpIdentifier === "" ? null : formData.smdpIdentifier,
           };
 
-          // send a POST request to the server to add the product
           if (method === "POST") {
             await apiClient({
               method,

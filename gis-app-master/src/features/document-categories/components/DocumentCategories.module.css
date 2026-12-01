@@ -8,7 +8,6 @@
   --dc-row-hover: #f6f8fc;
   --dc-danger: #c0392b;
 
-  /* one accent per step: main = blue, sub = indigo, documents = teal */
   --dc-step1: #2f4f9f;
   --dc-step1-light: #4a6fc4;
   --dc-step2: #3b3f9e;
@@ -22,7 +21,6 @@
   color: var(--dc-text);
 }
 
-/* ---------- top bar ---------- */
 .topBar {
   display: flex;
   align-items: center;
@@ -74,7 +72,6 @@
   font-weight: 600;
 }
 
-/* ---------- title ---------- */
 .titleRow {
   display: flex;
   align-items: flex-start;
@@ -114,7 +111,6 @@
   font-size: 16px;
 }
 
-/* ---------- steps strip: numbered circles joined by a fading line ---------- */
 .steps {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -179,7 +175,6 @@
   font-size: 14px;
 }
 
-/* ---------- columns ---------- */
 .columns {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -214,7 +209,6 @@
   --accent-soft: #e9f5f4;
 }
 
-/* coloured banner with a soft circle in the corner */
 .panelHeader {
   position: relative;
   display: flex;
@@ -316,7 +310,6 @@
   padding: 18px 22px 8px;
 }
 
-/* ---------- buttons ---------- */
 .primaryButton {
   display: flex;
   align-items: center;
@@ -462,7 +455,6 @@
   font-size: 14px;
 }
 
-/* ---------- rows ---------- */
 .list {
   margin-top: 14px;
 }
@@ -553,7 +545,6 @@
   color: var(--dc-danger);
 }
 
-/* Delete is disabled when the category is used on a PC-IV (tooltip says why) */
 .iconButton:disabled {
   opacity: 0.35;
   cursor: not-allowed;
@@ -611,7 +602,6 @@
   font-size: 14px;
 }
 
-/* ---------- add main category pop-up ---------- */
 .modalBackdrop {
   position: fixed;
   inset: 0;
@@ -722,7 +712,6 @@
   cursor: not-allowed;
 }
 
-/* names saved with "Save & add more" */
 .modalAdded {
   margin: 10px 0 0;
   padding: 8px 12px;
@@ -733,7 +722,6 @@
   font-weight: 600;
 }
 
-/* ---------- add document: Required document and Required for ---------- */
 .modal {
   max-height: calc(100vh - 32px);
   overflow-y: auto;
@@ -743,7 +731,6 @@
   color: var(--dc-danger);
 }
 
-/* a box like the design's checkbox: rounded, blue with a white tick when on */
 .check {
   appearance: none;
   flex: none;
@@ -876,12 +863,10 @@
   gap: 12px;
 }
 
-/* the last one alone on its row takes the full width, as in the design */
 .reqGrid > .reqOption:last-child:nth-child(odd) {
   grid-column: 1 / -1;
 }
 
-/* under a document's name: "Required · All" or "Optional" */
 .docText {
   flex: 1;
   min-width: 0;
@@ -891,7 +876,6 @@
   display: block;
 }
 
-/* the guide: highlight a required document in red; a click changes where it is required */
 .docReq {
   display: inline-flex;
   align-items: center;
@@ -919,7 +903,6 @@
   opacity: 1;
 }
 
-/* Required for: the confirm before a document becomes required */
 .reqConfirm {
   margin-top: 22px;
   padding: 18px 20px;
@@ -960,7 +943,6 @@
   }
 }
 
-/* ---------- delete confirmation ---------- */
 .modalSmall {
   width: min(620px, 100%);
 }

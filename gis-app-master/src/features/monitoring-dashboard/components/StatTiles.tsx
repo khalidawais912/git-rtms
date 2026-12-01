@@ -24,7 +24,6 @@ interface Tile {
   color?: string;
 }
 
-/** One half of the programme tile's footer: a count that opens its own projects */
 interface Part {
   config: ProjectsModalConfig;
   label: string;
@@ -35,13 +34,11 @@ interface Part {
 interface SplitProps {
   tile: Tile;
   parts: Part[];
-  /** Tile class besides .tile: the programme tile's own colours */
   className?: string;
   projects: ProjectsListState;
   role: string;
 }
 
-/** A tile whose foot is split in two counts, each opening its own projects */
 const SplitTile = ({ tile, parts, className = "", projects, role }: SplitProps) => (
   <div
     className={`${styles.tile} ${className} ${styles.heroSplit}`}
@@ -94,13 +91,7 @@ const SplitTile = ({ tile, parts, className = "", projects, role }: SplitProps) 
   </div>
 );
 
-/**
- * Seven key figures; each opens the projects behind it. The four report tiles follow the MRI bands
- * of 2026-11-30: Good > 75, Average > 50 to 75, Marginal > 25 to 50, Critical ≤ 25. The first (programme) tile also splits its
- * projects into "Cost ≥ 800M" and, of those, "+ Util. ≥ 20%".
- */
 const StatTiles = ({ data, program, projects, role }: Props) => {
-  // Counts and lists of "Cost ≥ 800M" and "+ Util. ≥ 20%" come from the server (see fetchProjects800M)
   const name = PROGRAM_LABEL[program];
   const tableLabel = program === "cmInitiative" ? "CM Initiatives project Table" : "ADP Projects";
 
@@ -149,25 +140,28 @@ const StatTiles = ({ data, program, projects, role }: Props) => {
     color: "var(--info)",
   };
 
-  // MainDashboard umbralla / single, with the lists the Project status panel already opens
   const monitoredParts: Part[] = [
     {
       config: {
         modalId: "MonitoredMultiple",
-        status: "umbralla",
-        label: "Punjab / Multiple District Projects",
-        columns: "cmAdp",
-        allowLink: false,
+        status: "NoOfProjectUmbrella",
+        label: "Punjab / Multiple District Projects Monitored",
+        columns: "noOfProjects",
       },
       label: "Punjab / Multiple District",
-      title: "Projects spread over Punjab or more than one district (umbrella)",
-      value: data?.umbralla,
+      title: "Monitored projects with district Punjab or Multiple District",
+      value: data?.noofProjectUmbrella,
     },
     {
-      config: { modalId: "MonitoredSingle", status: "single", label: "Single Site Projects", columns: "cmAdp", allowLink: false },
+      config: {
+        modalId: "MonitoredSingle",
+        status: "NoOfProjectSingle",
+        label: "Single Site Projects Monitored",
+        columns: "noOfProjects",
+      },
       label: "Single site",
-      title: "Projects at one site",
-      value: data?.single,
+      title: "Monitored projects in one district",
+      value: data?.noofProjectSingle,
     },
   ];
 

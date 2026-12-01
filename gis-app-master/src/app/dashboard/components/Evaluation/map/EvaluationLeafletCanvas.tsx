@@ -5,14 +5,11 @@ import { Fragment, useEffect, useMemo } from "react";
 import { MapContainer, Marker, TileLayer, Tooltip, useMap, ZoomControl } from "react-leaflet";
 import styles from "./EvaluationLeafletMap.module.css";
 
-/** One pin on the map. */
 export interface MapPin {
   key: string;
   lat: number;
   lng: number;
-  /** Blue when left out. */
   color?: string;
-  /** Small line above the name, e.g. "Lahore District". */
   kicker: string;
   name: string;
   facts: { label: string; value: string | number }[];
@@ -20,7 +17,6 @@ export interface MapPin {
 
 export type BaseLayer = "map" | "sat";
 
-/** All of Punjab, as in the design. */
 const PUNJAB_BOUNDS: [[number, number], [number, number]] = [
   [28.0, 69.6],
   [33.9, 75.3],
@@ -40,7 +36,6 @@ const pinIcon = (color: string) =>
     html: `<svg width="28" height="38" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 1C5.9 1 1 5.8 1 11.8 1 20 12 31 12 31s11-11 11-19.2C23 5.8 18.1 1 12 1z" fill="${color}" stroke="#fff" stroke-width="2"/><circle cx="12" cy="11.6" r="4.2" fill="#fff"/></svg>`,
   });
 
-/** Fits Punjab once, and re-measures after full screen or a resize. */
 const ViewController = () => {
   const map = useMap();
 
@@ -64,11 +59,9 @@ const ViewController = () => {
 interface Props {
   pins: MapPin[];
   baseLayer?: BaseLayer;
-  /** The card decides the map's size. */
   className?: string;
 }
 
-/** Leaflet map: the light grey Esri map, or satellite, and one pin per place. */
 const EvaluationLeafletCanvas = ({ pins, baseLayer = "map", className = styles.map }: Props) => {
   const center = useMemo<[number, number]>(() => [31.1704, 72.7097], []);
 

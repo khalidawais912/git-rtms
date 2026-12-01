@@ -34,13 +34,11 @@ const FilterModal = ({
 }: Props) => {
   const [count, setCount] = useState(otherFilters.length);
 
-  // Ref array for select elements to reset them on "Reset" click
   const selectRefs = useRef<Array<HTMLSelectElement | null>>([]);
   const [, setSelectedIndices] = useState<{
     [key: number]: boolean;
   }>({});
 
-  // Handler for select change
   const handleSelectChange = (
     identifier: string,
     value: string,
@@ -68,7 +66,6 @@ const FilterModal = ({
         }
       }
 
-      // Update count based on updated filters
       setCount(updatedFilters.length);
 
       return updatedFilters;
@@ -76,9 +73,8 @@ const FilterModal = ({
 
   };
 
-  // Reset function to clear filters and reset selects
   const handleReset = () => {
-    setOtherFilters([]); // Clear the filter data
+    setOtherFilters([]);
     setSelectedIndices({});
     setCount(0);
     if (activeFilter === "cmInitiative") {
@@ -86,10 +82,9 @@ const FilterModal = ({
     } else {
       handleSubmit([...adpFilters]);
     }
-    // Reset each select element to the default (first) option
     selectRefs.current.forEach((select) => {
       if (select) {
-        select.selectedIndex = 0; // Reset select element to the first option
+        select.selectedIndex = 0;
       }
     });
   };

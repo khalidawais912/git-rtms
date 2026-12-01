@@ -28,7 +28,6 @@ import {
   PcivReportTrail,
 } from "../types";
 
-// TipTap needs the browser
 const RemarksEditor = dynamic(() => import("@/components/RemarksEditor/RemarksEditor"), {
   ssr: false,
 });
@@ -37,11 +36,8 @@ interface Props {
   pcivId: number;
   userId: number;
   users: ReportHistoryUser[];
-  /** Newest first; used to name the person a refer back goes to. */
   history: PcivReportTrail[];
-  /** Called after a button succeeded (reload lists) or when the PC-IV changed under us. */
   onDone: () => void;
-  /** Closes the surrounding modal after a button succeeded. */
   onClose?: () => void;
   labels?: PcivPanelLabels;
 }
@@ -51,13 +47,6 @@ const buttonStyle = (enabled: boolean) => ({
   color: enabled ? "#0039CE" : "#454545",
 });
 
-/**
- * Workflow buttons for one PC-IV. The server decides which buttons this user has
- * (GET .../buttons); this panel only renders them:
- * - Refer back: a checkbox, the server sends it one level back.
- * - Forward: the next level from GET .../forward-to (a picker when several).
- * - Complete / Cancel: the Assistant Director's final steps, confirmed first.
- */
 const PcivActionPanel = ({
   pcivId,
   userId,
@@ -105,7 +94,6 @@ const PcivActionPanel = ({
     load();
   }, [load]);
 
-  // The person who last sent it to this user (not by a refer back) gets the refer back.
   const referBackTo = useMemo(() => {
     const sentToMe = history.find(
       (h) => h.mark_to === userId && h.action !== PCIV_ACTION.REFER_BACK,
@@ -141,7 +129,6 @@ const PcivActionPanel = ({
       onDone();
     } catch (err) {
       toast.error(err instanceof PcivApiError ? err.message : "Something went wrong");
-      // 403 / 409: someone else acted or the step changed; show the current buttons
       if (err instanceof PcivApiError && (err.code === 403 || err.code === 409)) {
         await load();
         onDone();
@@ -177,7 +164,6 @@ const PcivActionPanel = ({
     );
   }
 
-  // Buttons shown next to the remarks: refer back alone when the checkbox is on.
   const actionButtons: PcivButton[] = isReferback
     ? ["referBack"]
     : buttons.filter((b) => b !== "referBack");

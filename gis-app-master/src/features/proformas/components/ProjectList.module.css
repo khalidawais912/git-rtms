@@ -1,6 +1,3 @@
-/* Total PC(IV)s / Total PC(V)s list, from the RTMES design (RTMES-secretary-pc):
-   a filter rail on the left, then the head, the PC-IV / PC-V choice and a plain table
-   with a page total and a grand total. --tc / --td / --tb = the colour of the type shown. */
 .page {
   --pc4: #3570bd;
   --pc4-dark: #24508c;
@@ -32,7 +29,6 @@
   --tb: var(--pc5-bg);
 }
 
-/* ---------- filter rail ---------- */
 .rail {
   width: 60px;
   overflow: hidden auto;
@@ -158,7 +154,6 @@
   cursor: pointer;
 }
 
-/* ---------- main ---------- */
 .main {
   display: flex;
   flex-direction: column;
@@ -174,7 +169,6 @@
   margin-bottom: 14px;
 }
 
-/* the tile's icon in the type's colour, before the title */
 .titleIcon {
   flex: none;
   width: 52px;
@@ -310,7 +304,6 @@
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--tc) 16%, transparent);
 }
 
-/* ---------- table ---------- */
 .box {
   flex: 1 1 auto;
   min-height: 0;
@@ -405,7 +398,6 @@ td.name {
   color: var(--ink);
 }
 
-/* the name opens the proforma PDF */
 .nameLink {
   display: block;
   padding: 0;
@@ -549,7 +541,6 @@ td.name {
 
 }
 
-/* the search inside the rail fills the rail */
 .railPanel .search input {
   width: 100%;
   height: 40px;

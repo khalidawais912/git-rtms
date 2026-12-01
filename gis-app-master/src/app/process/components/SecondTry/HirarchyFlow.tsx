@@ -53,7 +53,6 @@ function HirarchyFlow({
       incomingMap[edge.target].push(edge.source);
     });
 
-    // Find the root node (no incoming edges)
     const rootNode = nodes.find((node) => !incomingMap[node.id]);
 
     if (!rootNode) return;
@@ -71,9 +70,8 @@ function HirarchyFlow({
       children.forEach(dfs);
     };
 
-    dfs(rootNode.id); // Start DFS from root
+    dfs(rootNode.id);
 
-    // Update node display label based on new order
     setNodes((prev) =>
       prev.map((node) => {
         const newIndex = ordered.findIndex((n) => n.id === node.id);
@@ -94,7 +92,6 @@ function HirarchyFlow({
   };
 
   const onEdgesChange2 = useEffectEvent(() => {
-    // Recalculate node display indexes on edge change
     updateDisplayIndexesFromEdges();
   });
   useEffect(() => onEdgesChange2(), [edges, onEdgesChange2]);

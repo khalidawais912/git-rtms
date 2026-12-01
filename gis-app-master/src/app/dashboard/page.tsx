@@ -15,7 +15,6 @@ const DashboardPage = async ({ searchParams }: Props) => {
   const cookieStore = await cookies();
   const role = cookieStore.get("role")?.value;
 
-  // Administrative secretary can only access Evaluation
   if (role?.toLowerCase() === "administrative secretary") {
     return <DashboardEvaluation />;
   }

@@ -29,18 +29,10 @@ const ALL_TAB_ID = 0;
 interface Props {
   users: ReportHistoryUser[];
   title?: string;
-  /** Optional export button for the rows on screen (e.g. the page's DownloadWrapper). */
   renderDownload?: (rows: PcivInboxReport[], fileName: string) => ReactNode;
-  /** Page-specific tabs; defaults to Pending / Sent / Completed / Cancelled. */
   tabDefinitions?: PcivTabDefinition[];
-  /** Wording of the workflow buttons inside the modal. */
   panelLabels?: PcivPanelLabels;
-  /** Text of the row's open button; defaults to "Take Action" / "View History". */
   rowButtonLabel?: (row: PcivInboxReport, pending: boolean, tabLabel: string) => string;
-  /**
-   * Load each open PC-IV's history so tabs can tell a refer back from a submit or
-   * forward (the inbox has the same status for both). One request per open PC-IV.
-   */
   withLastAction?: boolean;
 }
 
@@ -59,11 +51,6 @@ const formatTime = (date: string) =>
     hour12: true,
   });
 
-/**
- * The PC-IV inbox: every PC-IV the user has now or last acted on, split into
- * "Pending with me", "Sent by me", "Completed" and "Cancelled". Opening a row shows
- * its history and the workflow buttons the server gives this user.
- */
 const PcivInboxList = ({
   users,
   title = "List of Reports",
@@ -82,7 +69,6 @@ const PcivInboxList = ({
   const [selectedTab, setSelectedTab] = useState<number>();
   const [searchTerm, setSearchTerm] = useState("");
 
-  // Open the first pending PC-IV on load, and the next one after each action.
   const shouldOpenPending = useRef(true);
 
   useEffect(() => {
@@ -124,7 +110,6 @@ const PcivInboxList = ({
     [data, userId, tabDefinitions],
   );
 
-  // First "waiting for me" tab that has rows, otherwise All
   useEffect(() => {
     if (selectedTab !== undefined || tabs.length === 0) return;
     const pending = tabs.find((t) => t.pending && t.count > 0);

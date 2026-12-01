@@ -17,7 +17,7 @@ export const getGreenGradientColor = (id: string): ChartGradient => {
     id,
     from: "#00E331",
     to: "#00911F",
-    direction: "vertical", // optional
+    direction: "vertical",
   };
 };
 
@@ -25,7 +25,7 @@ const BarChartTile = ({ chartSize = "small", data }: Props) => {
 
   const myChartData: MyBarChartType[] = data.map((item, i) => ({
     label: item.userName,
-    value: item.totalAssignedProjects, // 🔥 dynamic field access
+    value: item.totalAssignedProjects,
     gradient: getGreenGradientColor(`ap-gradient-color-${i}`),
   }));
 

@@ -21,7 +21,6 @@ export const schema = z.object({
   submittedPCIVDate: z.string().datetime().optional(),
 });
 
-// Infer the TypeScript type from the schema
 export type MarktoEvaluation = z.infer<typeof schema>;
 
 interface Props {

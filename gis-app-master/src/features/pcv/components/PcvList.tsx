@@ -19,10 +19,6 @@ const SCOPES: { id: Scope; label: string }[] = [
   { id: "department", label: "My department" },
 ];
 
-/**
- * PC-Vs (annual performance reports) of the user's department. "Created by me"
- * asks the server for `mine=true`; "My department" for all of the department's.
- */
 const PcvList = () => {
   const router = useRouter();
   const [scope, setScope] = useState<Scope>("mine");

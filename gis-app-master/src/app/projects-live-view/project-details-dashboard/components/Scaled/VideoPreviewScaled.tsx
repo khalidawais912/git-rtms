@@ -12,7 +12,7 @@ const VideoPreviewScaled = ({ data }: Props) => {
       style={{
         position: "relative",
         width: "100%",
-        height: "540px", // 👈 set a height!
+        height: "540px",
         border: "1px solid #fff",
         borderRadius: "10px",
         overflow: "hidden",

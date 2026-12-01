@@ -5,11 +5,9 @@ import styles from "./TypeSwitch.module.css";
 interface Props {
   value: ProformaType;
   onChange: (type: ProformaType) => void;
-  /** Total of each type; undefined while it loads. */
   counts: Partial<Record<ProformaType, number>>;
 }
 
-/** "Choose proforma type": PC-IV or PC-V, the chosen one marked "Showing" (RTMES design). */
 const TypeSwitch = ({ value, onChange, counts }: Props) => (
   <div className={styles.wrap}>
     <p className={styles.question} id="proforma-type-question">

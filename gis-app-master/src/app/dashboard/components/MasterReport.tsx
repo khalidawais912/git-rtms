@@ -52,12 +52,12 @@ const MasterReport = () => {
 
   const handleSelectAllMRStatus = () => {
     if (selectAllMRStatus) {
-      setMRStatus([]); // Unselect all
+      setMRStatus([]);
     } else {
-      const allValues = masterReportStatues.map((_, i) => i); // [0, 1, 2, ...]
-      setMRStatus(allValues); // Select all
+      const allValues = masterReportStatues.map((_, i) => i);
+      setMRStatus(allValues);
     }
-    setSelectAllMRStatus(!selectAllMRStatus); // Toggle state
+    setSelectAllMRStatus(!selectAllMRStatus);
   };
 
   const handleMRStatusChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -114,7 +114,7 @@ const MasterReport = () => {
           (err as AxiosError<ErrorResponse>).message,
       );
     } finally {
-      setSubmitting(false); // Always run after try/catch
+      setSubmitting(false);
     }
   };
 

@@ -43,10 +43,6 @@ const errorMessage = (err: unknown) =>
 const deleteBlockedReason = (node: DocumentCategoryNode) =>
   `Used on ${plural(node.usedOnPcivCount, "PC-IV")}. Rename instead.`;
 
-/**
- * Super Admin screen for the document category tree
- * (main category → sub-category → document), on /api/document-category.
- */
 const DocumentCategories = () => {
   const router = useRouter();
   const [tree, setTree] = useState<DocumentCategoryNode[]>();
@@ -55,19 +51,15 @@ const DocumentCategories = () => {
   const [categoryId, setCategoryId] = useState<number>();
   const [subId, setSubId] = useState<number>();
   const [search, setSearch] = useState("");
-  /** Which "Add" pop-up is open. */
   const [adding, setAdding] = useState<"main" | "sub" | "document" | null>(null);
-  /** The row whose delete pop-up is open. */
   const [deleting, setDeleting] = useState<{
     node: DocumentCategoryNode;
     message: string;
     done: string;
   } | null>(null);
   const [editingId, setEditingId] = useState<number | null>(null);
-  /** The document whose "Required for" pop-up is open. */
   const [settingFor, setSettingFor] = useState<DocumentCategoryNode | null>(null);
 
-  /** 401 → login, 403 → back; returns true when the error was handled that way. */
   const leaveOnAuthError = useCallback(
     (err: unknown) => {
       if (!(err instanceof DocumentCategoryApiError)) return false;
@@ -85,7 +77,6 @@ const DocumentCategories = () => {
     [router],
   );
 
-  /** The server's tree is the only source; never patched by hand. */
   const reload = useCallback(async () => {
     const data = await getDocumentCategories();
     setTree(data);
@@ -106,7 +97,6 @@ const DocumentCategories = () => {
   }, [reload, leaveOnAuthError]);
 
   const categories = useMemo(() => tree ?? [], [tree]);
-  /** The server keeps several proformas per document (script 036). */
   const several = useMemo(() => supportsSeveral(tree), [tree]);
   const category = categories.find((c) => c.id === categoryId) ?? categories[0];
   const sub = category?.children.find((s) => s.id === subId) ?? category?.children[0];
@@ -118,10 +108,6 @@ const DocumentCategories = () => {
       : categories;
   }, [categories, search]);
 
-  /**
-   * Runs a change, then refetches the tree (selection is kept by id).
-   * Re-throws so the form keeps open and shows the message under the input.
-   */
   const change = async <T,>(action: () => Promise<T>, done: string) => {
     try {
       const result = await action();
@@ -131,13 +117,11 @@ const DocumentCategories = () => {
       return result;
     } catch (err) {
       if (leaveOnAuthError(err)) return undefined;
-      // 404: someone else changed the tree; show the current one
       if (err instanceof DocumentCategoryApiError && err.code === 404) await reload();
       throw err;
     }
   };
 
-  /** Opens the delete pop-up; the text says what goes with it and where staff stop seeing it. */
   const remove = (node: DocumentCategoryNode, childWord: string, done: string) => {
     const children = node.childCount
       ? `Its ${plural(node.childCount, childWord, childWord === "sub-category" ? "sub-categories" : undefined)} will be removed too. `
@@ -157,7 +141,6 @@ const DocumentCategories = () => {
       await change(() => deleteDocumentCategory(deleting.node.id), deleting.done);
       setDeleting(null);
     } catch (err) {
-      // 409: it was used on a PC-IV after the screen loaded; show the current tree
       await reload().catch(() => undefined);
       throw err;
     }
@@ -229,7 +212,6 @@ const DocumentCategories = () => {
       </div>
 
       <div className={styles.columns}>
-        {/* ---------- Step 1: main categories ---------- */}
         <section className={styles.panel}>
           <header className={styles.panelHeader}>
             <span className={styles.panelIcon}>
@@ -328,7 +310,6 @@ const DocumentCategories = () => {
           </div>
         </section>
 
-        {/* ---------- Step 2: sub-categories ---------- */}
         <section className={`${styles.panel} ${styles.panelSub}`}>
           <header className={styles.panelHeader}>
             <span className={styles.panelIcon}>
@@ -427,7 +408,6 @@ const DocumentCategories = () => {
           )}
         </section>
 
-        {/* ---------- Step 3: documents ---------- */}
         <section className={`${styles.panel} ${styles.panelDocs}`}>
           <header className={styles.panelHeader}>
             <span className={styles.panelIcon}>

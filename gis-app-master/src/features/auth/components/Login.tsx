@@ -22,7 +22,6 @@ import styles from "./Login.module.css";
 const SUCCESS_MESSAGE = "Logged In Successfully!";
 const ERROR_MESSAGE = "Username or Password is not Correct!";
 
-/** Saves the login response as session cookies, all expiring with the token. */
 const saveLoginSession = (data: LoginData) =>
   saveSession(
     {
@@ -41,7 +40,6 @@ const saveLoginSession = (data: LoginData) =>
     new Date(data.expiration),
   );
 
-/** Backend's message for HTTP errors or a refused login, else the default message. */
 const getErrorMessage = (err: unknown) => {
   if (err instanceof AxiosError) {
     return (

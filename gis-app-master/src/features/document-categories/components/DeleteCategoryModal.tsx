@@ -4,14 +4,11 @@ import styles from "./DocumentCategories.module.css";
 
 interface Props {
   name: string;
-  /** What else goes and where staff stop seeing it. */
   message: string;
-  /** Throw to keep the pop-up open and show the server's message (e.g. 409 "used on 3 PC-IVs"). */
   onConfirm: () => Promise<void>;
   onClose: () => void;
 }
 
-/** Delete confirmation for any level: "Keep it" or "Delete". */
 const DeleteCategoryModal = ({ name, message, onConfirm, onClose }: Props) => {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);

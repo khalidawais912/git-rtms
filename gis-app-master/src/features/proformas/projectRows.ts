@@ -3,15 +3,12 @@ import { PCV_MAX_SUBMISSIONS, PCV_STATUS, PCV_STATUS_NAME, PcvListItem, PcvOverv
 import { ProformaType } from "./adapters";
 import { formatDate } from "./utils";
 
-/** One row of the PC-IV / PC-V projects table, the same shape for both types. */
 export interface ProjectRow {
   id: number;
   name: string;
-  /** Small line under the name, e.g. "Completed 30 Jun 2023". */
   nameNote: string;
   gs: string;
   sector: string;
-  /** Rs million; undefined when the server does not send it. */
   cost?: number;
   sponsor: string;
   exec: string;
@@ -19,16 +16,11 @@ export interface ProjectRow {
   division: string;
   district: string;
   sne?: boolean;
-  /** PC-V only: "Year 2 of 5". */
   year: string;
-  /** PC-V only: the financial year reported on, "FY 2025-26", shown above the year. */
   fy: string;
-  /** PC-V only: when that year's report is due, "31 Jul 2026". */
   due: string;
   status: string;
-  /** PC-V: the proforma PDF, opened from the name. */
   pdfPath?: string;
-  /** PC-IV: the id its PDF is generated from, opened from the name. */
   pc4PdfId?: number;
 }
 
@@ -37,11 +29,9 @@ export type ColumnKey = keyof Omit<ProjectRow, "nameNote" | "fy" | "pdfPath" | "
 export interface Column {
   key: ColumnKey;
   label: string;
-  /** Cell style: name, gs, wide text or a right-aligned number. */
   kind?: "name" | "gs" | "wide" | "num";
 }
 
-/** Same columns, labels and order as the design. */
 export const COLUMNS: Record<ProformaType, Column[]> = {
   pc4: [
     { key: "id", label: "ID" },
@@ -74,7 +64,6 @@ export const COLUMNS: Record<ProformaType, Column[]> = {
 
 const text = (v: unknown) => (typeof v === "string" ? v.trim() : v == null ? "" : String(v));
 
-/** A PC-IV project from GetProjectsListByStatus. */
 export const pc4Row = (p: ProjectsList): ProjectRow => ({
   id: p.id,
   name: text(p.name),
@@ -95,20 +84,13 @@ export const pc4Row = (p: ProjectsList): ProjectRow => ({
   pc4PdfId: p.pcIvmainId || undefined,
 });
 
-/**
- * The table opened from a dashboard tile: PC-IV by the dashboard's filter (the same one its
- * old pop-up table used), PC-V by status. The first two are Secretary tiles, the rest
- * Evaluation Dashboard tiles.
- */
 export type ProjectView = "submittedToDgme" | "takeUp" | "submittedByDept" | "inProgress" | "assigned" | "referBack";
 
 export interface ProjectViewInfo {
   title: string;
   pc4Filter: string;
   pc5Statuses: number[];
-  /** The dashboard the tile is on, for "Back to Dashboard". */
   back: string;
-  /** An Evaluation Dashboard tile: the list keeps ?dashboardType=EVALUATION, so the top bar stays on Evaluation. */
   evaluation?: boolean;
 }
 
@@ -138,11 +120,6 @@ const agencyNames = (list: unknown) =>
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-/**
- * The financial year a PC-V reports on and its due date. A PC-V is due by 31 July for the
- * financial year (July to June) that just ended, so one submitted in Nov 2026 reports on
- * FY 2025-26, due 31 Jul 2026. Empty without a submission date.
- */
 export const reportYear = (submissionDate?: string | null) => {
   const d = submissionDate ? new Date(submissionDate) : null;
   if (!d || Number.isNaN(d.getTime())) return { fy: "", due: "" };
@@ -150,11 +127,6 @@ export const reportYear = (submissionDate?: string | null) => {
   return { fy: `FY ${end - 1}-${String(end % 100).padStart(2, "0")}`, due: `31 ${MONTHS[6]} ${end}` };
 };
 
-/**
- * A PC-V from GetALLPCVs or /api/pcv/overview. GS No., cost and district are not in either
- * response yet: they are read if the server starts sending them; the location stands in for
- * the district.
- */
 export const pc5Row = (p: PcvListItem | PcvOverviewItem): ProjectRow => {
   const extra = p as PcvOverviewItem & Record<string, unknown>;
   return {
@@ -187,7 +159,6 @@ export interface RowFilters {
 
 export const EMPTY_FILTERS: RowFilters = { search: "", district: "", sector: "", year: "", status: "" };
 
-/** Every word of the search must appear in the row; the selects match exactly. */
 export const filterRows = (rows: ProjectRow[], f: RowFilters) => {
   const words = f.search.toLowerCase().trim().split(/\s+/).filter(Boolean);
   return rows.filter(
@@ -219,6 +190,5 @@ export const totalCost = (rows: ProjectRow[]) => rows.reduce((n, r) => n + (r.co
 export const money = (n: number) =>
   n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-/** Sorted distinct non-empty values, for the filter selects. */
 export const distinct = (rows: ProjectRow[], key: "district" | "sector" | "year" | "status") =>
   Array.from(new Set(rows.map((r) => r[key]).filter(Boolean))).sort();

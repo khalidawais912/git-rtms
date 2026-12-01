@@ -1,4 +1,3 @@
-/** Login account returned by GET /api/Authentication/users. */
 export interface Authentication {
   id: number;
   userName: string;
@@ -10,7 +9,6 @@ export interface Authentication {
   roleId: string;
 }
 
-/** Staff profile returned by GET /api/Users/GetAllUsers. */
 export interface User {
   id: number;
   name: string;
@@ -28,13 +26,11 @@ export interface User {
   userImage: string;
 }
 
-/** A role the user can be assigned in the role form. */
 export interface RoleOption {
   id: number;
   name: string;
 }
 
-/** Officer returned by GET /api/Authentication/GetOfficers. */
 export interface Officer {
   id: number;
   departmentId: number;
@@ -47,7 +43,6 @@ export interface Officer {
   roleName: string;
 }
 
-/** User or officer returned by GET /api/Authentication/GetAllOfficersList. */
 export interface ReportHistoryUser {
   id: number;
   userName: string;

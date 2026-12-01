@@ -6,10 +6,10 @@ const WaveAnimation = () => {
   return (
     <>
       <motion.div
-        initial={{ x: 0, y: 150 }} // Start from off-screen or higher Y position
-        animate={{ x: 0, y: -50 }} // End position (smoothly move down)
-        transition={{ duration: 2, ease: "easeInOut" }} // Duration of the animation
-        style={{ position: "absolute", zIndex: 1, left: -50, right: 0 }} // Set proper z-index
+        initial={{ x: 0, y: 150 }}
+        animate={{ x: 0, y: -50 }}
+        transition={{ duration: 2, ease: "easeInOut" }}
+        style={{ position: "absolute", zIndex: 1, left: -50, right: 0 }}
       >
         <Image unoptimized width={1440} height={200}
           src="/images/attendance/wave1Blue.png"
@@ -19,10 +19,10 @@ const WaveAnimation = () => {
       </motion.div>
 
       <motion.div
-        initial={{ x: -300, y: 100 }} // Start from off-screen or higher Y position
-        animate={{ x: 0, y: -50 }} // End position (smoothly move down)
-        transition={{ duration: 3, ease: "easeInOut" }} // Same duration for smooth animation
-        style={{ position: "absolute", zIndex: 0, left: 0, right: 0 }} // Set proper z-index
+        initial={{ x: -300, y: 100 }}
+        animate={{ x: 0, y: -50 }}
+        transition={{ duration: 3, ease: "easeInOut" }}
+        style={{ position: "absolute", zIndex: 0, left: 0, right: 0 }}
       >
         <Image unoptimized width={1440} height={200}
           src="/images/attendance/wave2Blue.png"

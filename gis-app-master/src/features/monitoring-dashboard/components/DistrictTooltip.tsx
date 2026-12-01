@@ -19,11 +19,9 @@ const FINDING_LABEL: Record<Finding, string> = {
   critical: "Critical",
 };
 
-/** Worst finding in the district decides its colour */
 export const districtFinding = (d: DistrictList): Finding =>
   d.crtical > 0 ? "critical" : (d.marginal ?? 0) > 0 ? "marginal" : d.average > 0 ? "average" : "good";
 
-/** District card shown when pointing at a map circle */
 const DistrictTooltip = ({ district }: { district: DistrictList }) => {
   const finding = districtFinding(district);
   const { good, average, crtical } = district;

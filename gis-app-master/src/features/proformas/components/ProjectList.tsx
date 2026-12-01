@@ -63,7 +63,6 @@ const VIEW_ICON: Record<ProjectView, ReactNode> = {
   referBack: <Undo2 size={24} />,
 };
 
-/** PC-IV projects: the same call the dashboard's projects table made. */
 const loadPc4 = async (view?: ProjectView) => {
   const filter = view ? PROJECT_VIEWS[view].pc4Filter : "all";
   const { data } = await apiClient.get<{ data: ProjectsList[] | null }>(
@@ -72,14 +71,12 @@ const loadPc4 = async (view?: ProjectView) => {
   return (data.data ?? []).map(pc4Row);
 };
 
-/** A tile's PC-Vs from /api/pcv/overview, one call per status; every PC-V without a tile. */
 const loadPc5 = async (view?: ProjectView) => {
   if (!view) return (await getPcvList(false)).map(pc5Row);
   const lists = await Promise.all(PROJECT_VIEWS[view].pc5Statuses.map(getPcvOverview));
   return lists.flat().map(pc5Row);
 };
 
-/** The PC-IV PDF is made on request, as the dashboard's old pop-up table did. */
 const openPc4Pdf = async (pcIvId: number) => {
   try {
     const { data } = await apiClient.post<{ data?: string }>(`${GENERATE_REPORT_API}/GenerateReportPCIVForWeb?pcIVid=${pcIvId}`);
@@ -114,7 +111,6 @@ type FilterKey = keyof RowFilters;
 
 interface Props {
   initialType: ProformaType;
-  /** Only the proformas of this dashboard tile; every proforma when left out. */
   view?: ProjectView;
 }
 
@@ -152,11 +148,6 @@ const cell = (col: Column, r: ProjectRow): ReactNode => {
 const cellClass = (col: Column) =>
   col.kind === "num" ? styles.num : col.kind === "name" ? styles.name : col.kind === "wide" ? styles.wide : col.kind === "gs" ? styles.gs : undefined;
 
-/**
- * Total PC(IV)s / Total PC(V)s (RTMES design): every proforma of the chosen type in one
- * plain table, with filters in a rail on the left, sortable columns, a page total and a
- * grand total of the cost. Opened from the Total tiles on the Secretary dashboard.
- */
 const ProjectList = ({ initialType, view }: Props) => {
   const router = useRouter();
   const [type, setType] = useState<ProformaType>(initialType);
@@ -185,7 +176,6 @@ const ProjectList = ({ initialType, view }: Props) => {
     router.replace(`/proformas/all?type=${type}${view ? `&view=${view}` : ""}${evaluation}`, { scroll: false });
   }, [type, view, router]);
 
-  // Escape closes the filter rail.
   useEffect(() => {
     if (!railOpen) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setRailOpen(false);
@@ -202,9 +192,7 @@ const ProjectList = ({ initialType, view }: Props) => {
 
   const all = data[type];
   const title = view ? PROJECT_VIEWS[view].title : TITLE[type];
-  /** "PC(V) Submitted by Department" in the totals and the file name. */
   const fullTitle = view ? `${TYPE_LABEL[type]} ${title}` : title;
-  // A tile's list has one status (or two close ones), so no Status column.
   const columns = view ? COLUMNS[type].filter((c) => c.key !== "status") : COLUMNS[type];
 
   const shown = useMemo(() => {
@@ -277,7 +265,6 @@ const ProjectList = ({ initialType, view }: Props) => {
 
   return (
     <div className={styles.page} data-type={type}>
-      {/* ---------- Advance Search ---------- */}
       <aside className={`${styles.rail} ${railOpen ? styles.railOpen : ""}`} aria-label="Advance search">
         {!railOpen ? (
           <div className={styles.railIcons}>

@@ -66,7 +66,6 @@ describe("grammar helpers", () => {
   });
 
   it("textMap and posAt map text offsets back to document positions", () => {
-    // doc: <p>Ab</p><p>Cd</p>  → positions: p1 text at 1, p2 text at 5
     const para = (text: string) => ({
       isTextblock: true,
       isText: false,

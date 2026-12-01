@@ -34,18 +34,14 @@ import { JsonNode, toMarkdown } from "./markdown";
 import styles from "./RemarksEditor.module.css";
 
 interface Props {
-  /** Called with the remarks as Markdown on every change ("" when empty). */
   onChange: (markdown: string) => void;
   placeholder?: string;
   ariaLabel?: string;
   disabled?: boolean;
 }
 
-/* ---------- grammar underlines ---------- */
-
 const flagsKey = new PluginKey<DecorationSet>("grammarFlags");
 
-/** Underlines the words the grammar check flagged; the marks follow the text as it changes. */
 const GrammarFlags = Extension.create({
   name: "grammarFlags",
   addProseMirrorPlugins() {
@@ -77,8 +73,6 @@ const showFlags = (editor: Editor, list: GrammarSuggestion[]) => {
   editor.view.dispatch(editor.state.tr.setMeta(flagsKey, DecorationSet.create(editor.state.doc, decos)));
 };
 
-/* ---------- toolbar ---------- */
-
 interface ToolProps {
   label: string;
   icon: ReactNode;
@@ -96,19 +90,12 @@ const Tool = ({ label, icon, onClick, active, disabled }: ToolProps) => (
     title={label}
     aria-label={label}
     aria-pressed={active}
-    // keep the selection in the editor
     onMouseDown={(e) => e.preventDefault()}
   >
     {icon}
   </button>
 );
 
-/**
- * Rich text editor for workflow remarks: headings, bold, italic, code, links, lists, quotes,
- * code blocks and rules, undo / redo, the browser's spell check, and a "Check grammar"
- * button (LanguageTool) whose suggestions can be applied one by one or all at once.
- * The remarks are passed on as Markdown, the format the workflow history shows.
- */
 const RemarksEditor = ({ onChange, placeholder = "Description", ariaLabel = "Remarks", disabled }: Props) => {
   const [suggestions, setSuggestions] = useState<GrammarSuggestion[]>();
   const [checking, setChecking] = useState(false);
@@ -119,7 +106,6 @@ const RemarksEditor = ({ onChange, placeholder = "Description", ariaLabel = "Rem
     shouldRerenderOnTransaction: true,
     editable: !disabled,
     extensions: [
-      // Underline and strike are left out: Markdown (how remarks are stored) cannot show them.
       StarterKit.configure({
         underline: false,
         strike: false,
@@ -135,7 +121,6 @@ const RemarksEditor = ({ onChange, placeholder = "Description", ariaLabel = "Rem
     },
     onUpdate: ({ editor: e, transaction }) => {
       onChange(toMarkdown(e.getJSON() as JsonNode));
-      // Typing makes the suggestions' offsets stale.
       if (transaction.docChanged && !transaction.getMeta("grammarApply")) {
         setSuggestions(undefined);
         setCheckError("");
@@ -182,7 +167,6 @@ const RemarksEditor = ({ onChange, placeholder = "Description", ariaLabel = "Rem
     const from = posAt(map, s.from);
     const to = posAt(map, s.to);
     if (from === undefined || to === undefined || map.text.slice(s.from, s.to) !== s.original) {
-      // The text moved under it: drop this one.
       const rest = list.filter((x) => x.id !== s.id);
       setSuggestions(rest);
       showFlags(editor, rest);
@@ -199,7 +183,6 @@ const RemarksEditor = ({ onChange, placeholder = "Description", ariaLabel = "Rem
   };
 
   const applyAll = () => {
-    // Last first, so earlier offsets stay right.
     let rest = suggestions ?? [];
     [...rest].sort((a, b) => b.from - a.from).forEach((s) => {
       rest = apply(s, rest);

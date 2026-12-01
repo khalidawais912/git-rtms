@@ -2,7 +2,6 @@ import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useBigScreen } from "./useBigScreen";
 
-// jsdom has no Fullscreen API, so it is faked here
 let fullscreenElement: Element | null = null;
 const requestFullscreen = vi.fn(async () => {
   fullscreenElement = document.documentElement;

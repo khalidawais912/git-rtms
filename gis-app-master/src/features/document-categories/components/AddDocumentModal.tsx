@@ -5,19 +5,12 @@ import styles from "./DocumentCategories.module.css";
 import RequiredForFields from "./RequiredForFields";
 
 interface Props {
-  /** "Staff tick this in the app under ECM Document › P&D Doc." */
   hint: string;
-  /** The server keeps several proformas per document (build with script 036). */
   several: boolean;
-  /**
-   * requiredFor: what the server is sent (["PCIV", "PCV"], or one code on the older build); undefined for an
-   * optional document, which the guide says to leave out. Throw to keep the pop-up open and show the message.
-   */
   onSave: (name: string, requiredFor: string[] | string | undefined, addMore: boolean) => Promise<void>;
   onClose: () => void;
 }
 
-/** Add document pop-up: the name, "Required document" and, when required, the proformas that need it. */
 const AddDocumentModal = ({ hint, several, onSave, onClose }: Props) => {
   const [name, setName] = useState("");
   const [required, setRequired] = useState(false);
@@ -58,7 +51,6 @@ const AddDocumentModal = ({ hint, several, onSave, onClose }: Props) => {
     try {
       await onSave(name, requiredFor, addMore);
       if (addMore) {
-        // Ready for the next one; the Required choice stays, as the next document is often alike
         setAdded((prev) => [...prev, name.trim()]);
         setName("");
         setBusy(null);

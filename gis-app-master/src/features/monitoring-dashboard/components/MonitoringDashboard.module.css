@@ -1,5 +1,3 @@
-/* Monitoring Dashboard · "Bold Blue" design (RTMES-dashboard-v4).
-   Tokens live on .root so the page does not change the rest of the app. */
 .root {
   --brand-950: #0e2142; --brand-900: #133461; --brand-800: #184686; --brand-700: #1f58a8;
   --brand-600: #2d66b4; --brand-500: #4f86d0; --brand-100: #e2ebf8; --brand-50: #f1f5fb;
@@ -10,7 +8,6 @@
   --shadow: 0 1px 2px rgba(10, 25, 45, .05), 0 6px 20px rgba(10, 25, 45, .05);
   --shadow-lg: 0 24px 60px rgba(5, 18, 38, .28);
 
-  /* Data colours: fixed meaning across the system */
   --good: #1a8150; --good-bg: #e2f3e9;
   --average: #c47f0a; --average-bg: #fcf1da;
   --marginal: #d9690d; --marginal-bg: #fdeadb;
@@ -37,12 +34,10 @@
 .num { font-variant-numeric: tabular-nums; }
 .icon { width: 20px; height: 20px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 
-/* Clickable cards are plain buttons/links; reset the browser look */
 .click { all: unset; box-sizing: border-box; cursor: pointer; }
 .click:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 .click[aria-disabled="true"] { cursor: default; }
 
-/* ───────── Head ───────── */
 .head { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: 18px; }
 .crumbs { font-size: 14px; color: var(--muted); display: flex; gap: 6px; align-items: center; }
 .crumbs .icon { width: 15px; height: 15px; }
@@ -61,14 +56,11 @@
 }
 .btn:hover { border-color: var(--brand-600); color: var(--brand-700); }
 .btn:disabled { opacity: .6; cursor: default; }
-/* .root button sets color: inherit, so the white text needs the .root prefix to win;
-   hover, focus and press keep the same blue with white text */
 .root .btnPrimary,
 .root .btnPrimary:hover,
 .root .btnPrimary:focus,
 .root .btnPrimary:active { background: var(--brand-700); border-color: var(--brand-700); color: #fff; }
 .root .btnPrimary:hover { box-shadow: 0 6px 16px color-mix(in srgb, var(--brand-700) 35%, transparent); }
-/* Filters while its panel is open: lifted above the backdrop so it stays white */
 .root .btnOpen,
 .root .btnOpen:hover { z-index: 1041; background: #fff; border-color: var(--brand-600); color: var(--brand-700); }
 .btnCharts { background: var(--violet); border-color: var(--violet); color: #fff !important; text-decoration: none; }
@@ -84,10 +76,7 @@
 .afChip .icon { width: 14px; height: 14px; }
 .afClear { border: 0; background: transparent; color: var(--critical); font-weight: 700; font-size: 14px; padding: 6px 8px; border-radius: 8px; }
 
-/* ───────── Stat tiles ───────── */
-/* Seven tiles: the two with a split footer get a little more room */
 .tiles { --foot: 66px; display: grid; grid-template-columns: repeat(2, minmax(0, 1.25fr)) repeat(5, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
-/* Each tile sits in the modal's wrapper div; let it fill the grid cell */
 .tiles > * { display: flex; min-width: 0; }
 .tile {
   position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 3px; min-height: 170px; padding: 18px; border-radius: 20px;
@@ -101,15 +90,12 @@
 .tile:not([aria-disabled="true"]):hover { transform: translateY(-3px); box-shadow: 0 18px 34px color-mix(in srgb, var(--tc) 38%, transparent); }
 .ti { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; margin-bottom: 10px; background: rgba(255,255,255,.22); color: #fff; }
 .ti .icon { width: 22px; height: 22px; }
-/* The figure and its name sit low, just above the foot */
 .tv { margin-top: auto; font-size: 44px; font-weight: 800; letter-spacing: -1px; line-height: 1; color: #fff; }
 .tl { margin-top: 4px; font-size: clamp(16px, 1.75vw - 7px, 22px); font-weight: 700; line-height: 1.2; text-wrap: balance; color: #fff; }
 .ts { font-size: 13px; font-weight: 500; color: rgba(255,255,255,.88); }
 .tgo { position: absolute; top: 16px; right: 16px; width: 18px; height: 18px; color: #fff; opacity: .85; }
 .hero { background: linear-gradient(150deg, var(--brand-900), var(--brand-600)); box-shadow: 0 10px 24px color-mix(in srgb, var(--brand-700) 35%, transparent); }
-/* The note as a band along the foot of the tile */
 .tband { display: flex; align-items: center; min-height: var(--foot); margin: 12px -18px -18px; padding: 8px 18px; background: rgba(255,255,255,.07); border-top: 1px solid rgba(255,255,255,.14); }
-/* Programme tile: the main figure, then "Cost ≥ 800M" | "+ Util. ≥ 20%", each opening its own projects */
 .heroSplit { padding: 0; }
 .heroMainCell { flex: 1; display: flex; min-width: 0; }
 .heroMain { position: relative; width: 100%; display: flex; flex-direction: column; gap: 3px; padding: 18px 18px 12px; }
@@ -123,7 +109,6 @@
 .heroChev { grid-column: 2; grid-row: 2; align-self: center; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.18); }
 .heroChev .icon { width: 14px; height: 14px; }
 
-/* ───────── Panels ───────── */
 .row2 { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr); gap: 16px; margin-bottom: 16px; }
 .panel { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--brand-600); border-radius: 20px; box-shadow: var(--shadow); padding: 18px 20px; min-width: 0; }
 .panelH { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
@@ -134,7 +119,6 @@
 .more .icon { width: 16px; height: 16px; }
 
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-/* both cards as tall as the taller one (a label can wrap to two lines) */
 .pair > * { display: grid; }
 .pair > * > .mini { height: 100%; }
 .mini {
@@ -159,7 +143,6 @@
 .solo b { color: color-mix(in srgb, var(--tc) 80%, #000); }
 .solo .badge { top: -7px; right: -5px; }
 
-/* ───────── Map + rail ───────── */
 .main2 { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 16px; }
 .main2Full { grid-template-columns: 1fr; }
 .map2 { position: relative; min-height: 680px; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--line-2); }
@@ -193,7 +176,6 @@
 .hint { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; font-weight: 400; }
 .mapLoading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); }
 
-/* District tooltip (Leaflet adds .leaflet-tooltip) */
 :global(.leaflet-tooltip).distTip {
   padding: 0; border: 0; border-radius: 16px; background: #fff; color: #0f1a2a; width: 340px; white-space: normal;
   font-family: inherit; box-shadow: 0 20px 50px rgba(14, 33, 66, .32);
@@ -231,7 +213,6 @@
 .toolIco { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; color: #fff; background: rgba(255,255,255,.2); }
 .toolIco .icon { width: 23px; height: 23px; }
 .tool .badge { top: -7px; right: -5px; }
-/* Tools inside a modal wrapper are buttons; keep their label as bold as the links */
 .tools .tool { font-weight: 700; font-size: 15px; }
 
 .kv { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line-2); font-weight: 600; color: var(--ink-2); }
@@ -259,7 +240,6 @@
 .sbar { grid-column: 2 / 4; height: 8px; border-radius: 99px; background: var(--line-2); overflow: hidden; }
 .sbar span { display: block; height: 100%; min-width: 6px; border-radius: 99px; background: linear-gradient(90deg, var(--brand-700), var(--brand-500)); transition: width 1s cubic-bezier(.2,.8,.2,1); }
 
-/* ───────── Filters side panel ───────── */
 .backdrop { position: fixed; inset: 0; background: rgba(14, 33, 66, .5); backdrop-filter: blur(3px); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 1040; }
 .backdropOpen { opacity: 1; pointer-events: auto; }
 .filterPanel {
@@ -284,7 +264,6 @@
 .filterFoot { display: flex; gap: 12px; padding: 16px 24px; border-top: 1px solid var(--line); background: var(--subtle); }
 .filterFoot .btn { flex: 1; justify-content: center; }
 
-/* Financial analysis / approved cost modal bodies */
 .modalBody { padding: 28px; border-radius: 20px; background: #fff; }
 .modalBody h3 { margin: 0 0 18px; font-size: 22px; font-weight: 800; color: var(--brand-800); }
 .figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
@@ -292,7 +271,6 @@
 .figure b { display: block; font-size: 28px; font-weight: 800; color: var(--brand-800); }
 .figure span { color: var(--muted); font-weight: 600; }
 
-/* ───────── Big screen: larger text for projectors and TVs ───────── */
 .big { font-size: 18px; }
 .bigOn { background: var(--brand-700); border-color: var(--brand-700); color: #fff; }
 .bigOn:hover { background: var(--brand-800); color: #fff; }

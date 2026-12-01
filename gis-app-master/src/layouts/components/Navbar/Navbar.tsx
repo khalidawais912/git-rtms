@@ -65,7 +65,6 @@ const Navbar = () => {
                 GIS
               </span>
               <span className={styles.tagAi}>
-                {/* Spark from the design (i-spark.svg) */}
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path fill="#e1cd9d" d="M12 2c.6 4.6 2.4 6.9 7 7.6v.8c-4.6.7-6.4 3-7 7.6h-.8c-.6-4.6-2.4-6.9-7-7.6v-.8c4.6-.7 6.4-3 7-7.6z" />
                 </svg>

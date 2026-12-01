@@ -22,23 +22,22 @@ const getRotatedCarIcon = (rotationAngle: number) =>
     <Image src="/images/carTop2.png" width="70" height="56"/>
     </div>`,
     iconSize: [70, 56],
-    iconAnchor: [35, 28], // center the icon
+    iconAnchor: [35, 28],
   });
 
 new L.Icon({
   iconUrl: "/images/carTop2.png",
-  iconSize: [70, 56], // Adjust size
+  iconSize: [70, 56],
   iconAnchor: [25, 25],
 });
 
 const MapCarsRecordedComponent = () => {
-  const [position, setPosition] = useState<[number, number]>(); // Starting position (latitude, longitude)
-  const [path, setPath] = useState<[number, number][]>([]); // Empty path initially
-   // Empty path initially
-  const [rotationAngle] = useState<number>(0); // Track rotation angle
+  const [position, setPosition] = useState<[number, number]>();
+  const [path, setPath] = useState<[number, number][]>([]);
+  const [rotationAngle] = useState<number>(0);
   const [arrayIndex, setArrayIndex] = useState(0);
   const markerRef = useRef<L.Marker>(null);
-  const duration = 500; // Duration between each move (in ms)
+  const duration = 500;
   const [data, setData] = useState<StaffTracking[]>();
   const [visitId, setVisitId] = useState(1);
 
@@ -56,7 +55,7 @@ const MapCarsRecordedComponent = () => {
           setPosition([
             parseFloat(data[0].latitude),
             parseFloat(data[0].longitude),
-          ]); // Set initial position to the first coordinate
+          ]);
         }
       } catch (err) {
         console.error(err);
@@ -66,7 +65,6 @@ const MapCarsRecordedComponent = () => {
   });
   useEffect(() => onMount(), [onMount]);
 
-  // Helper function to interpolate between two points
   const lerp = (start: number, end: number, t: number) => {
     return start + t * (end - start);
   };
@@ -80,7 +78,7 @@ const MapCarsRecordedComponent = () => {
     const step = () => {
       const now = Date.now();
       const elapsedTime = now - start;
-      const t = Math.min(elapsedTime / duration, 1); // Ensure `t` is between 0 and 1
+      const t = Math.min(elapsedTime / duration, 1);
 
       const newLat = lerp(from[0], to[0], t);
       const newLng = lerp(from[1], to[1], t);
@@ -88,16 +86,15 @@ const MapCarsRecordedComponent = () => {
       setPosition([newLat, newLng]);
 
       if (t < 1) {
-        requestAnimationFrame(step); // Continue moving until `t` reaches 1
+        requestAnimationFrame(step);
       } else {
-        // Move to the next point after reaching the current destination
         if (arrayIndex < path.length - 1) {
           setArrayIndex((prev) => prev + 1);
         }
       }
     };
 
-    requestAnimationFrame(step); // Start the animation
+    requestAnimationFrame(step);
   };
 
   const onPathChange = useEffectEvent(() => {
@@ -163,7 +160,6 @@ const MapCarsRecordedComponent = () => {
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           />
 
-          {/* Moving Car */}
           <Polyline positions={path} color="blue" />
           <Marker
             position={position}
