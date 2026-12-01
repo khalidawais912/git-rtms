@@ -17,7 +17,20 @@ export interface DistrictList {
   dropped: number;
   good: number;
   average: number;
+  /** Reports with MRI above 25 and up to 50 (band 1, Orange); sent since 2026-11-30 */
+  marginal?: number;
   crtical: number;
+}
+
+/** One MRI rating band, highest first in MainDashboard.mriLegend */
+export interface RatingBandInfo {
+  /** 0 Red, 1 Orange, 2 Yellow, 3 Green */
+  band: 0 | 1 | 2 | 3;
+  color: "Green" | "Yellow" | "Orange" | "Red";
+  colorHex: string;
+  textColorHex: string;
+  pointsCriteria: string;
+  remark: string;
 }
 
 /** Response of POST /api/MainDashboard (field names, typos included, come from the backend) */
@@ -27,7 +40,11 @@ export interface MainDashboard {
   inProcessProjects: number;
   defineLimitProjects: number;
   needConsidrationProjects: number;
+  /** MRI above 25 and up to 50 (Marginal, Orange); list: GetProjectsListByStatus?status=Marginal */
+  marginalProjects?: number;
   criticalProjects: number;
+  /** The four MRI bands (Good > 75, Average > 50, Marginal > 25, Critical ≤ 25), highest first */
+  mriLegend?: RatingBandInfo[];
   approvedCost: number;
   expenditure: number;
   progress: number;

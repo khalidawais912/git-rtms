@@ -134,9 +134,10 @@ const VisitsMap = ({ districts, selectedDistrictName, onSelectDistrict, onClearD
 
       <div className={styles.legend}>
         <h4>Report finding</h4>
-        <div><span className={styles.dotm} style={{ background: FINDING_COLOR.good }} />Good — work on track</div>
-        <div><span className={styles.dotm} style={{ background: FINDING_COLOR.average }} />Average — minor issues</div>
-        <div><span className={styles.dotm} style={{ background: FINDING_COLOR.critical }} />Critical — urgent action</div>
+        <div><span className={styles.dotm} style={{ background: FINDING_COLOR.good }} />Good — above 75 points</div>
+        <div><span className={styles.dotm} style={{ background: FINDING_COLOR.average }} />Average — above 50 to 75</div>
+        <div><span className={styles.dotm} style={{ background: FINDING_COLOR.marginal }} />Marginal — above 25 to 50</div>
+        <div><span className={styles.dotm} style={{ background: FINDING_COLOR.critical }} />Critical — 25 points or less</div>
         <div className={styles.hint}>Point at a circle to see district details</div>
       </div>
     </div>

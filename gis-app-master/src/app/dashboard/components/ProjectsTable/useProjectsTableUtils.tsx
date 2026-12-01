@@ -1,13 +1,20 @@
 import { OptionType } from "@/components/types";
-import { useDistrict } from "@/features/districts";
-import { useSectors } from "@/features/sectors";
-import { useUsers } from "@/features/users";
+import { District } from "@/features/districts";
+import { Sector } from "@/features/sectors";
+import { User } from "@/features/users";
+import { GET_ALL_STAFF_API } from "@/features/users/services/usersApi";
+import useSharedData from "@/hooks/useSharedData";
+import { DISTRICT_API, SECTOR_API } from "@/services/endpoints";
 import { useMemo } from "react";
 
+/**
+ * Filter options of a projects table. Every card on the dashboard has a table, so the three lists
+ * are loaded once and shared (useSharedData), not once per card.
+ */
 const useProjectsTableUtils = () => {
-  const { data: districts } = useDistrict();
-  const { data: sectors } = useSectors();
-  const { data: users } = useUsers();
+  const { data: districts } = useSharedData<District>(DISTRICT_API);
+  const { data: sectors } = useSharedData<Sector>(SECTOR_API);
+  const { data: users } = useSharedData<User>(GET_ALL_STAFF_API);
 
   const rowCountOptions: OptionType[] = useMemo(() => {
     const rowCounts = [10, 20, 30, 40, 50];
