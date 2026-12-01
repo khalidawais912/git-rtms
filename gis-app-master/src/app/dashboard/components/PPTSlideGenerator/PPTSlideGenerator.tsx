@@ -50,8 +50,7 @@ const PPTSlideGenerator = () => {
         updated = prev.filter((item) => item.title !== value);
       }
 
-      setSelectAll(updated.length === sectorNames.length); // Update "Select All" state
-      // Recalculate IDs dynamically based on current order
+      setSelectAll(updated.length === sectorNames.length);
       return updated.map((item, index) => ({
         ...item,
         id: index + 1,
@@ -61,15 +60,15 @@ const PPTSlideGenerator = () => {
 
   const handleSelectAllChange = () => {
     if (selectAll) {
-      setSectors([]); // Unselect all
+      setSectors([]);
     } else {
       const allSectorObjects = sectorNames.map((title, index) => ({
         id: index + 1,
         title,
       }));
-      setSectors(allSectorObjects); // Select all
+      setSectors(allSectorObjects);
     }
-    setSelectAll(!selectAll); // Toggle state
+    setSelectAll(!selectAll);
   };
 
   const handleSubmit = async (e: FormEvent) => {
@@ -115,7 +114,7 @@ const PPTSlideGenerator = () => {
           (err as AxiosError<ErrorResponse>).message,
       );
     } finally {
-      setSubmitting(false); // Always run after try/catch
+      setSubmitting(false);
     }
   };
 

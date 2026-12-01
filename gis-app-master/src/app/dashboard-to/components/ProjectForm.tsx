@@ -59,7 +59,6 @@ const ProjectForm = ({ api, method, id, setRefresh, refresh }: Props) => {
 
     if (method === "PUT") {
       try {
-        // send a request to the server to add the product
         const response = await apiClient.get(`${api}/${id}`);
         const itemData = response.data.data;
         setValue("id", itemData.id);

@@ -12,7 +12,7 @@ interface Props {
 const NewVisitPlanPage = async ({ searchParams }: Props) => {
   const { dashboardType } = await searchParams;
 
-  const types = Object.values(DashboardTypeEnum) as DashboardTypeEnum[]; // Cast to TypeEnum[]
+  const types = Object.values(DashboardTypeEnum) as DashboardTypeEnum[];
   const currentType = types.includes(dashboardType as DashboardTypeEnum)
     ? (dashboardType as DashboardTypeEnum)
     : undefined;

@@ -10,12 +10,9 @@ interface Props {
 }
 
 const WBSAttributesFlow = ({ majorDeliverables }: Props) => {
-  // Generate unique IDs for nodes and edges
   const getNodeId = (prefix: string, id: string | number) => `${prefix}-${id}`;
 
-  // Transform data into nodes
   const nodes = [
-    // Major Deliverable Node
     {
       id: getNodeId("major", majorDeliverables?.id),
       type: "default",
@@ -53,7 +50,6 @@ const WBSAttributesFlow = ({ majorDeliverables }: Props) => {
       position: { x: 350 + majorDeliverables?.attributes?.length * 100, y: 50 },
       style: nodeStyle,
     },
-    // Attribute Nodes
     ...majorDeliverables?.attributes
       .filter(
         (attribute) =>
@@ -140,9 +136,7 @@ const WBSAttributesFlow = ({ majorDeliverables }: Props) => {
       })),
   ];
 
-  // Transform data into edges
   const edges = [
-    // Edges from Major Deliverable to Groups
     ...majorDeliverables.attributes.map((attribute) => ({
       id: `edge-major-${attribute.attributeId}`,
       source: getNodeId("major", majorDeliverables.id),
@@ -162,7 +156,6 @@ const WBSAttributesFlow = ({ majorDeliverables }: Props) => {
   );
 };
 
-// Styles for nodes and edges
 const nodeStyle = {
   borderRadius: "8px",
   background: "#2B2B38",

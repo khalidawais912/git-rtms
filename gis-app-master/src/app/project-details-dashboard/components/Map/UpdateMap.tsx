@@ -57,7 +57,6 @@ function UpdateMap() {
           content: contentString,
         });
 
-        // Add click event directly to the marker
         marker.addListener("click", () => {
           infoWindow.open({
             anchor: marker,

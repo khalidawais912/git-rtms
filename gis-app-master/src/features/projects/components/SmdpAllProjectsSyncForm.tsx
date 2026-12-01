@@ -32,7 +32,6 @@ const SmdpAllProjectsSyncForm = ({
   const modalId = `formModal-${id}`;
   const [show, setShow] = useState(false);
 
-  // messages
   const created = "Created Successfully";
   const updated = "Updated Successfully";
   const schemeError = "Please Scheme Id!";
@@ -56,7 +55,6 @@ const SmdpAllProjectsSyncForm = ({
 
       default:
         try {
-          // send a POST request to the server to add the product
           if (method === "POST") {
             await apiClient({
               method,
@@ -78,7 +76,6 @@ const SmdpAllProjectsSyncForm = ({
             notifyCreate(updated);
             setRefresh((prev) => !prev);
           }
-          // handle the response and perform any necessary actions
         } catch (err) {
           console.error((err as AxiosError).message);
           notifyError((err as AxiosError).message);

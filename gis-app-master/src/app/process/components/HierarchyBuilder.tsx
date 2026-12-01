@@ -16,7 +16,6 @@ import { FiArrowRightCircle } from "react-icons/fi";
 import CustomNode from "./CustomNode";
 import { useEffectEvent } from "@/hooks/useEffectEvent";
 
-// Type-safe helper
 export interface CustomNode extends Node {
   roleId: number;
   description?: string;
@@ -88,7 +87,6 @@ const HierarchyBuilder = () => {
       },
     };
 
-    // Render label outside to ensure fresh closure
     newNode.data.label = (
       <CustomNode
         id={newNodeId}

@@ -102,7 +102,6 @@ const SummaryDashboard = () => {
   const handleSelectChange = (
     
   ) => {
-    /* your state handling logic */
   };
 
   return (
@@ -254,7 +253,6 @@ const SummaryDashboard = () => {
               />
             </div>
 
-            {/* Divider: show only if NOT last item */}
             <div className="col-auto p-0 m-0">
               <PiLineVerticalThin
                 size={100}

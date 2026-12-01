@@ -10,7 +10,6 @@ describe("tileRowCounts", () => {
     const rows = [
       row({ lastAction: 1 }),
       row({ lastAction: 1 }),
-      // DG's refer back keeps status 2, so it is a Referback row and not an Attached one
       row({ lastAction: PCIV_ACTION.REFER_BACK }),
       row({ status: 3, submittedFrom: ME, submittedTo: 3, lastAction: PCIV_ACTION.REFER_BACK }),
       row({ status: 4, submittedFrom: ME, submittedTo: 9, lastAction: 4 }),

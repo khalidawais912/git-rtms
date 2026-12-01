@@ -19,7 +19,6 @@ describe("RemarksEditor", () => {
     render(<RemarksEditor onChange={onChange} />);
     await waitFor(() => screen.getByRole("button", { name: "Bold" }));
     screen.getByRole("button", { name: "Bold" }).click();
-    // jsdom cannot type, so insert through the editor TipTap puts on its element
     const editor = (screen.getByRole("textbox") as unknown as { editor?: Editor }).editor;
     expect(editor).toBeTruthy();
     editor!.commands.insertContent("Late");

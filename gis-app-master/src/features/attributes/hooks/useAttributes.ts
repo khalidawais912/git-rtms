@@ -13,7 +13,6 @@ export const useAttributes = ({ refresh = false }: Props = {}) => {
   const serachParams = useSearchParams();
   const dashboardType = serachParams.get("dashboardType");
 
-  // useMemo to ensure recomputation when dashboardType changes
   const endpoint = useMemo(() => {
     return dashboardType === DashboardTypeEnum.EVALUATION
       ? EVALUATION_ATTRIBUTES_API

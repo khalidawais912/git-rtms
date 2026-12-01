@@ -37,13 +37,13 @@ const WBSReport = ({ majorDeliverables }: Props) => {
                             attribute.attributeId !== 69
                         )
                         .reduce((attrSum, attribute) => {
-                          const value = attribute.values[0]?.value; // Raw value
-                          const numericValue = Math.round(parseFloat(value)); // Convert to number
+                          const value = attribute.values[0]?.value;
+                          const numericValue = Math.round(parseFloat(value));
                           return (
                             attrSum + (isNaN(numericValue) ? 0 : numericValue)
-                          ); // Add valid numbers
+                          );
                         }, 0);
-                      return sum + groupTotal; // Add group total to the sum
+                      return sum + groupTotal;
                     }, 0)}
                     %
                   </p>

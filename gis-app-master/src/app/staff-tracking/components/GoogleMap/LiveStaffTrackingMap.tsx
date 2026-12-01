@@ -65,9 +65,9 @@ const LiveStaffTrackingMap = ({
   const onLiveTrackingRequestBodyChange = useEffectEvent(() => {
     const interval = setInterval(() => {
       getStaffWithCoordinates(liveTrackingRequestBody);
-    }, 5000); // Call every 5 seconds
+    }, 5000);
 
-    return () => clearInterval(interval); // Cleanup on unmount
+    return () => clearInterval(interval);
   });
   useEffect(() => onLiveTrackingRequestBodyChange(), [liveTrackingRequestBody, markerPositions, onLiveTrackingRequestBodyChange]);
 

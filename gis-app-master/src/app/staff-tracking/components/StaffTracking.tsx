@@ -55,14 +55,14 @@ export interface StaffTracking {
 export const getCurrentDate = () => {
   const today = new Date();
   const year = today.getFullYear();
-  const month = String(today.getMonth() + 1).padStart(2, "0"); // Months are 0-indexed
+  const month = String(today.getMonth() + 1).padStart(2, "0");
   const day = String(today.getDate()).padStart(2, "0");
   return `${year}-${month}-${day}`;
 };
 
 const getFormattedDate = (date: Date) => {
   const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0"); // Months are 0-indexed
+  const month = String(date.getMonth() + 1).padStart(2, "0");
   const day = String(date.getDate()).padStart(2, "0");
   return `${year}-${month}-${day}`;
 };
@@ -75,13 +75,13 @@ const StaffTracking = () => {
     useState<TrackingRequestData>({
       userId: 0,
       visitId: 0,
-      date: getCurrentDate(), //remember to set current date
+      date: getCurrentDate(),
     });
   const [liveTrackingRequestBody, setLiveTrackingRequestBody] =
     useState<TrackingRequestData>({
       userId: 0,
       visitId: 0,
-      date: getCurrentDate(), //remember to set current date
+      date: getCurrentDate(),
     });
   const [googleDuration, setGoogleDuration] = useState<string | undefined>("");
   const [officerDuration, setOfficerDuration] = useState<string | undefined>(
@@ -102,7 +102,6 @@ const StaffTracking = () => {
       );
       if (response.data.data) {
         setData(response.data.data);
-        // Update each marker position with interpolation
         response.data.data.forEach((d: StaffTracking) => {
           const userId = d.userId;
           const newLat = parseFloat(
@@ -116,7 +115,6 @@ const StaffTracking = () => {
             lng: newLng,
           };
 
-          // Smooth transition between current and new position
           const animateMarker = (startTime: number) => {
             const duration = 3000;
             const progress = (Date.now() - startTime) / duration;
@@ -132,7 +130,6 @@ const StaffTracking = () => {
               }));
               requestAnimationFrame(() => animateMarker(startTime));
             } else {
-              // End animation by setting to final position
               setMarkerPositions((prev) => ({
                 ...prev,
                 [userId]: { lat: newLat, lng: newLng },
@@ -140,7 +137,6 @@ const StaffTracking = () => {
             }
           };
 
-          // Start the animation
           animateMarker(Date.now());
         });
       } else {
@@ -168,8 +164,8 @@ const StaffTracking = () => {
   });
   useEffect(() => onMount2(), [onMount2]);
 
-  const [position, setPosition] = useState<Position>(); // Starting position (latitude, longitude)
-  const [path, setPath] = useState<Position[]>([]); // Empty path initially
+  const [position, setPosition] = useState<Position>();
+  const [path, setPath] = useState<Position[]>([]);
   const [recordingData, setRecordingData] = useState<StaffTracking[]>();
 
   const fetchRecordingData = async () => {
@@ -191,7 +187,7 @@ const StaffTracking = () => {
         setPosition({
           lat: parseFloat(coordinatesList[0].latitude),
           lng: parseFloat(coordinatesList[0].longitude),
-        }); // Set initial position to the first coordinate
+        });
       }
     } catch (err) {
       console.error(err);
@@ -238,13 +234,13 @@ const StaffTracking = () => {
 
   const [selectedButton, setSelectedButton] = useState(1);
 
-  const [userProjects, setUserProjects] = useState<Project[]>([]); // Store the original data
-  const [userVisits, setUserVisits] = useState<ProjectVisit[]>([]); // Store the original data
-  const [, setUserDate] = useState<Date | null>(); // Store the original data
-  const [isVisitSelected, setVisitSelected] = useState<boolean>(false); // Store the original data
-  const [isDateSelected, setDateSelected] = useState<boolean>(false); // Store the original data
+  const [userProjects, setUserProjects] = useState<Project[]>([]);
+  const [userVisits, setUserVisits] = useState<ProjectVisit[]>([]);
+  const [, setUserDate] = useState<Date | null>();
+  const [isVisitSelected, setVisitSelected] = useState<boolean>(false);
+  const [isDateSelected, setDateSelected] = useState<boolean>(false);
   const [isCombineRouteSelected, setCombineRouteSelected] =
-    useState<boolean>(true); // Store the original data
+    useState<boolean>(true);
 
   const handleUserSubmit = async (id: number) => {
     try {
@@ -347,14 +343,14 @@ const StaffTracking = () => {
                         onChange={(e) => {
                           const selectedValue = e.target.value;
                           if (selectedValue === "") {
-                            setUserProjects([]); // Set null if "Select" option is chosen
+                            setUserProjects([]);
                             setRecordingTrackingRequestBody((prev) => ({
                               ...prev,
                               userId: 0,
                             }));
                           } else {
                             const selectedId = parseInt(selectedValue, 10);
-                            handleUserSubmit(selectedId); // Call handleUserSubmit with the selected userId
+                            handleUserSubmit(selectedId);
                             setRecordingTrackingRequestBody((prev) => ({
                               ...prev,
                               userId: selectedId,
@@ -384,7 +380,7 @@ const StaffTracking = () => {
                         onChange={(e) => {
                           const selectedValue = e.target.value;
                           if (selectedValue === "") {
-                            setUserDate(null); // Set null if "Select" option is chosen
+                            setUserDate(null);
                             setRecordingTrackingRequestBody((prev) => ({
                               ...prev,
                               date: null,
@@ -415,13 +411,13 @@ const StaffTracking = () => {
                         onChange={(e) => {
                           const selectedValue = e.target.value;
                           if (selectedValue === "") {
-                            setUserVisits([]); // Set null if "Select" option is chosen
+                            setUserVisits([]);
                           } else {
                             const selectedId = parseInt(selectedValue, 10);
                             handleProjectSubmit(
                               selectedId,
                               recordingTrackingRequestBody.userId,
-                            ); // Call handleUserSubmit with the selected userId
+                            );
                           }
                         }}
                       >
@@ -543,11 +539,11 @@ const StaffTracking = () => {
               &nbsp;&nbsp;
               {selectedButton === 1 ? (
                 <motion.span
-                  animate={{ opacity: [0, 1, 0] }} // Keyframes: fade in and out
+                  animate={{ opacity: [0, 1, 0] }}
                   transition={{
-                    duration: 2, // Time for one complete cycle
-                    repeat: Infinity, // Loop animation infinitely
-                    ease: "easeInOut", // Smoother transition
+                    duration: 2,
+                    repeat: Infinity,
+                    ease: "easeInOut",
                   }}
                 >
                   <Image

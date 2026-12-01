@@ -1,6 +1,5 @@
 import { FilterData } from "./types";
 
-// for LIVE
 export const pastYearCmInitiativeFilters: FilterData[] = [
   {
     filterIdentifier: "ProjectSubType",
@@ -24,7 +23,6 @@ export const pastYearCmInitiativeFilters: FilterData[] = [
   },
 ];
 
-// for dev-154 and live
 export const cmInitiativeFilters: FilterData[] = [
   {
     filterIdentifier: "ProjectSubType",

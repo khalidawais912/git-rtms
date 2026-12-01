@@ -18,12 +18,10 @@ const CustomCalendar = forwardRef<HTMLDivElement, Props>(
     const inputRef = useRef<HTMLInputElement | null>(null);
     const popupRef = useRef<HTMLDivElement | null>(null);
 
-    // ✅ FIX: Handle undefined in parseValue
     const parseValue = (val: string | Date | null | undefined): Date | null => {
-      if (!val) return null; // This handles null, undefined, and empty string
+      if (!val) return null;
       if (val instanceof Date) return val;
 
-      // If it's a YYYY-MM-DD string, create date at local midnight
       if (typeof val === "string") {
         return fromLocalDateString(val);
       }
@@ -33,7 +31,6 @@ const CustomCalendar = forwardRef<HTMLDivElement, Props>(
 
     const selectedDate = parseValue(value);
 
-    // Close on outside click
     useEffect(() => {
       const handleClickOutside = (e: MouseEvent) => {
         if (
@@ -50,7 +47,6 @@ const CustomCalendar = forwardRef<HTMLDivElement, Props>(
       };
     }, []);
 
-    // Positioning for portal popup
     const getPopupStyle = () => {
       if (!inputRef.current) return {};
       const rect = inputRef.current.getBoundingClientRect();

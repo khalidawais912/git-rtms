@@ -18,38 +18,38 @@ const colors: ChartGradient[] = [
     id: "SNE1",
     from: "#036CCF",
     to: "#013769",
-    direction: "vertical", // optional
+    direction: "vertical",
   },
   {
     id: "SNE2",
     from: "#00E331",
     to: "#00911F",
-    direction: "vertical", // optional
+    direction: "vertical",
   },
   {
     id: "SNE3",
     from: "#E27D02",
     to: "#BB6802",
-    direction: "vertical", // optional
+    direction: "vertical",
   },
   {
     id: "SNE4",
     from: "#CFB303",
     to: "#A38D00",
-    direction: "vertical", // optional
+    direction: "vertical",
   },
   {
     id: "SNE5",
     from: "#A4A4A4",
     to: "#4A4A4A",
-    direction: "vertical", // optional
+    direction: "vertical",
   },
 ];
 
 const BarChartTileSNEWiseProjects = ({ chartSize = "small", data }: Props) => {
   const myChartData: MyBarChartType[] = data.map((item, i) => ({
     label: item.userName,
-    value: item.totalAssignedProjects, // 🔥 dynamic field access
+    value: item.totalAssignedProjects,
     gradient: colors[i],
   }));
 

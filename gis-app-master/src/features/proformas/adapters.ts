@@ -25,14 +25,11 @@ import {
 
 export type ProformaType = "pc4" | "pc5";
 
-/** A file attached to a proforma (Approved PC-I, completion certificate…). */
 export interface ProformaDocument {
   id: number | string;
   name: string;
   path: string;
-  /** Where it is filed, e.g. "Admin Approval › AA" */
   category?: string;
-  /** e.g. "PDF"; taken from the file name when not sent. */
   fileType?: string;
   sizeBytes?: number;
   uploadedAt?: string;
@@ -40,7 +37,6 @@ export interface ProformaDocument {
 
 export const PROFORMA_TYPES: ProformaType[] = ["pc4", "pc5"];
 
-/** One workflow's API, so the list and the drawer work the same for PC-IV and PC-V. */
 export interface ProformaAdapter {
   type: ProformaType;
   label: string;
@@ -55,11 +51,9 @@ export interface ProformaAdapter {
     body: { remarks?: string; toUserId?: number },
   ) => Promise<{ statusName: string }>;
   fileUrl: (path?: string | null) => string | undefined;
-  /** Attached documents. PC-IV: GET /api/pciv/{id}/documents. PC-V has no endpoint yet (empty list). */
   documents: (id: number) => Promise<ProformaDocument[]>;
 }
 
-// PC-V: no documents endpoint yet
 const noDocuments = async (): Promise<ProformaDocument[]> => [];
 
 export const PROFORMA_ADAPTERS: Record<ProformaType, ProformaAdapter> = {
@@ -81,7 +75,6 @@ export const PROFORMA_ADAPTERS: Record<ProformaType, ProformaAdapter> = {
     description: "Yearly proforma after completion",
     inbox: getPcvInbox,
     history: getPcvHistory,
-    // The PC-V buttons response has the same fields; only the id field is named differently.
     buttons: async (id) => ({ pcivId: id, ...(await getPcvButtons(id)) }),
     forwardTargets: getPcvForwardTargets,
     press: pressPcvButton,
@@ -90,7 +83,6 @@ export const PROFORMA_ADAPTERS: Record<ProformaType, ProformaAdapter> = {
   },
 };
 
-/** Message of an error from either API, ready to show. */
 export const proformaErrorText = (err: unknown) =>
   err instanceof PcivApiError || err instanceof PcvApiError ? err.message : "Something went wrong.";
 

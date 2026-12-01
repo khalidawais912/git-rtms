@@ -38,7 +38,6 @@ import { Decoration, DecorationSet } from "@tiptap/pm/view";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { SuggestionPopup } from "../types";
 
-// Enhanced dictionary with common words
 const DICTIONARY = new Set([
   "the",
   "be",
@@ -255,7 +254,6 @@ const DICTIONARY = new Set([
   "www",
 ]);
 
-// Common misspellings and their corrections
 const COMMON_CORRECTIONS: Record<string, string[]> = {
   teh: ["the"],
   recieve: ["receive"],
@@ -294,7 +292,6 @@ const COMMON_CORRECTIONS: Record<string, string[]> = {
   incorectly: ["incorrectly"],
 };
 
-// Custom Spell Check Extension
 const SpellCheckExtension = Extension.create({
   name: "spellCheck",
 
@@ -319,7 +316,6 @@ const SpellCheckExtension = Extension.create({
 
             doc.descendants((node, pos) => {
               if (node.isText && node.text) {
-                // Fix: Use Array.from to convert iterator to array
                 const wordMatches = Array.from(
                   node.text.matchAll(/\b[a-zA-Z]+(?:'[a-zA-Z]+)?\b/g)
                 );
@@ -391,7 +387,7 @@ const RichTextEditor: React.FC = () => {
           placeholder: "Start typing your document...",
         }),
         CharacterCount,
-        ...(spellCheckEnabled ? [SpellCheckExtension] : []), // Fix: Use spread operator
+        ...(spellCheckEnabled ? [SpellCheckExtension] : []),
       ],
       content:
         "<p>Hello World! This is a profesional rich text editor with speling checking capabilities. Try typing some words incorectly (like teh, recieve, or definately) to see the spell checker in action. Hover over any underlined word to see suggestions!</p>",
@@ -405,18 +401,15 @@ const RichTextEditor: React.FC = () => {
       immediatelyRender: false,
     },
     [spellCheckEnabled]
-  ); // Fix: Add dependency array
+  );
 
-  // Get spelling suggestions
   const getSuggestions = useCallback((word: string): string[] => {
     const normalized = word.toLowerCase();
 
-    // Check common corrections first
     if (COMMON_CORRECTIONS[normalized]) {
       return COMMON_CORRECTIONS[normalized];
     }
 
-    // Levenshtein distance for suggestions
     const suggestions: Array<{ word: string; distance: number }> = [];
     const maxDistance = word.length <= 4 ? 1 : 2;
 
@@ -453,11 +446,10 @@ const RichTextEditor: React.FC = () => {
 
     return suggestions
       .sort((a, b) => a.distance - b.distance)
-      .slice(0, 3) // Limit to 3 suggestions like Grammarly
+      .slice(0, 3)
       .map((s) => s.word);
   }, []);
 
-  // Handle mouse over for misspelled words
   useEffect(() => {
     if (!editorRef.current || !editor || !spellCheckEnabled) return;
 
@@ -471,7 +463,6 @@ const RichTextEditor: React.FC = () => {
         const rect = target.getBoundingClientRect();
         const suggestions = getSuggestions(word);
 
-        // Get the position in the editor
         const view = editor.view;
         const pos = view.posAtCoords({ left: rect.left, top: rect.top });
 
@@ -492,7 +483,6 @@ const RichTextEditor: React.FC = () => {
       const target = e.target as HTMLElement;
       const relatedTarget = e.relatedTarget as HTMLElement;
 
-      // Don't hide if moving to the popup
       if (popupRef.current?.contains(relatedTarget)) {
         return;
       }
@@ -516,11 +506,9 @@ const RichTextEditor: React.FC = () => {
     };
   }, [editor, spellCheckEnabled, getSuggestions]);
 
-  // Handle suggestion click
   const applySuggestion = (suggestion: string) => {
     if (!editor || !suggestionPopup) return;
 
-    // Find and replace the misspelled word
     const { state } = editor;
     const { doc } = state;
     let targetPos = -1;
@@ -528,7 +516,6 @@ const RichTextEditor: React.FC = () => {
 
     doc.descendants((node, pos) => {
       if (node.isText && node.text) {
-        // Fix: Use Array.from to convert iterator to array
         const wordMatches = Array.from(
           node.text.matchAll(/\b[a-zA-Z]+(?:'[a-zA-Z]+)?\b/g)
         );
@@ -562,7 +549,6 @@ const RichTextEditor: React.FC = () => {
     setSuggestionPopup(null);
   };
 
-  // Toolbar button component
   const ToolbarButton: React.FC<{
     onClick: () => void;
     active?: boolean;
@@ -628,10 +614,8 @@ const RichTextEditor: React.FC = () => {
       `}</style>
 
       <div className="w-full max-w-6xl mx-auto bg-white rounded-xl shadow-2xl overflow-hidden">
-        {/* Toolbar */}
         <div className="border-b border-gray-200 bg-gray-50 p-4">
           <div className="flex flex-wrap items-center gap-1">
-            {/* Text Format */}
             <ToolbarButton
               onClick={() => editor.chain().focus().toggleBold().run()}
               active={editor.isActive("bold")}
@@ -677,7 +661,6 @@ const RichTextEditor: React.FC = () => {
 
             <Divider />
 
-            {/* Headings */}
             <ToolbarButton
               onClick={() =>
                 editor.chain().focus().toggleHeading({ level: 1 }).run()
@@ -708,7 +691,6 @@ const RichTextEditor: React.FC = () => {
 
             <Divider />
 
-            {/* Lists */}
             <ToolbarButton
               onClick={() => editor.chain().focus().toggleBulletList().run()}
               active={editor.isActive("bulletList")}
@@ -733,7 +715,6 @@ const RichTextEditor: React.FC = () => {
 
             <Divider />
 
-            {/* Alignment */}
             <ToolbarButton
               onClick={() => editor.chain().focus().setTextAlign("left").run()}
               active={editor.isActive({ textAlign: "left" })}
@@ -769,7 +750,6 @@ const RichTextEditor: React.FC = () => {
 
             <Divider />
 
-            {/* Insert */}
             <ToolbarButton
               onClick={() => setShowLinkDialog(true)}
               title="Insert Link"
@@ -794,7 +774,6 @@ const RichTextEditor: React.FC = () => {
 
             <Divider />
 
-            {/* History */}
             <ToolbarButton
               onClick={() => editor.chain().focus().undo().run()}
               disabled={!editor.can().undo()}
@@ -812,7 +791,6 @@ const RichTextEditor: React.FC = () => {
 
             <Divider />
 
-            {/* Spell Check Toggle */}
             <div className="flex items-center gap-2 ml-auto">
               <label className="flex items-center gap-2 cursor-pointer">
                 <input
@@ -830,11 +808,9 @@ const RichTextEditor: React.FC = () => {
           </div>
         </div>
 
-        {/* Editor Content */}
         <div className="relative" ref={editorRef}>
           <EditorContent editor={editor} />
 
-          {/* Grammarly-style suggestion popup */}
           {suggestionPopup && (
             <div
               ref={popupRef}
@@ -872,7 +848,6 @@ const RichTextEditor: React.FC = () => {
           )}
         </div>
 
-        {/* Link Dialog */}
         {showLinkDialog && (
           <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
             <div className="bg-white rounded-lg p-6 w-96">
@@ -903,7 +878,6 @@ const RichTextEditor: React.FC = () => {
           </div>
         )}
 
-        {/* Image Dialog */}
         {showImageDialog && (
           <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
             <div className="bg-white rounded-lg p-6 w-96">

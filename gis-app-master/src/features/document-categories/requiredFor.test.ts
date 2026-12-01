@@ -20,7 +20,6 @@ describe("required for (Document Rules guide)", () => {
     expect(codesOf(node({ requiredFor: 3, requiredForCodes: ["PCIV", "PCV"] }))).toEqual(["PCIV", "PCV"]);
     expect(codesOf(node({ requiredFor: 7, requiredForCodes: ["All"] }))).toEqual(["PCIV", "PCV", "Monitoring"]);
     expect(codesOf(node({ requiredFor: null, requiredForCodes: [] }))).toEqual([]);
-    // before 036: 3 was Monitoring, 4 All
     expect(codesOf(node({ requiredFor: 3 }))).toEqual(["Monitoring"]);
     expect(codesOf(node({ requiredFor: 4 }))).toEqual(["PCIV", "PCV", "Monitoring"]);
     expect(codesOf(node({ requiredFor: null }))).toEqual([]);

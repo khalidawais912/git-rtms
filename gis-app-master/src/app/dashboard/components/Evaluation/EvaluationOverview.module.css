@@ -1,4 +1,3 @@
-/* Evaluation Dashboard: the layout that differs from the Monitoring one (same colours and cards). */
 .panels {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);

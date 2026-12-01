@@ -12,7 +12,6 @@ const withPercent = (rows: ProjectsList[]) =>
     utilPercent: Math.round(((p.expUpToJune + p.utilization) / p.cost) * 100),
   }));
 
-/** Columns of each table, in the order the backend sends them unless noted */
 const pick = (row: ProjectsList, allowed: (string | false)[]) =>
   Object.keys(row).filter((k) => allowed.includes(k)) as Key[];
 
@@ -31,12 +30,10 @@ const buildColumns = (
     case "cmAdp":
       return cmAdp;
     case "cmInitiative":
-      // CM Initiatives table adds the "Marked to Evaluation" toggle
       return program === "cmInitiative" && !isSpecial && "markToEvaluation" in row
         ? [...cmAdp, "markToEvaluation" as Key]
         : cmAdp;
     case "utilization": {
-      // Fixed order, only keys the rows actually have
       const base = [
         "gSno", "projectName", "sectorName", "districtName", "cost",
         "revisedAllocation", "pnDReleases", "utilization", "utilPercent",
@@ -70,12 +67,10 @@ const buildColumns = (
   }
 };
 
-/** Project list behind every card: loaded by status with the current filters */
 export const useProjectsList = (program: Program, otherFilters: FilterData[], role: string) => {
   const [projectsData, setProjectsData] = useState<ProjectsList[]>();
   const isSpecial = role.toLowerCase() === ROLES.special;
 
-  /** Shows a list in the open table: empty while it loads */
   const show = useCallback(
     async (get: (filters: FilterData[]) => Promise<ProjectsList[]>) => {
       setProjectsData([]);
@@ -90,10 +85,6 @@ export const useProjectsList = (program: Program, otherFilters: FilterData[], ro
 
   const load = useCallback((status: string) => show((f) => fetchProjectsByStatus(status, f)), [show]);
 
-  /**
-   * The CM Initiatives tile's 800M+ lists. The server's utilization % counts actExpUpTo (spent up to last
-   * 30 June), so the table's "Expenditure + Utilization" column shows that too and agrees with the %.
-   */
   const load800M = useCallback(
     (withUtilization: boolean) =>
       show(async (f) =>
@@ -102,10 +93,8 @@ export const useProjectsList = (program: Program, otherFilters: FilterData[], ro
     [show],
   );
 
-  /** Every project with the current filters; kept apart, as opening a card replaces projectsData */
   const [allRows, setAllRows] = useState<ProjectsList[]>();
 
-  // Every project, again when the programme or filters change: feeds the Utilization badge (first load)
   useEffect(() => {
     let live = true;
     setAllRows(undefined);
@@ -121,13 +110,10 @@ export const useProjectsList = (program: Program, otherFilters: FilterData[], ro
     };
   }, [program, otherFilters]);
 
-  /** Every row with utilPercent = (expUpToJune + utilization) / cost */
   const withUtilization = useMemo(() => withPercent(projectsData ?? []), [projectsData]);
 
-  /** Projects with 20% or more of the cost used (Quick tools: Utilization ≥ 20%) */
   const utilizationRows = useMemo(() => withUtilization.filter((p) => p.utilPercent >= 20), [withUtilization]);
 
-  /** Of every project, those with 20% or more used that the DGME team has not visited; undefined while loading */
   const unvisitedUtilization = useMemo(
     () =>
       allRows ? withPercent(allRows).filter((p) => p.utilPercent >= 20 && !(p.visitCount > 0)).length : undefined,

@@ -65,7 +65,7 @@ export function Directions({
       new routesLibrary.DirectionsRenderer({
         map,
         polylineOptions: {
-          strokeColor: "#16800a", // Change this to your desired color
+          strokeColor: "#16800a",
           strokeOpacity: 0.8,
           strokeWeight: 6,
         },
@@ -95,7 +95,7 @@ export function Directions({
         setRoutes(response.routes);
       });
     return () => {
-      directionsRenderer.setMap(null); // Cleanup to avoid flicker
+      directionsRenderer.setMap(null);
     };
   }, [directionsService, directionsRenderer, vehicleNo, data]);
 

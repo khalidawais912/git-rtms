@@ -21,7 +21,7 @@ interface Props {
 
 const GroupingForm = ({ id, options, name }: Props) => {
   const [selectedOptions, setSelectedOptions] = useState<Option[]>([]);
-  const modalId = `groupModal-${id}`; // Unique modal ID
+  const modalId = `groupModal-${id}`;
   const [refresh, setRefresh] = useState(false);
   const [show, setShow] = useState(false);
 
@@ -31,15 +31,14 @@ const GroupingForm = ({ id, options, name }: Props) => {
   };
   const handleClose = () => setShow(false);
 
-  // Fetch previously selected groups
   const onIdChange = useEffectEvent(() => {
     const fetchSelectedOptions = async () => {
       try {
         const response = await apiClient.get(
           `${GET_RIGHTS_BY_ROLE_API}?RoleName=${name}`
         );
-        const data = response.data.data; // Assuming this returns an array of group objects
-        setSelectedOptions(data); // Set the selected groups as objects
+        const data = response.data.data;
+        setSelectedOptions(data);
       } catch (error) {
         console.error("Error fetching selected groups:", error);
       }
@@ -52,7 +51,6 @@ const GroupingForm = ({ id, options, name }: Props) => {
   const handleSelectGroup = (
     newValue: MultiValue<{ value: string; label: string }>
   ) => {
-    // Map selected groups to the original format (GroupOption)
     const selectedOptions = newValue
       ? newValue.map((option) => ({
           rightId: Number(option.value),
@@ -65,7 +63,6 @@ const GroupingForm = ({ id, options, name }: Props) => {
 
 
 
-  // Handle form submission
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const optionIds = selectedOptions.map((group) => group.rightId);
@@ -83,19 +80,15 @@ const GroupingForm = ({ id, options, name }: Props) => {
     }
   };
 
-  // Prepare options for react-select in {value, label} format
   const availableOptions: OptionType[] = options.map((group) => ({
     value: group.rightId.toString(),
     label: group.rightName,
   }));
 
-  // Prepare selected values for react-select in {value, label} format
   const selectedValues: OptionType[] = selectedOptions?.map((group) => ({
     value: group.rightId.toString(),
     label: group.rightName,
   }));
-
-  // Custom styles for react-select options
 
   return (
     <>
@@ -133,9 +126,9 @@ const GroupingForm = ({ id, options, name }: Props) => {
                   <CustomSelect
                     id="groupSelect"
                     isMulti={true}
-                    options={availableOptions} // Correctly mapped options
-                    value={selectedValues} // Correctly mapped selected values
-                    onChangeMulti={handleSelectGroup} // Correct handler
+                    options={availableOptions}
+                    value={selectedValues}
+                    onChangeMulti={handleSelectGroup}
                     placeholder="Choose Rights..."
                   />
                 </div>

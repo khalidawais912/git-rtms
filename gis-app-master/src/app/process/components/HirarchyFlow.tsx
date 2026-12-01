@@ -40,7 +40,6 @@ function HirarchyFlow({ nodes, setNodes, onNodeClick }: Props) {
     []
   );
 
-  //   for step edges
   const onConnect: OnConnect = useCallback(
     (connection: Connection) =>
       setEdges((eds) => addEdge({ ...connection, type: "step" }, eds)),

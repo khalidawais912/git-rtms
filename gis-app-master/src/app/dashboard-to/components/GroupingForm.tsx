@@ -14,14 +14,14 @@ interface Props {
 
 const GroupingForm = ({ id, options }: Props) => {
   const [selectedOptions, setSelectedOptions] = useState<Option[]>([]);
-  const modalId = `groupModal-${id}`; // Unique modal ID
+  const modalId = `groupModal-${id}`;
   const [refresh, setRefresh] = useState(false);
   const [show, setShow] = useState(false);
 
   const fetchSelectedOptions = async () => {
     try {
       const response = await apiClient.get(`${PROJECT_API}/${id}`);
-      const data = response.data.data; // Assuming this returns an array of group objects
+      const data = response.data.data;
       if (data?.superGroupID) {
         const selectedOptions = {
           id: data.superGroupID,
@@ -61,7 +61,6 @@ const GroupingForm = ({ id, options }: Props) => {
 
 
 
-  // Handle form submission
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const optionId = selectedOptions
@@ -84,30 +83,27 @@ const GroupingForm = ({ id, options }: Props) => {
     }
   };
 
-  // Prepare options for react-select in {value, label} format
   const availableOptions = options.map((group) => ({
     value: group.id,
     label: group.superGroupLabel,
   }));
 
-  // Prepare selected values for react-select in {value, label} format
   const selectedValues = selectedOptions.map((group) => ({
     value: group.id,
     label: group.superGroupLabel,
   }));
 
-  // Custom styles for react-select options
   const customStyles = {
     option: (provided: CSSObjectWithLabel, state: { isSelected: boolean }) => ({
       ...provided,
       backgroundColor: state.isSelected
-        ? "#B0E0E6" // Light blue for selected options
+        ? "#B0E0E6"
         : provided.backgroundColor,
       color: state.isSelected ? "#000" : provided.color,
     }),
     multiValue: (provided: CSSObjectWithLabel) => ({
       ...provided,
-      backgroundColor: "#B0E0E6", // Light blue for selected values
+      backgroundColor: "#B0E0E6",
     }),
   };
 
@@ -167,9 +163,9 @@ const GroupingForm = ({ id, options }: Props) => {
 
                   <Select
                     id="groupSelect"
-                    options={availableOptions} // Correctly mapped options
-                    value={selectedValues} // Correctly mapped selected values
-                    onChange={handleSelectGroup} // Correct handler
+                    options={availableOptions}
+                    value={selectedValues}
+                    onChange={handleSelectGroup}
                     styles={customStyles}
                     closeMenuOnSelect={false}
                     placeholder="Choose Super Group"

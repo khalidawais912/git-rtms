@@ -48,7 +48,6 @@ const NewVehicleTracking = () => {
 
     window.addEventListener("resize", handleResize);
 
-    // Set initially
     handleResize();
 
     return () => window.removeEventListener("resize", handleResize);
@@ -57,10 +56,10 @@ const NewVehicleTracking = () => {
   const getResponsiveWidth = () => {
     if (!viewResults) return "0%";
 
-    if (screenWidth < 576) return "100%"; // Extra small
-    if (screenWidth <= 768) return "100%"; // Small
-    if (screenWidth < 1024) return "50%"; // Small
-    return "50%"; // Large and up
+    if (screenWidth < 576) return "100%";
+    if (screenWidth <= 768) return "100%";
+    if (screenWidth < 1024) return "50%";
+    return "50%";
   };
 
   const filterOptions = [
@@ -777,11 +776,11 @@ const NewVehicleTracking = () => {
                 &nbsp;&nbsp;
                 {selectedButton === 1 ? (
                   <motion.span
-                    animate={{ opacity: [0, 1, 0] }} // Keyframes: fade in and out
+                    animate={{ opacity: [0, 1, 0] }}
                     transition={{
-                      duration: 2, // Time for one complete cycle
-                      repeat: Infinity, // Loop animation infinitely
-                      ease: "easeInOut", // Smoother transition
+                      duration: 2,
+                      repeat: Infinity,
+                      ease: "easeInOut",
                     }}
                   >
                     <Image

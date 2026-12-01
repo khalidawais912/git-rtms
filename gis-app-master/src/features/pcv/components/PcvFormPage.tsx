@@ -49,11 +49,6 @@ const headerOf = (main: PcvMain): HeaderDraft => ({
 
 const message = (err: unknown) => (err instanceof PcvApiError ? err.message : "Something went wrong.");
 
-/**
- * One PC-V. The department fills item 1 (read-only name), the header and chapters 2 to 16
- * while the PC-V is In Process or Referred Back; everyone else sees it read-only.
- * The workflow panel on the side shows the buttons the server gives this user.
- */
 const PcvFormPage = ({ pcvId }: Props) => {
   const router = useRouter();
   const { data: sectors } = useSectors();
@@ -66,14 +61,11 @@ const PcvFormPage = ({ pcvId }: Props) => {
 
   const [header, setHeader] = useState<HeaderDraft>();
   const [headerDirty, setHeaderDirty] = useState(false);
-  /** Chapter text being edited, by chapter number (Quill delta strings). */
   const [drafts, setDrafts] = useState<Record<number, string>>({});
   const [dirtyChapters, setDirtyChapters] = useState<Set<number>>(new Set());
-  /** Bumped on every reload so the editors read the new content. */
   const [version, setVersion] = useState(0);
   const [busy, setBusy] = useState<string | null>(null);
 
-  // Read inside load() without making it depend on every keystroke.
   const dirtyRef = useRef({ headerDirty, dirtyChapters, drafts });
   dirtyRef.current = { headerDirty, dirtyChapters, drafts };
 
@@ -82,7 +74,6 @@ const PcvFormPage = ({ pcvId }: Props) => {
     router.push("/login");
   }, [router]);
 
-  /** Loads the PC-V and its buttons. Unsaved edits are kept unless `discard` is set. */
   const load = useCallback(
     async (discard = false) => {
       try {
@@ -136,7 +127,6 @@ const PcvFormPage = ({ pcvId }: Props) => {
 
   const hasUnsaved = headerDirty || dirtyChapters.size > 0;
 
-  // Warn before closing the tab with unsaved edits.
   useEffect(() => {
     if (!hasUnsaved) return;
     const warn = (e: BeforeUnloadEvent) => {
@@ -172,7 +162,6 @@ const PcvFormPage = ({ pcvId }: Props) => {
     setDirtyChapters((s) => new Set(s).add(chapterNo));
   };
 
-  /** Runs one save action; returns false when it failed. */
   const run = async (key: string, action: () => Promise<unknown>, done: string) => {
     setBusy(key);
     try {
@@ -182,7 +171,6 @@ const PcvFormPage = ({ pcvId }: Props) => {
     } catch (err) {
       if (err instanceof PcvApiError && err.code === 401) sessionExpired();
       else toast.error(message(err));
-      // 409: locked or the step changed; show the current state
       if (err instanceof PcvApiError && err.code === 409) await load();
       return false;
     } finally {
@@ -223,7 +211,6 @@ const PcvFormPage = ({ pcvId }: Props) => {
     const ok = await run(
       "all",
       async () => {
-        // Save All replaces the whole header, so it gets the full pcvMain plus the agencies.
         await saveAllPcv(
           { ...main, sectorId: header.sectorId, initiatedByName: header.initiatedByName.trim() },
           form.chapters.map((c) => ({ chapterNo: c.chapterNo, content: drafts[c.chapterNo] ?? "" })),
@@ -299,7 +286,6 @@ const PcvFormPage = ({ pcvId }: Props) => {
 
       <div className={styles.layout}>
         <div>
-          {/* ---------- item 1 and the header ---------- */}
           <section className={styles.section}>
             <div className={styles.sectionHeader}>
               <div className={styles.sectionTitleWrap}>
@@ -415,7 +401,6 @@ const PcvFormPage = ({ pcvId }: Props) => {
             )}
           </section>
 
-          {/* ---------- chapters 2 to 16 ---------- */}
           {form.chapters.map((chapter) => {
             const dirty = dirtyChapters.has(chapter.chapterNo);
             return (
@@ -463,7 +448,6 @@ const PcvFormPage = ({ pcvId }: Props) => {
           })}
         </div>
 
-        {/* ---------- side: save, preview, workflow ---------- */}
         <aside className={styles.side}>
           <section className={styles.section}>
             <h2 className={styles.sectionTitle}>This PC-V</h2>

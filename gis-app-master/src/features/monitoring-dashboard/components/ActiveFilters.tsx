@@ -10,7 +10,6 @@ interface Props {
   onClear: () => void;
 }
 
-/** Chips for the filters in use; each can be removed on its own */
 const ActiveFilters = ({ applied, fields, onChange, onClear }: Props) => {
   if (!applied.length) return null;
   const labelOf = (id: string) => fields?.find((f) => f.filterIdentifier === id)?.label ?? id;

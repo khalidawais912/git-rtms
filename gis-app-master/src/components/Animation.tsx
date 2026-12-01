@@ -24,7 +24,7 @@ interface Props {
   delay?: number;
   isBubble?: boolean;
   repeatOnView?: boolean;
-  trigger?: boolean; // 👈 NEW
+  trigger?: boolean;
 }
 
 const Animation = ({

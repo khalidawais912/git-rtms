@@ -1,6 +1,5 @@
 import { PcvButton } from "./types";
 
-/** PC-V statuses. */
 export const PCV_STATUS = {
   IN_PROCESS: 1,
   SUBMITTED: 2,
@@ -23,7 +22,6 @@ export const PCV_STATUS_NAME: Record<number, string> = {
   8: "Cancelled",
 };
 
-/** Bootstrap classes for the status badge, same colours as PC-IV. */
 export const PCV_STATUS_CLASS: Record<number, string> = {
   1: "bg-secondary text-light",
   2: "bg-primary text-light",
@@ -35,13 +33,10 @@ export const PCV_STATUS_CLASS: Record<number, string> = {
   8: "bg-danger text-light",
 };
 
-/** The department can edit only while the PC-V is In Process or Referred Back. */
 export const PCV_EDITABLE_STATUSES: number[] = [PCV_STATUS.IN_PROCESS, PCV_STATUS.REFERRED_BACK];
 
-/** One project gets at most five PC-Vs, one a year. */
 export const PCV_MAX_SUBMISSIONS = 5;
 
-/** Chapters 2 to 16; item 1 (Name of the Project) is `pcvMain.projectName`. */
 export const PCV_FIRST_CHAPTER = 2;
 export const PCV_LAST_CHAPTER = 16;
 
@@ -57,6 +52,5 @@ export const PCV_BUTTON_LABEL: Record<PcvButton, string> = {
 };
 
 export const PCV_REMARKS_REQUIRED = new Set<PcvButton>(["referBack", "cancel"]);
-/** Submit and forward go to a person from GET .../forward-to. */
 export const PCV_NEEDS_PERSON = new Set<PcvButton>(["submit", "forward"]);
 export const PCV_CONFIRM = new Set<PcvButton>(["complete", "cancel"]);

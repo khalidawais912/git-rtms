@@ -1,6 +1,5 @@
 export const ONE_PAGER_REPORT_ID = 0;
 export const COMPLETE_REPORT_ID = 1;
-// happy path
 export const SCHEDULED = 0;
 export const COMPLETED = 1;
 export const CANCELLED = 2;

@@ -28,8 +28,8 @@ import Link from "next/link";
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import { Accordion } from "react-bootstrap";
 import { DateRange, RangeKeyDict } from "react-date-range";
-import "react-date-range/dist/styles.css"; // Main style file
-import "react-date-range/dist/theme/default.css"; // Theme CSS
+import "react-date-range/dist/styles.css";
+import "react-date-range/dist/theme/default.css";
 import { FiSearch } from "react-icons/fi";
 import { HiOutlineDotsHorizontal } from "react-icons/hi";
 import { LuSearch, LuUserRound } from "react-icons/lu";
@@ -95,7 +95,6 @@ interface Props {
   districtOptions: OptionType[];
   sectorOptions: OptionType[];
   userOptions: OptionType[];
-  /** When given, each row gets an "Add to Visit Plan" button (not part of the downloads) */
   onAddToVisitPlan?: (projectId: number) => Promise<string | undefined>;
 }
 
@@ -113,7 +112,6 @@ const ProjectsTable = ({
   onAddToVisitPlan,
 }: Props) => {
   const [selectedOptions, setSelectedOptions] = useState<OptionType[]>([]);
-  // Projects added to the visit plan while this table is open, and the one being added
   const [addedToPlan, setAddedToPlan] = useState<Set<number>>(new Set());
   const [addingToPlan, setAddingToPlan] = useState<number>();
 
@@ -141,10 +139,8 @@ const ProjectsTable = ({
 
     setDropdownFilterValue((prev) => {
       if (selectedOption?.value === "") {
-        // Remove "District" from the filter
         return prev.filter((item) => !item.startsWith("District:"));
       } else {
-        // Add/Update "District" in the filter
         const updated = prev.filter((item) => !item.startsWith("District:"));
         return [...updated, `District: ${selectedOption?.value}`];
       }
@@ -168,10 +164,8 @@ const ProjectsTable = ({
 
     setDropdownFilterValue((prev) => {
       if (selectedOption?.value === "") {
-        // Remove "Sector" from the filter
         return prev.filter((item) => !item.startsWith("Sector:"));
       } else {
-        // Add/Update "Sector" in the filter
         const updated = prev.filter((item) => !item.startsWith("Sector:"));
         return [...updated, `Sector: ${selectedOption?.value}`];
       }
@@ -195,10 +189,8 @@ const ProjectsTable = ({
 
     setDropdownFilterValue((prev) => {
       if (selectedOption?.value === "") {
-        // Remove "User" from the filter
         return prev.filter((item) => !item.startsWith("User:"));
       } else {
-        // Add/Update "User" in the filter
         const updated = prev.filter((item) => !item.startsWith("User:"));
         return [...updated, `User: ${selectedOption?.value}`];
       }
@@ -224,10 +216,8 @@ const ProjectsTable = ({
     setReportStatus(value);
     setDropdownFilterValue((prev) => {
       if (value === -1) {
-        // Remove "Report Status" from the filter
         return prev.filter((item) => !item.startsWith("Report Status:"));
       } else {
-        // Add/Update "Report Status" in the filter
         const updated = prev.filter(
           (item) => !item.startsWith("Report Status:"),
         );
@@ -254,13 +244,11 @@ const ProjectsTable = ({
   const [dropdownFilterValue, setDropdownFilterValue] = useState<string[]>([]);
   const [paginatedData, setPaginatedData] = useState<ProjectsList[]>([]);
 
-  // Sync projectsData → modifiedData initially
   useEffect(() => {
     setModifiedData([...projectsData]);
   }, [projectsData]);
 
   
-  // Apply search every time searchTerm or modifiedData changes
   useEffect(() => {
     if (searchTerm) {
       const filtered = modifiedData.filter((item) =>
@@ -278,16 +266,14 @@ const ProjectsTable = ({
       );
       setFilteredData(filtered);
     } else {
-      setFilteredData(modifiedData); // no search → show filtered dropdown results
+      setFilteredData(modifiedData);
     }
   }, [searchTerm, modifiedData]);
 
-  // Handle search input
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchTerm(e.target.value);
   };
 
-  // for sorting
   const [sortConfig, setSortConfig] = useState<{
     key: keyof ProjectsList;
     direction: "asc" | "desc";
@@ -310,20 +296,17 @@ const ProjectsTable = ({
     }
   };
 
-  // for selecting rows per page
-  const [rows, setRows] = useState(10); // default rows per page
+  const [rows, setRows] = useState(10);
   const [currentPage, setCurrentPage] = useState(1);
 
-  // Derived values
   const dataToPaginate = filteredData.length ? filteredData : modifiedData;
   const totalPages = Math.ceil(dataToPaginate.length / rows);
   const indexOfLastRow = currentPage * rows;
   const indexOfFirstRow = indexOfLastRow - rows;
 
-  // Handlers
   const handleRowsPerPage = (count: number) => {
     setRows(count);
-    setCurrentPage(1); // reset to first page
+    setCurrentPage(1);
   };
 
   const handleFirstPage = () => setCurrentPage(1);
@@ -336,7 +319,7 @@ const ProjectsTable = ({
 
   const renderPageNumbers = () => {
     const pageNumbers = [];
-    const maxPageNumbers = 5; // Maximum visible page numbers
+    const maxPageNumbers = 5;
     const startPage = Math.max(1, currentPage - Math.floor(maxPageNumbers / 2));
     const endPage = Math.min(totalPages, startPage + maxPageNumbers - 1);
 
@@ -349,7 +332,7 @@ const ProjectsTable = ({
             style={{
               width: "27px",
               height: "27px",
-              padding: 0, // remove extra padding from btn-sm
+              padding: 0,
             }}
           >
             <HiOutlineDotsHorizontal />
@@ -371,7 +354,7 @@ const ProjectsTable = ({
             style={{
               width: "27px",
               height: "27px",
-              padding: 0, // remove extra padding from btn-sm
+              padding: 0,
             }}
           >
             {i}
@@ -389,7 +372,7 @@ const ProjectsTable = ({
             style={{
               width: "27px",
               height: "27px",
-              padding: 0, // remove extra padding from btn-sm
+              padding: 0,
             }}
           >
             <HiOutlineDotsHorizontal />
@@ -401,7 +384,6 @@ const ProjectsTable = ({
     return pageNumbers;
   };
 
-  // Slice data whenever inputs change
   useEffect(() => {
     const paginated = dataToPaginate.slice(indexOfFirstRow, indexOfLastRow);
     setPaginatedData(paginated);
@@ -436,10 +418,8 @@ const ProjectsTable = ({
     latestIssuedReportCostOverRun: "CPI",
     latestIssuedReportTimeOverRun: "SPI",
     markToEvaluation: "MARKED TO EVALUATION",
-    // Add other mappings as needed
   };
 
-  // Helper function to rename columns dynamically
   const formatKeyName = (key: string): string => {
     return renameMap[key] || key.replace(/([A-Z])/g, " $1").toUpperCase();
   };
@@ -451,8 +431,8 @@ const ProjectsTable = ({
     const diffInMilliseconds = submittedTime.getTime() - deadlineTime.getTime();
 
     const diffInDays = Math.ceil(diffInMilliseconds / (1000 * 60 * 60 * 24));
-    const diffInMonths = Math.floor(diffInDays / 30); // Approximate months
-    const diffInYears = Math.floor(diffInDays / 365); // Approximate years
+    const diffInMonths = Math.floor(diffInDays / 30);
+    const diffInYears = Math.floor(diffInDays / 365);
     const result =
       submittedTime <= deadlineTime
         ? "Submitted on time"
@@ -467,10 +447,6 @@ const ProjectsTable = ({
 
   const keysForPDF = ["srNo", ...keys];
 
-  // Single source of truth for both PDF and Excel exports.
-  // Keyed by DISPLAY label (formatKeyName(key)) since both
-  // exportDataToPDF and exportDataToExcel expect rows shaped that way
-  // (row[headerLabel], not row[rawKey]).
   const exportHeaders = keysForPDF.map(formatKeyName);
 
   const buildExportRows = () => {
@@ -593,9 +569,6 @@ const ProjectsTable = ({
             row[label] = displayStatusText(data.reportStatus);
             break;
           case "datesOfIssuedReports":
-            // fixed: was building JSX (<Badge>...) here, which cannot be
-            // written into an Excel cell or a PDF cell. Exports need
-            // plain text, so this now joins the formatted dates instead.
             row[label] = (data.datesOfIssuedReports ?? [])
               .map((item: string) =>
                 new Date(item)
@@ -657,12 +630,10 @@ const ProjectsTable = ({
     },
   )}`;
 
-  // Export to Excel — reuses buildExportRows(), no duplicate calculation
   const exportToExcel = () => {
     exportDataToExcel(buildExportRows(), exportHeaders, `${exportFilenameBase}.xlsx`);
   };
 
-  // Export to PDF — same rows, same headers, no duplicate calculation
   const exportToPdf = () => {
     exportDataToPDFNEW(
       exportHeaders,
@@ -679,7 +650,6 @@ const ProjectsTable = ({
   const [userName, setUserName] = useState<string>("");
   const [reportStatus, setReportStatus] = useState<number>(-1);
 
-  // Handle dropdown filters → update modifiedData
   const applyFilters = ({
     districtName = "",
     sectorName = "",
@@ -688,7 +658,7 @@ const ProjectsTable = ({
     endDate = "",
     reportStatus = -1,
   }: FilterParams) => {
-    let filtered = [...projectsData]; // IMPORTANT: start from original every time
+    let filtered = [...projectsData];
 
     if (districtName) {
       filtered = filtered.filter(
@@ -718,13 +688,13 @@ const ProjectsTable = ({
       filtered = filtered.filter((p) => p.reportStatus === reportStatus);
     }
 
-    setModifiedData(filtered); // update dropdown-filtered data
+    setModifiedData(filtered);
   };
 
   const [dateRangeState, setDateRangeState] = useState<RangeType[]>([
     {
-      startDate: undefined, // Initially no start date selected
-      endDate: undefined, // Initially no end date selected
+      startDate: undefined,
+      endDate: undefined,
       key: "selection",
     },
   ]);
@@ -732,14 +702,12 @@ const ProjectsTable = ({
   const handleSelect = (ranges: RangeKeyDict) => {
     const { selection } = ranges;
 
-    // Ensure startDate and endDate are properly handled
     const updatedSelection = {
-      startDate: selection.startDate || new Date(), // Provide a default date if undefined
-      endDate: selection.endDate || new Date(), // Provide a default date if undefined
+      startDate: selection.startDate || new Date(),
+      endDate: selection.endDate || new Date(),
       key: selection.key || "selection",
     };
 
-    // Update filters and UI state
     applyFilters({
       districtName,
       sectorName,
@@ -768,7 +736,6 @@ const ProjectsTable = ({
       return updated;
     });
 
-    // Update state for the date range picker
     setDateRangeState([updatedSelection]);
   };
 
@@ -795,10 +762,9 @@ const ProjectsTable = ({
       );
 
 
-      const fileUrl = process.env.NEXT_PUBLIC_BACKEND_API + response.data.data; // API should return full URL or relative path
+      const fileUrl = process.env.NEXT_PUBLIC_BACKEND_API + response.data.data;
 
       if (fileUrl) {
-        // Trigger download
         const link = document.createElement("a");
         link.href = fileUrl;
         link.download;
@@ -832,7 +798,6 @@ const ProjectsTable = ({
         throw new Error("Failed to update evaluation status");
       }
 
-      // Update only the affected item locally
       if (projectsData) {
         setProjectsData((prevList) =>
           prevList?.map((item) =>
@@ -1021,7 +986,7 @@ const ProjectsTable = ({
                                 ranges={dateRangeState}
                                 onChange={handleSelect}
                                 moveRangeOnFirstSelection={false}
-                                maxDate={new Date()} // Restrict future dates
+                                maxDate={new Date()}
                                 dateDisplayFormat="dd/MM/yyyy"
                               />
                               <p>
@@ -1452,7 +1417,7 @@ const ProjectsTable = ({
                     <tr
                       className="position-sticky bg-white"
                       style={{
-                        top: "52px", // adjust height based on your first row
+                        top: "52px",
                         zIndex: 2,
                       }}
                     >
@@ -1527,11 +1492,9 @@ const ProjectsTable = ({
                   <tr key={i}>
                     {keys.map((key) => {
                       if (key === "gSno") {
-                        // Handle visitStartDate and visitEndDate together
                         return <RowHeader key="gSno">{d.gSno}</RowHeader>;
                       }
                       if (key === "visitStartDate") {
-                        // Handle visitStartDate and visitEndDate together
                         return (
                           <TableData key="visitDates">
                             {d.visitStartDate && d.visitEndDate ? (
@@ -1698,7 +1661,6 @@ const ProjectsTable = ({
                             <div className="d-flex justify-content-center">
                               <GenericToggleControl
                                 controlType="checkbox"
-                                // description="Include this item in final grading calculations."
                                 checked={d.markToEvaluation}
                                 onCheckedChange={async (val) =>
                                   await handleMarkToEvaluation(d.id, val)
@@ -1709,7 +1671,6 @@ const ProjectsTable = ({
                           </TableData>
                         );
                       }
-                      // For other keys
                       return (
                         <TableData key={key}>
                           {key === "projectName" &&
@@ -1718,12 +1679,9 @@ const ProjectsTable = ({
                           d.reportStatus !== 2 ? (
                             <>
                               {role === "Special Role" ? (
-                                // Special Role handling based on tile
                                 label === "Projects" ? (
-                                  // Just plain text for first 2 tiles
                                   <p className="text-start">{d[key]}</p>
                                 ) : (
-                                  // PDF click for remaining tiles
                                   <div
                                     className="text-start color-sea-blue cursor-pointer"
                                     onClick={(e) => {
@@ -1739,7 +1697,6 @@ const ProjectsTable = ({
                                   </div>
                                 )
                               ) : allowLink ? (
-                                // Default: show link if allowed
                                 <Link
                                   target="_blank"
                                   href={`/project-details-dashboard/${d.id}/${d.visitId}`}
@@ -1748,7 +1705,6 @@ const ProjectsTable = ({
                                   {d[key]}
                                 </Link>
                               ) : (
-                                // Fallback plain text
                                 <p className="text-start">{d[key]}</p>
                               )}
                             </>
@@ -2052,7 +2008,7 @@ const ProjectsTable = ({
                     style={{
                       width: "27px",
                       height: "27px",
-                      padding: 0, // remove extra padding from btn-sm
+                      padding: 0,
                     }}
                   >
                     <Image
@@ -2075,7 +2031,7 @@ const ProjectsTable = ({
                     style={{
                       width: "27px",
                       height: "27px",
-                      padding: 0, // remove extra padding from btn-sm
+                      padding: 0,
                     }}
                   >
                     <Image
@@ -2099,7 +2055,7 @@ const ProjectsTable = ({
                     style={{
                       width: "27px",
                       height: "27px",
-                      padding: 0, // remove extra padding from btn-sm
+                      padding: 0,
                     }}
                   >
                     <Image
@@ -2123,7 +2079,7 @@ const ProjectsTable = ({
                     style={{
                       width: "27px",
                       height: "27px",
-                      padding: 0, // remove extra padding from btn-sm
+                      padding: 0,
                     }}
                   >
                     <Image

@@ -7,12 +7,10 @@ interface Props {
   title: string;
   placeholder: string;
   hint: string;
-  /** Throw to keep the pop-up open and show the message under the input (e.g. 409 duplicate). */
   onSave: (name: string) => Promise<void>;
   onClose: () => void;
 }
 
-/** Add pop-up for a top-level agency or a child: one name, Cancel and Save. */
 const AddAgencyModal = ({ title, placeholder, hint, onSave, onClose }: Props) => {
   const [name, setName] = useState("");
   const [error, setError] = useState("");

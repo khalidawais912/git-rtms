@@ -21,7 +21,7 @@ function Map() {
     id: "google-map-script",
     googleMapsApiKey: `${process.env.NEXT_PUBLIC_GOOGLE_MAP_API}`,
   });
-  const [isOpen, setIsOpen] = useState(false); // State to control InfoWindow visibility
+  const [isOpen, setIsOpen] = useState(false);
 
   const center = {
     lat: 0,
@@ -35,7 +35,6 @@ function Map() {
       zoom={18}
       mapTypeId="hybrid"
     >
-      {/* Child components, such as markers, info windows, etc. */}
       <Marker
         position={center}
         onClick={() => setIsOpen(!isOpen)}
@@ -53,7 +52,6 @@ function Map() {
                 width: "300px",
               }}
             >
-              {/* Add any other details or style as needed */}
             </div>
           </InfoWindow>
         )}

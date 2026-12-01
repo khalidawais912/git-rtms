@@ -1,8 +1,3 @@
-/**
- * TipTap document (JSON) → Markdown, for remarks. The workflow stores remarks as Markdown
- * (the history shows them with react-markdown), so the editor keeps to what Markdown can hold:
- * headings, bold, italic, inline code, links, lists, quotes, code blocks, rules and line breaks.
- */
 export interface JsonMark {
   type: string;
   attrs?: Record<string, unknown>;
@@ -16,7 +11,6 @@ export interface JsonNode {
   marks?: JsonMark[];
 }
 
-/** Characters Markdown would read as formatting. */
 const escapeText = (text: string) => text.replace(/([\\`*_[\]#])/g, "\\$1");
 
 const inline = (nodes: JsonNode[] = []): string =>
@@ -27,7 +21,6 @@ const inline = (nodes: JsonNode[] = []): string =>
       const marks = node.marks ?? [];
       const has = (t: string) => marks.some((m) => m.type === t);
       if (has("code")) return `\`${node.text.replace(/`/g, "\\`")}\``;
-      // Keep the spaces outside the markers: "** bold**" is not bold in Markdown.
       const [, lead, core, trail] = node.text.match(/^(\s*)([\s\S]*?)(\s*)$/) ?? ["", "", node.text, ""];
       if (!core) return node.text;
       let out = escapeText(core);
@@ -84,5 +77,4 @@ const blocks = (nodes: JsonNode[] = []) =>
     .filter((text, i, all) => text !== "" || (i > 0 && i < all.length - 1))
     .join("\n\n");
 
-/** The Markdown for a TipTap document; "" when it has no text. */
 export const toMarkdown = (doc: JsonNode): string => blocks(doc.content).trim();

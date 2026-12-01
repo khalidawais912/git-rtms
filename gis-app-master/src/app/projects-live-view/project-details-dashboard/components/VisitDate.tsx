@@ -15,15 +15,12 @@ const VisitDate = ({ data }: Props) => {
   const [constraints1, setConstraints1] = useState({});
 
   useEffect(() => {
-    // Wait until both container and content are rendered
     if (refContainer1.current && refContent1.current) {
-      // Calculate the width difference between container and content
       const containerHeight = refContainer1.current.offsetHeight;
       const contentHeight = refContent1.current.scrollHeight;
-      // Set drag constraints dynamically based on the difference
       setConstraints1({ bottom: 0, top: -(contentHeight - containerHeight) });
     }
-  }, []); // Recalculate if the items change
+  }, []);
 
   return (
     <div
@@ -54,8 +51,8 @@ const VisitDate = ({ data }: Props) => {
           <motion.div
             className="d-flex flex-column"
             ref={refContent1}
-            drag="y" // Allow horizontal dragging
-            dragConstraints={constraints1} // Adjust based on content size
+            drag="y"
+            dragConstraints={constraints1}
             whileTap={{ cursor: "grabbing" }}
           >
             {data.map((d, i) => (

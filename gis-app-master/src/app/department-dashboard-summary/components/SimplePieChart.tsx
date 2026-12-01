@@ -1,5 +1,4 @@
-// components/SimplePie.tsx
-import { ApexOptions } from "apexcharts"; // Import ApexOptions type
+import { ApexOptions } from "apexcharts";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useState } from "react";
@@ -7,7 +6,6 @@ import blueCircle2 from "@/public/icons/blueCircle2.svg";
 import redCircle2 from "@/public/icons/redCircle2.svg";
 import yellowCircle from "@/public/icons/yellowCircle.svg";
 
-// Dynamically import the ApexChart component (for SSR)
 const ApexChart = dynamic(() => import("react-apexcharts"), { ssr: false });
 
 interface Props {
@@ -15,17 +13,16 @@ interface Props {
 }
 
 const SimplePieChart = ({ title }: Props) => {
-  // Define chart options and data
   const [chartData] = useState<{
-    options: ApexOptions; // Set the type as ApexOptions
-    series: number[]; // The series type is an array of numbers
+    options: ApexOptions;
+    series: number[];
   }>({
-    series: [10, 70, 20], // Data for the pie chart
+    series: [10, 70, 20],
     options: {
       chart: {
-        type: "donut", // Correct type as per ApexOptions
+        type: "donut",
       },
-      labels: ["Critical", "within Define Limit", "Need Consideration"], // Labels for each slice
+      labels: ["Critical", "within Define Limit", "Need Consideration"],
       colors: ["#F30808", "#3C50E0", "#DBFF3B"],
       stroke: {
         show: false,
@@ -34,12 +31,12 @@ const SimplePieChart = ({ title }: Props) => {
       plotOptions: {
         pie: {
           donut: {
-            size: "65%", // Adjust the inner radius of the donut
+            size: "65%",
           },
         },
       },
       legend: {
-        show: false, // Keep the legend visible if needed
+        show: false,
       },
       dataLabels: {
         dropShadow: {

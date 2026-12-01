@@ -19,13 +19,11 @@ interface Props {
   };
   userId: number;
   users: ReportHistoryUser[];
-  /** Reload the list after a workflow button. */
   onDone: () => void;
   onClose?: () => void;
   labels?: PcivPanelLabels;
 }
 
-/** Body of the PC-IV modal: PDF, history, and this user's workflow buttons. */
 const PcivReportModal = ({
   report,
   userId,
@@ -56,7 +54,6 @@ const PcivReportModal = ({
   }, [loadHistory]);
 
   const pdfUrl = pcivFileUrl(report.reportPath);
-  // Cache-buster fixed per file, so the iframe does not reload on every render
   const pdfSrc = useMemo(
     () => (pdfUrl ? `${pdfUrl}?t=${Date.now()}` : undefined),
     [pdfUrl],

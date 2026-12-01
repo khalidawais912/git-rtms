@@ -1,5 +1,3 @@
-/* List of Proformas + Take Action drawer, from the RTMES design (RTMES-secretary-reports).
-   --tc / --td / --tb = the colour of the type on screen: PC-IV blue, PC-V teal. */
 .page,
 .drawerRoot {
   --pc4: #3570bd;
@@ -39,7 +37,6 @@
   background: var(--bg);
 }
 
-/* ---------- buttons ---------- */
 .btn {
   height: 46px;
   display: inline-flex;
@@ -91,7 +88,6 @@
   color: #fff;
 }
 
-/* ---------- head ---------- */
 .head {
   display: flex;
   align-items: center;
@@ -153,7 +149,6 @@
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--tc) 16%, transparent);
 }
 
-/* ---------- tabs ---------- */
 .tabs {
   display: flex;
   gap: 6px;
@@ -213,7 +208,6 @@
   color: var(--td);
 }
 
-/* ---------- cards ---------- */
 .list {
   display: grid;
   gap: 12px;
@@ -396,7 +390,6 @@
   color: #8c2a24;
 }
 
-/* ---------- drawer ---------- */
 .drawerRoot {
   --ta-w: min(780px, 100vw);
 }
@@ -474,8 +467,6 @@
   line-height: 1.25;
 }
 
-/* Buttons in the colour of the section headers (Take Action, Proforma History List):
-   the same gradient, white text, darker on hover. */
 .pdfButton,
 .drawerFoot .btnPrimary {
   border: 0;
@@ -528,7 +519,6 @@
   box-shadow: 0 4px 14px rgba(10, 25, 45, 0.06);
 }
 
-/* solid header band in the list's colour, white title, round white chevron */
 .sectionHead {
   width: 100%;
   display: flex;
@@ -804,8 +794,6 @@
   justify-content: center;
 }
 
-/* The space left of the drawer (full screen on small screens): the PDF, and next to it the
-   attached document chosen from its menu. */
 .panels {
   position: fixed;
   z-index: 1042;
@@ -837,7 +825,6 @@
   border-radius: 16px;
 }
 
-/* the iframe would otherwise cover the open menu */
 .pdfHead {
   position: relative;
   z-index: 1;
@@ -866,8 +853,6 @@
   color: var(--muted);
 }
 
-/* ---------- attached documents menu ---------- */
-/* the bar under the PDF title: Attached Documents on the left, Open in new window on the right */
 .pdfTools {
   position: relative;
   z-index: 1;
@@ -886,7 +871,6 @@
   min-width: 0;
 }
 
-/* split button: icon, name and count | chevron */
 .docsToggle {
   height: 46px;
   display: inline-flex;
@@ -995,7 +979,6 @@
   font-size: 13px;
 }
 
-/* with both panels open the drawer gives up some width, so all three stay readable */
 @media (min-width: 1361px) {
   .drawerRoot[data-doc="open"] {
     --ta-w: min(780px, 30vw);
@@ -1013,7 +996,6 @@
     border-radius: 0;
   }
 
-  /* no room side by side: the document covers the PDF until it is closed */
   .docPanel {
     position: absolute;
     inset: 0;

@@ -79,7 +79,6 @@ const VisitsPlan = ({
     handleSubmit();
   }, []);
 
-  // Filter and map keys
   const filteredKeys =
     projectsData.length > 0 &&
     Object.keys(projectsData[0])
@@ -100,7 +99,6 @@ const VisitsPlan = ({
       .map((key) => key as keyof ProjectsList);
 
 
-  // Export to Excel function
   const exportToExcel = (plan: VisitsPlan) => {
     const headers = [
       "Sr No.",

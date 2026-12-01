@@ -34,7 +34,7 @@ const ProjectsTable = <T,>({
                   {allowLink && key === "id" ? (
                     <a href={`/details/${row[key]}`}>{row[key] as string}</a>
                   ) : (
-                    (row[key] as string) // Ensure type compatibility
+                    (row[key] as string)
                   )}
                 </td>
               ))}

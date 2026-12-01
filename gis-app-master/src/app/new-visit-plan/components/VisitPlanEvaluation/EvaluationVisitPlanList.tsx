@@ -78,9 +78,7 @@ const EvaluationVisitPlanList = ({
     : TEMP_TOUR_PLAN_API;
 
   const [isSubmitting, setSubmitting] = useState(false);
-  // State for search input
 
-  // State for filtered data
   const [, setFilteredData] = useState<TempTourPlan[]>([]);
 
   const [formsData, setFormsData] = useState<COUTempTourPlan[]>([]);
@@ -88,24 +86,11 @@ const EvaluationVisitPlanList = ({
     TempCopyForm | undefined
   >();
 
-  // Handle search logic
-
-  // Update searchTerm and clear search if empty
-
-  // for sorting
 
 
-  // for selecting rows per page
-   // Default to 11 rows per page
-   // Track the current page
-
-  // Paginate data to display only the current page's rows
   const saveFormsData = async (allFormsData: COUTempTourPlan[]) => {
     const formsData = allFormsData.filter((form) => form !== undefined);
 
-    // -------------------------------------------------------------------------
-    // STEP 1: Group by projectid
-    // -------------------------------------------------------------------------
     const grouped: Record<number, COUTempTourPlan[]> = {};
 
     for (const item of formsData) {
@@ -115,15 +100,11 @@ const EvaluationVisitPlanList = ({
       grouped[item.projectid].push(item);
     }
 
-    // -------------------------------------------------------------------------
-    // STEP 2: Validate each group
-    // -------------------------------------------------------------------------
     for (const projectId in grouped) {
       const group = grouped[projectId];
 
       const focalCount = group.filter((g) => g.isFocalPerson).length;
 
-      // ✅ Case A: Only ONE row for this project
       if (group.length === 1) {
         if (focalCount === 0) {
           toast.warning(
@@ -133,9 +114,7 @@ const EvaluationVisitPlanList = ({
         }
       }
 
-      // ✅ Case B: MULTIPLE rows for same project
       if (group.length > 1) {
-        // ❌ No focal person
         if (focalCount === 0) {
           toast.warning(
             `Project ID ${projectId} has multiple entries. Please designate one Focal Person.`,
@@ -143,7 +122,6 @@ const EvaluationVisitPlanList = ({
           return;
         }
 
-        // ❌ More than one focal person
         if (focalCount > 1) {
           toast.warning(
             `Project ID ${projectId} has multiple evaluators. Please select ONLY ONE Focal Person.`,
@@ -153,9 +131,6 @@ const EvaluationVisitPlanList = ({
       }
     }
 
-    // -------------------------------------------------------------------------
-    // ✅ SUCCESS: save, as the Monitoring visit plan does
-    // -------------------------------------------------------------------------
     const validFormsData = formsData.filter(
       (form) =>
         form.projectid &&
@@ -216,10 +191,9 @@ const EvaluationVisitPlanList = ({
       eriValue: 0,
       driverID: form.driverId,
 
-      // ✅ FIX: Convert YYYY-MM-DD to ISO string for API
       fromDate: form.dateFrom
         ? `${form.dateFrom}T00:00:00`
-        : new Date().toISOString().split("Z")[0], // still safe
+        : new Date().toISOString().split("Z")[0],
 
       toDate: form.dateTo
         ? `${form.dateTo}T00:00:00`
@@ -263,9 +237,6 @@ const EvaluationVisitPlanList = ({
   };
 
   const exportToExcel = (data: TempTourPlan[]) => {
-    // Prepare data for export
-
-    // Map the modifiedFormData to the desired Excel column structure
     const dataForExcel = data.map((item, index) => {
       return {
         "Sr. No.": index + 1,
@@ -296,25 +267,21 @@ const EvaluationVisitPlanList = ({
       };
     });
 
-    // Create a worksheet from the data
     const worksheet = XLSX.utils.json_to_sheet(dataForExcel);
 
-    // Create a workbook
     const workbook = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(workbook, worksheet, "Visit Plans"); // Changed sheet name
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Visit Plans");
 
-    // Write the workbook to a file
     XLSX.writeFile(
       workbook,
       `Generated Visit Plans ${new Date().toLocaleDateString()}.xlsx`,
-    ); // Changed filename
+    );
   };
 
   const handleDelete = async (tempId: number) => {
     setSubmitting(true);
     try {
       await apiClient.delete(`${TEMP_TOUR_PLAN_API}/${tempId}`);
-      // remove the deleted item from the data array
       setRefresh((prev) => !prev);
       setFormsData((prevData) =>
         prevData.filter((item) => item !== undefined && item.id !== tempId),

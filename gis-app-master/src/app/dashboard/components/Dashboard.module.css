@@ -29,11 +29,9 @@
   outline: 1px solid rgba(12, 140, 233, 0.4);
 }
 
-/* ============= */
 .hoverWrapper {
   display: flex;
   width: 100%;
-  /* gap: 8px;  */
 }
 
 .hoverItem {
@@ -42,15 +40,14 @@
   transition: flex 0.5s ease, opacity 0.5s ease;
 }
 
-/* Expand hovered item */
 .hoverWrapper:hover .hoverItem {
-  flex: 0; /* all items shrink initially */
-  opacity: 0.3; /* optional fade-out for unhovered */
+  flex: 0;
+  opacity: 0.3;
   padding: 0px;
 }
 
 .hoverItem:hover {
-  flex: 3 !important; /* hovered item expands */
+  flex: 3 !important;
   opacity: 1 !important;
   z-index: 2;
 }

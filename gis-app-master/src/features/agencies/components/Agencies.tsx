@@ -23,10 +23,6 @@ const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? o
 
 const errorMessage = (err: unknown) => (err instanceof Error ? err.message : "Something went wrong.");
 
-/**
- * Setup screen for agencies (top-level agency → agencies under it), on /api/agencies.
- * Everyone can see the list; Add, Rename and Delete show only when /can-manage says so.
- */
 const Agencies = () => {
   const router = useRouter();
   const [tree, setTree] = useState<AgencyNode[]>();
@@ -34,13 +30,10 @@ const Agencies = () => {
   const [loadError, setLoadError] = useState("");
   const [mainId, setMainId] = useState<number>();
   const [search, setSearch] = useState("");
-  /** Which "Add" pop-up is open. */
   const [adding, setAdding] = useState<"main" | "child" | null>(null);
-  /** The agency whose delete pop-up is open. */
   const [deleting, setDeleting] = useState<AgencyNode | null>(null);
   const [editingId, setEditingId] = useState<number | null>(null);
 
-  /** 401 → login, 403 → toast; returns true when the error was handled that way. */
   const leaveOnAuthError = useCallback(
     (err: unknown) => {
       if (!(err instanceof AgencyApiError)) return false;
@@ -49,7 +42,6 @@ const Agencies = () => {
         return true;
       }
       if (err.code === 403) {
-        // The user lost the owner role while the screen was open: back to read-only
         toast.error(err.message);
         setCanManage(false);
         setAdding(null);
@@ -62,7 +54,6 @@ const Agencies = () => {
     [router],
   );
 
-  /** The server's tree is the only source; never patched by hand. */
   const reload = useCallback(async () => {
     const data = await getAgencyTree();
     setTree(data);
@@ -88,7 +79,6 @@ const Agencies = () => {
   const visibleMains = useMemo(() => {
     const term = search.trim().toLowerCase();
     if (!term) return mains;
-    // A top-level agency shows when its own name or a child's name matches
     return mains.filter(
       (a) =>
         a.agencyName.toLowerCase().includes(term) ||
@@ -96,10 +86,6 @@ const Agencies = () => {
     );
   }, [mains, search]);
 
-  /**
-   * Runs a change, then refetches the tree (selection is kept by id).
-   * Re-throws so the form or pop-up stays open and shows the server's message.
-   */
   const change = async <T,>(action: () => Promise<T>, done: (result: T) => string) => {
     try {
       const result = await action();
@@ -109,7 +95,6 @@ const Agencies = () => {
       return result;
     } catch (err) {
       if (leaveOnAuthError(err)) return undefined;
-      // 404: someone else changed the tree; show the current one
       if (err instanceof AgencyApiError && err.code === 404) await reload().catch(() => undefined);
       throw err;
     }
@@ -254,7 +239,6 @@ const Agencies = () => {
       </div>
 
       <div className={styles.columns}>
-        {/* ---------- Step 1: top-level agencies ---------- */}
         <section className={styles.panel}>
           <header className={styles.panelHeader}>
             <span className={styles.panelIcon}>
@@ -294,7 +278,6 @@ const Agencies = () => {
           </div>
         </section>
 
-        {/* ---------- Step 2: agencies under the selected one ---------- */}
         <section className={`${styles.panel} ${styles.panelSub}`}>
           <header className={styles.panelHeader}>
             <span className={styles.panelIcon}>

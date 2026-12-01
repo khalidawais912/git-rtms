@@ -7,7 +7,6 @@ import styles from "./Pcv.module.css";
 interface Props {
   backHref: string;
   backLabel: string;
-  /** Breadcrumb after "All Modules"; the last one is the current page. */
   trail: { label: string; href?: string }[];
 }
 

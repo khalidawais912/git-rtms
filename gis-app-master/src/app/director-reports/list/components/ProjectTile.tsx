@@ -59,7 +59,6 @@ const ProjectTile = ({ data, index, users }: Props) => {
         }}
       >
         <div className="row m-0">
-          {/* LEFT STATUS BOX */}
           <div
             className={`col-auto rounded-3 p-3 ${
               data.status === ISSUED
@@ -81,7 +80,6 @@ const ProjectTile = ({ data, index, users }: Props) => {
           </div>
 
           <div className="col">
-            {/* HEADER */}
             <div className="row d-flex justify-content-between align-items-center mb-2">
               <div className="col">
                 <p className="fs18px fw-bold m-0" style={{ color: "#263238" }}>
@@ -89,7 +87,6 @@ const ProjectTile = ({ data, index, users }: Props) => {
                 </p>
               </div>
 
-              {/* BADGE */}
               <div
                 className="col-auto position-absolute p-0"
                 style={{ rotate: "45deg", top: 40, right: -40 }}
@@ -109,9 +106,7 @@ const ProjectTile = ({ data, index, users }: Props) => {
               </div>
             </div>
 
-            {/* BODY */}
             <div className="row d-flex justify-content-between">
-              {/* Officer */}
               <div className="col">
                 <p className="mb-2 fs18px fw-bold">Officer Name</p>
                 <p className="mb-0">
@@ -121,7 +116,6 @@ const ProjectTile = ({ data, index, users }: Props) => {
                 </p>
               </div>
 
-              {/* Submitted */}
               <div className="col">
                 <p className="mb-2 fs18px fw-bold">Submitted Date</p>
                 <p className="mb-0">
@@ -140,7 +134,6 @@ const ProjectTile = ({ data, index, users }: Props) => {
                 </p>
               </div>
 
-              {/* ACTION BUTTON */}
             </div>
             <div className="row d-flex justify-content-center align-items-center m-0 gap-1">
               {descendingOrderReportsHistory && (

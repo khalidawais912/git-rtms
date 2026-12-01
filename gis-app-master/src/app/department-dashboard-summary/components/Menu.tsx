@@ -71,18 +71,18 @@ const Menu = () => {
           }}
         >
           <motion.div
-            initial={{ x: -50, y: 130 }} // Start from Y position (dynamic)
-            animate={{ x: 0, y: 80 }} // Move to Y = 0 (top)
-            transition={{ duration: 2, ease: "easeInOut" }} // Control duration and easing
+            initial={{ x: -50, y: 130 }}
+            animate={{ x: 0, y: 80 }}
+            transition={{ duration: 2, ease: "easeInOut" }}
             style={{ position: "absolute", zIndex: -1, left: -50, right: 0 }}
           >
             <Image src={tideOne} alt="tideOne" width={330} height={130} />
           </motion.div>
 
           <motion.div
-            initial={{ x: 50, y: 130 }} // Start from Y position (dynamic)
-            animate={{ x: 0, y: 105 }} // Move to Y = 0 (top)
-            transition={{ duration: 2, ease: "easeInOut" }} // Control duration and easing
+            initial={{ x: 50, y: 130 }}
+            animate={{ x: 0, y: 105 }}
+            transition={{ duration: 2, ease: "easeInOut" }}
             style={{ position: "absolute", zIndex: -2, left: -30, right: 0 }}
           >
             <Image src={tideTwo} alt="tideTwo" width={300} height={100} />
@@ -137,18 +137,18 @@ const Menu = () => {
           }}
         >
           <motion.div
-            initial={{ x: -50, y: 130 }} // Start from Y position (dynamic)
-            animate={{ x: 0, y: 110 }} // Move to Y = 0 (top)
-            transition={{ duration: 2, ease: "easeInOut" }} // Control duration and easing
+            initial={{ x: -50, y: 130 }}
+            animate={{ x: 0, y: 110 }}
+            transition={{ duration: 2, ease: "easeInOut" }}
             style={{ position: "absolute", zIndex: -1, left: -50, right: 0 }}
           >
             <Image src={tideOne} alt="tideOne" width={330} height={130} />
           </motion.div>
 
           <motion.div
-            initial={{ x: 50, y: 130 }} // Start from Y position (dynamic)
-            animate={{ x: 0, y: 115 }} // Move to Y = 0 (top)
-            transition={{ duration: 2, ease: "easeInOut" }} // Control duration and easing
+            initial={{ x: 50, y: 130 }}
+            animate={{ x: 0, y: 115 }}
+            transition={{ duration: 2, ease: "easeInOut" }}
             style={{ position: "absolute", zIndex: -2, left: -30, right: 0 }}
           >
             <Image src={tideTwo} alt="tideTwo" width={300} height={100} />

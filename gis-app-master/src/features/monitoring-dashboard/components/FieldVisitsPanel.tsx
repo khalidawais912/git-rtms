@@ -12,7 +12,6 @@ interface Props {
   role: string;
 }
 
-/** Scheduled and completed site visits, with progress */
 const FieldVisitsPanel = ({ data, projects, role }: Props) => {
   const scheduled = data?.officerReports.scheduled ?? 0;
   const completed = data?.officerReports.completed ?? 0;

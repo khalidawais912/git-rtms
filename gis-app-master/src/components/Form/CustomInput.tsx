@@ -28,7 +28,6 @@ const CustomInput = forwardRef<HTMLInputElement, Props>(
   }
 );
 
-// 💡 Add this line to resolve the lint error
 CustomInput.displayName = "CustomInput";
 
 export default CustomInput;

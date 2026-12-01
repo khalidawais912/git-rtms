@@ -59,11 +59,6 @@ export interface ProjectsList {
   designation: string;
   visitId: number;
   approvalDate: string;
-  /**
-   * Several agencies are joined with ", "; null when there are none.
-   * The response also has `sponsoringAgency` / `executingAgency` lists ({ agencyId, agencyName }),
-   * left out here because this screen only shows the names.
-   */
   sponsoringAgencyName: string | null;
   executingAgencyName: string | null;
   city: string;
@@ -79,7 +74,6 @@ export interface ProjectsList {
   maxMRIValue: number;
   avgMRIValue: number;
   hasVisited: true;
-  // Sent for some statuses only (reports, utilization)
   reportCompletion: number;
   completedDate: string;
   utilization: number;

@@ -23,13 +23,11 @@ interface Props {
 }
 
 const listHref = (type: ProformaType, tab: ProformaTabId) => `/proformas?type=${type}&tab=${tab}`;
-/** Total PC(IV)s / Total PC(V)s: the projects table of that type. */
 const totalHref = (type: ProformaType) => `/proformas/all?type=${type}`;
 const tableHref = (type: ProformaType, view: ProjectView) => `${totalHref(type)}&view=${view}`;
 
 type SplitKey = keyof Omit<SecretaryCounts, "totalPc4" | "totalPc5">;
 
-/** Where a half opens: the list to act from (Forward / Refer back), or the table. */
 const SPLIT_TILES: (Omit<SplitTile, "counts" | "key"> & { key: SplitKey })[] = [
   { key: "attached", label: "Submitted by Attached Dept.", icon: <Building2 size={22} />, color: "var(--brand)", href: (t) => listHref(t, "attached") },
   { key: "takeUp", label: "Take-up for Evaluation", icon: <FileSearch size={22} />, color: "var(--indigo)", href: (t) => tableHref(t, "takeUp") },
@@ -37,12 +35,6 @@ const SPLIT_TILES: (Omit<SplitTile, "counts" | "key"> & { key: SplitKey })[] = [
   { key: "submittedToDgme", label: "Submitted To DGM&E", icon: <Send size={22} />, color: "var(--info)", href: (t) => tableHref(t, "submittedToDgme") },
 ];
 
-/**
- * The Secretary's status tiles (RTMES design): Total PC(IV)s and Total PC(V)s, then one tile
- * per status: its name on top, then two halves (PC-IV n › | PC-V n ›). Attached Dept. and
- * Referback open the List of Proformas to act from; the others open the table of that type.
- * No total of both types is shown.
- */
 const SecretaryTiles = ({ counts }: Props) => {
   const totalBand = (
     <span className={`${styles.band} ${styles.bandOne}`}>

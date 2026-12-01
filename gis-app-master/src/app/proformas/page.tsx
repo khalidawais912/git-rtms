@@ -6,10 +6,6 @@ interface Props {
   searchParams: { type?: string; list?: string; tab?: string };
 }
 
-/**
- * List of Proformas: PC-IV and PC-V. `?type=pc5&tab=dgme` opens that type and step;
- * `&list=referback` shows the Referback tile's tabs.
- */
 const ProformasPage = ({ searchParams }: Props) => {
   const { tab } = searchParams;
   return (

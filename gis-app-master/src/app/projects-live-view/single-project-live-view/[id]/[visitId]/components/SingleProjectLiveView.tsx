@@ -35,10 +35,8 @@ const SingleProjectLiveViewPage = ({ id, visitId }: Props) => {
       const resizeObserver = new ResizeObserver(updateHeight);
       resizeObserver.observe(containerRef.current);
 
-      // Also listen for window resize (covers zoom in/out)
       window.addEventListener("resize", updateHeight);
 
-      // Initialize on mount
       updateHeight();
 
       return () => {
@@ -104,7 +102,6 @@ const SingleProjectLiveViewPage = ({ id, visitId }: Props) => {
         <div
           className="row"
           style={{
-            // ✅ make row flex so col-9 dictates height
             alignItems: "stretch",
           }}
         >
@@ -218,7 +215,6 @@ const SingleProjectLiveViewPage = ({ id, visitId }: Props) => {
                     Your browser does not support the video tag.
                   </video>
 
-                  {/* Custom fullscreen button */}
                   <button
                     onClick={toggleFullscreen}
                     className="btn position-absolute bg-black bg-opacity-50 text-white"
@@ -293,7 +289,6 @@ const SingleProjectLiveViewPage = ({ id, visitId }: Props) => {
                       month: "short",
                       day: "numeric",
                     })}
-                    {/* 15-5-2025 12:19:49 PM */}
                   </p>
                 </div>
                 <div

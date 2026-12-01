@@ -5,7 +5,6 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { DashboardTypeEnum } from "@/types/dashboard";
 import styles from "./Navbar.module.css";
 
-/** Monitoring / Evaluation switch in the top bar (sets ?dashboardType=) */
 const DashboardTypeFilter = () => {
   const searchParams = useSearchParams();
   const currentPath = usePathname();

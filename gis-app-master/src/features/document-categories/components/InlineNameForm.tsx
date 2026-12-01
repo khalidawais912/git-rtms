@@ -6,14 +6,11 @@ interface Props {
   initialValue?: string;
   placeholder: string;
   submitLabel: string;
-  /** Throw to keep the form open and show the message. */
   onSubmit: (name: string) => Promise<void>;
   onCancel?: () => void;
-  /** Clear the field after a successful add (not used when renaming). */
   resetOnSubmit?: boolean;
 }
 
-/** One text field with a save button; used for every add and rename. */
 const InlineNameForm = ({
   initialValue = "",
   placeholder,

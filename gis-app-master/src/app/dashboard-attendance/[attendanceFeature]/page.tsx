@@ -25,7 +25,6 @@ const AttendanceDetailsPage = ({ params }: Props) => {
   const currentPath = usePathname();
   const [data, setData] = useState<AttendanceList[]>();
   const [isLoading, setLoading] = useState(true);
-   // For manual date selection
 
   const handleSubmit = async (startDate: string) => {
     try {
@@ -45,13 +44,10 @@ const AttendanceDetailsPage = ({ params }: Props) => {
   });
   useEffect(() => onMount(), [onMount]);
 
-  // State for search input
   const [searchTerm, setSearchTerm] = useState<string>("");
 
-  // State for filtered data
   const [filteredData, setFilteredData] = useState<AttendanceList[]>([]);
 
-  // Handle search logic
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
     setCurrentPage(1);
     const filtered =
@@ -63,20 +59,18 @@ const AttendanceDetailsPage = ({ params }: Props) => {
           item.employeeName,
           item.employeeDesignation,
         ]
-          .filter((field) => field) // Remove undefined fields
+          .filter((field) => field)
           .map((field) => field.toLowerCase())
           .some((field) => field.includes(e.target.value.toLowerCase())),
       );
     if (filtered) setFilteredData(filtered);
   };
 
-  // Update searchTerm and clear search if empty
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchTerm(e.target.value);
     handleSearch(e);
   };
 
-  // for sorting
   const [sortConfig, setSortConfig] = useState<{
     key: keyof AttendanceList;
     direction: "asc" | "desc";
@@ -99,11 +93,8 @@ const AttendanceDetailsPage = ({ params }: Props) => {
     }
   };
 
-  // for selecting rows per page
-  const [rows, setRows] = useState(10); // Default to 11 rows per page
-  const [currentPage, setCurrentPage] = useState(1); // Track the current page
-
-  // Handle date selection
+  const [rows, setRows] = useState(10);
+  const [currentPage, setCurrentPage] = useState(1);
 
   const paginatedData =
     data &&
@@ -117,13 +108,13 @@ const AttendanceDetailsPage = ({ params }: Props) => {
     (key) => key !== "employeePicture" && key !== "employeeDesignation",
   );
   const columns = keysForPDF.map((key) => ({
-    header: formatKeyName(key), // Format key for header
-    dataKey: key, // Use the key for data mapping
+    header: formatKeyName(key),
+    dataKey: key,
   }));
 
   const tableRows = (searchTerm ? filteredData : data)?.map(
     (data, index) => {
-      const row: Record<string, unknown> = { srNo: index + 1 }; // Initialize row with srNo
+      const row: Record<string, unknown> = { srNo: index + 1 };
 
       keysForPDF.forEach((key) => {
         switch (key) {
@@ -146,7 +137,7 @@ const AttendanceDetailsPage = ({ params }: Props) => {
             }`;
             break;
           default:
-            row[key] = data[key as keyof AttendanceList]; // Handle any additional keys dynamically
+            row[key] = data[key as keyof AttendanceList];
         }
       });
 
@@ -172,8 +163,6 @@ const AttendanceDetailsPage = ({ params }: Props) => {
 
   const label = `${heading} Attendance List`;
 
-
-  // Export to Excel function
 
   return (
     <>
@@ -296,7 +285,6 @@ const AttendanceDetailsPage = ({ params }: Props) => {
                                 data-bs-toggle="dropdown"
                                 aria-expanded="false"
                               >
-                                {/* Three vertical dots */}
                                 <div className="dot"></div>
                                 <div className="dot"></div>
                                 <div className="dot"></div>

@@ -54,15 +54,12 @@ const VehicleT = () => {
   const [constraints, setConstraints] = useState({});
 
   useEffect(() => {
-    // Wait until both container and content are rendered
     if (refContainer.current && refContent.current) {
-      // Calculate the width difference between container and content
       const containerWidth = refContainer.current.offsetWidth;
       const contentWidth = refContent.current.scrollWidth;
-      // Set drag constraints dynamically based on the difference
       setConstraints({ right: 0, left: -(contentWidth - containerWidth) });
     }
-  }, []); // Recalculate if the items change
+  }, []);
 
   return (
     <>
@@ -96,8 +93,8 @@ const VehicleT = () => {
       >
         <motion.div
           className="d-flex"
-          drag="x" // Allow horizontal dragging
-          dragConstraints={constraints} // Adjust based on content size
+          drag="x"
+          dragConstraints={constraints}
           ref={refContent}
           whileTap={{ cursor: "grabbing" }}
         >
@@ -158,13 +155,12 @@ const VehicleT = () => {
                   referrerPolicy="no-referrer-when-downgrade"
                 ></iframe>
 
-                {/* Button in the bottom-right corner of the parent div */}
                 <div
                   className="col-lg-3 col-md-4 col p-0"
                   style={{
-                    position: "absolute", // Absolute positioning relative to the parent
-                    bottom: "-25px", // 20px from the bottom of the parent
-                    right: "-50px", // 20px from the right of the parent
+                    position: "absolute",
+                    bottom: "-25px",
+                    right: "-50px",
                   }}
                 >
                   <Button className="btn p-0 rounded rounded-pill">

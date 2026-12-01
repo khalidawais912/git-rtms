@@ -1,7 +1,3 @@
-/* Shared state for the full-screen RTMES loader.
-   - Page holds: <Loader variant="page" /> keeps the loader up while it is mounted.
-   - API requests: while the loader is up (page open / page change), every apiClient request is
-     counted, so the loader moves with the responses and closes only when they have all come back. */
 type Listener = (pending: number) => void;
 
 let pending = 0;
@@ -30,9 +26,6 @@ export const subscribeAppLoader = (listener: Listener) => {
   };
 };
 
-/* ---------- API requests ---------- */
-// The loader is on screen and counting requests. True from the start: the page's first requests
-// can go out before the loader component has run its own effects.
 let session = true;
 let started = 0;
 let finished = 0;
@@ -41,7 +34,6 @@ let lastActivity = 0;
 
 const now = () => (typeof performance !== "undefined" ? performance.now() : Date.now());
 
-/** The loader opened: count requests from here */
 export const beginRequestSession = () => {
   session = true;
   started = inFlight;
@@ -49,12 +41,10 @@ export const beginRequestSession = () => {
   lastActivity = now();
 };
 
-/** The loader closed: later requests (button clicks, polling) do not bring it back */
 export const endRequestSession = () => {
   session = false;
 };
 
-/** Returns true when this request is counted, so its response must call requestFinished() */
 export const requestStarted = () => {
   if (!session) return false;
   started += 1;

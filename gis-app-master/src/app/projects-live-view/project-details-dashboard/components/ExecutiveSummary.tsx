@@ -24,11 +24,9 @@ const ExecutiveSummary = ({ data }: Props) => {
   );
   const [reHiredMonths, setReHiredMonths] = useState<string>("");
 
-  // ✅ Parse group data
   useEffect(() => {
     if (!data?.groups) return;
 
-    // 1️⃣ Observation & Recommendations
     const obsGroup = data.groups.find(
       (g) => g.name === "Observation & Recommendations"
     );
@@ -42,7 +40,6 @@ const ExecutiveSummary = ({ data }: Props) => {
       setCriticalObservations(critical);
     }
 
-    // 2️⃣ Project Profile
     const projectProfile = data.groups.find(
       (g) => g.name === "Project Profile"
     );
@@ -56,7 +53,6 @@ const ExecutiveSummary = ({ data }: Props) => {
       });
     }
 
-    // 3️⃣ Earned Value Analysis
     const evaGroup = data.groups.find(
       (g) => g.name === "Earned Value Analysis"
     );
@@ -70,7 +66,6 @@ const ExecutiveSummary = ({ data }: Props) => {
       });
     }
 
-    // 4️⃣ Resident Engineer date comparison
     if (residentEngineer === 1 && projectProfile) {
       let actualStart = "";
       let reHired = "";
@@ -116,7 +111,6 @@ const ExecutiveSummary = ({ data }: Props) => {
 
   return (
     <Card>
-      {/* Header */}
       <div className="row justify-content-between align-items-center mb-2">
         <div className="col-auto">
           <p className="m-0 fs10px fw-bold text-white">Executive Summary</p>
@@ -149,7 +143,6 @@ const ExecutiveSummary = ({ data }: Props) => {
         </div>
       </div>
 
-      {/* Content */}
       <div
         className="col"
         style={{
@@ -169,7 +162,6 @@ const ExecutiveSummary = ({ data }: Props) => {
           }}
         >
           <ul className="list-group" style={{ listStyleType: "none" }}>
-            {/* Critical Observations */}
             {criticalObservations.length > 0 && (
               <>
                 <li style={liStyle}>
@@ -192,7 +184,6 @@ const ExecutiveSummary = ({ data }: Props) => {
               </>
             )}
 
-            {/* Time Difference */}
             {timeDifference <= 0 ? (
               <li style={liStyle}>
                 <div className="d-flex align-items-center">
@@ -211,7 +202,6 @@ const ExecutiveSummary = ({ data }: Props) => {
               </li>
             )}
 
-            {/* Cost Variance */}
             {costVariance <= 0 ? (
               <li style={liStyle}>
                 <div className="d-flex align-items-center">
@@ -231,7 +221,6 @@ const ExecutiveSummary = ({ data }: Props) => {
               </li>
             )}
 
-            {/* Resident Engineer */}
             {residentEngineer != null && (
               <>
                 <li style={liStyle}>

@@ -1,30 +1,20 @@
 import * as XLSX from "xlsx";
 import { ExcelColumn } from "./types";
 
-/**
- * Exports data to an Excel file.
- * @param data - The data to export.
- * @param headers - The column headers for the Excel file.
- * @param filename - The name of the Excel file (e.g., "data.xlsx").
- */
-
 export const exportDataToExcel = (
   data: Record<string, unknown>[],
   headers: string[],
   filename: string
 ) => {
-  // Create a worksheet
   const worksheetData = [
-    headers, // Add renamed headers as the first row
-    ...data.map((row) => headers.map((header) => row[header])), // Populate data using renamed headers
+    headers,
+    ...data.map((row) => headers.map((header) => row[header])),
   ];
   const worksheet = XLSX.utils.aoa_to_sheet(worksheetData);
 
-  // Create a new workbook and append the worksheet
   const workbook = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(workbook, worksheet, "Sheet1");
 
-  // Write the workbook to a file
   XLSX.writeFile(workbook, filename);
 };
 
@@ -33,22 +23,15 @@ export const exportDataToExcelNew = (
   headers: { key: string; label: string }[],
   filename: string
 ) => {
-  // Create a worksheet
   const worksheetData = [
-    // Header row
     headers.map((h) => h.label),
-    // Data rows, correctly mapping each row's data
     ...data.map((row, rowIndex) => {
-      // Create a new array for the current row's data
       const rowData: unknown[] = [];
 
-      // Loop through the headers to get the data in the correct order
       headers.forEach((h) => {
-        // If the key is 'srNo', use the row's index + 1 for the serial number
         if (h.key === "srNo") {
           rowData.push(rowIndex + 1);
         } else {
-          // Otherwise, get the value from the original data object
           rowData.push(row[h.key]);
         }
       });
@@ -58,17 +41,14 @@ export const exportDataToExcelNew = (
   ];
   const worksheet = XLSX.utils.aoa_to_sheet(worksheetData);
 
-  // Create a new workbook and append the worksheet
   const workbook = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(workbook, worksheet, "Sheet1");
 
-  // Write the workbook to a file
   XLSX.writeFile(workbook, filename);
 };
 
-// With Generic type
 export const exportToExcelNewOne = <T extends Record<string, unknown>>(
-  columns: { header: string; dataKey: keyof T }[], // 👈 keyof T ensures only valid keys
+  columns: { header: string; dataKey: keyof T }[],
   tableRows: T[],
   filename: string
 ) => {
@@ -90,9 +70,9 @@ export const exportDataToExcelDynamicColumn = (
   filename: string
 ) => {
   const worksheetData = [
-    columns.map((c) => c.label), // headers
+    columns.map((c) => c.label),
     ...rows.map((row) =>
-      columns.map((c) => row[c.value]) // values
+      columns.map((c) => row[c.value])
     ),
   ];
 

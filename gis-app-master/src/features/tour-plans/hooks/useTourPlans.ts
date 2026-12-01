@@ -16,7 +16,6 @@ interface Props {
 export const useTourPlans = ({ refresh = false }: Props = {}) =>
   useData<TourPlan>({ refresh, endpoint: TOUR_PLAN_API });
 
-/** Draft tour plans; evaluation ones when ?dashboardType=EVALUATION. */
 export const useTempTourPlans = ({ refresh = false }: Props = {}) => {
   const searchParams = useSearchParams();
   const dashboardType = searchParams.get("dashboardType");

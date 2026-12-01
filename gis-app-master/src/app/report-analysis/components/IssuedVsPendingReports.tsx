@@ -66,13 +66,10 @@ const IssuedVsPendingReports = ({ isActiveTab, setActiveTab }: Props) => {
     }
   }, [visitPlanGroup, year]);
 
-  // State for search input
   const [searchTerm, setSearchTerm] = useState("");
 
-  // State for filtered data
   const [filteredData, setFilteredData] = useState<IssuedVsPendingReport[]>([]);
 
-  // Handle search logic
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
     setCurrentPage(1);
     const filtered = data.filter((item) =>
@@ -87,20 +84,18 @@ const IssuedVsPendingReports = ({ isActiveTab, setActiveTab }: Props) => {
         item.issued.toString(),
         item.cancelled.toString(),
       ]
-        .filter((field) => field) // Remove undefined fields
+        .filter((field) => field)
         .map((field) => field.toLowerCase())
         .some((field) => field.includes(e.target.value.toLowerCase()))
     );
     setFilteredData(filtered);
   };
 
-  // Update searchTerm and clear search if empty
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchTerm(e.target.value);
     handleSearch(e);
   };
 
-  // for sorting
   const [sortConfig, setSortConfig] = useState<{
     key: keyof IssuedVsPendingReport;
     direction: "asc" | "desc";
@@ -121,11 +116,9 @@ const IssuedVsPendingReports = ({ isActiveTab, setActiveTab }: Props) => {
     setData([...sortedData]);
   };
 
-  // for selecting rows per page
-  const [rows, setRows] = useState(10); // Default to 11 rows per page
-  const [currentPage, setCurrentPage] = useState(1); // Track the current page
+  const [rows, setRows] = useState(10);
+  const [currentPage, setCurrentPage] = useState(1);
 
-  // Paginate data to display only the current page's rows
   const paginatedData = (searchTerm ? filteredData : data).slice(
     (currentPage - 1) * rows,
     currentPage * rows
@@ -147,7 +140,6 @@ const IssuedVsPendingReports = ({ isActiveTab, setActiveTab }: Props) => {
     };
   });
 
-  // ──────────── (2) Create table rows from cards ────────────
   function cardsToTableRows(
     data: IssuedVsPendingReport[]
   ): Array<Record<string, string>> {
@@ -164,9 +156,8 @@ const IssuedVsPendingReports = ({ isActiveTab, setActiveTab }: Props) => {
       cancelled: d.cancelled.toString(),
     }));
 
-    // ---- Grand total row ----
     const grandTotal = {
-      "Sr. No.": "∑", // or "" if you want empty
+      "Sr. No.": "∑",
       officerName: "Grand Total",
       designation: "",
       scheduled: data.reduce((sum, d) => sum + d.scheduled, 0).toString(),
@@ -183,7 +174,6 @@ const IssuedVsPendingReports = ({ isActiveTab, setActiveTab }: Props) => {
     return rows;
   }
 
-  // ──────────── (3) Export with your current function ────────────
   const columns = [
     { header: "Sr. No.", dataKey: "Sr. No." },
     { header: "Officer Name", dataKey: "officerName" },

@@ -28,9 +28,9 @@ describe("useEffectEvent", () => {
       },
       { initialProps: { trigger: 1, value: "a" } },
     );
-    rerender({ trigger: 1, value: "b" }); // value only: effect does not run
+    rerender({ trigger: 1, value: "b" });
     expect(seen.mock.calls).toEqual([[1, "a"]]);
-    rerender({ trigger: 2, value: "c" }); // trigger changes: runs with the latest value
+    rerender({ trigger: 2, value: "c" });
     expect(seen.mock.calls).toEqual([[1, "a"], [2, "c"]]);
   });
 

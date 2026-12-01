@@ -4,14 +4,11 @@ import styles from "./Agencies.module.css";
 
 interface Props {
   name: string;
-  /** What else goes with it. */
   message: string;
-  /** Throw to keep the pop-up open and show the server's message (409: used on a PC-IV). */
   onConfirm: () => Promise<void>;
   onClose: () => void;
 }
 
-/** Delete confirmation: "Keep it" or "Delete". */
 const DeleteAgencyModal = ({ name, message, onConfirm, onClose }: Props) => {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);

@@ -24,7 +24,6 @@ const request = async <T>(call: Promise<{ data: BaseResponse<T> }>): Promise<T> 
     if (response?.status === 401) {
       throw new DocumentCategoryApiError(401, "Your session has expired. Please log in again.");
     }
-    // HTTP 404 (not responseCode 404): the endpoint itself is missing on this server
     if (response?.status === 404) {
       throw new DocumentCategoryApiError(
         404,
@@ -38,11 +37,9 @@ const request = async <T>(call: Promise<{ data: BaseResponse<T> }>): Promise<T> 
   }
 };
 
-/** False for everyone but the Super Admin: hide the screen. */
 export const canManageDocumentCategories = () =>
   request<boolean>(apiClient.get(`${DOCUMENT_CATEGORY_API}/can-manage`));
 
-/** The API may send null for children and names; the screen always gets arrays and strings. */
 const normalize = (nodes: DocumentCategoryNode[] | null): DocumentCategoryNode[] =>
   (nodes ?? []).map((node) => ({
     ...node,
@@ -50,17 +47,11 @@ const normalize = (nodes: DocumentCategoryNode[] | null): DocumentCategoryNode[]
     children: normalize(node.children),
   }));
 
-/** The whole tree: main categories with their sub-categories and documents. */
 export const getDocumentCategories = async () =>
   normalize(
     await request<DocumentCategoryNode[] | null>(apiClient.get(DOCUMENT_CATEGORY_API)),
   );
 
-/**
- * parentId null = main category; a main id = sub-category; a sub-category id = document.
- * requiredFor (documents only): the proformas' codes, e.g. ["PCIV", "PCV"] (one code on the build before
- * script 036); left out for optional documents and for categories.
- */
 export const createDocumentCategory = (
   docCategoryName: string,
   parentId: number | null,
@@ -74,13 +65,11 @@ export const createDocumentCategory = (
     }),
   );
 
-/** Required for on a document: ["PCIV", "PCV"], [] for optional (one code or null on the build before 036). */
 export const setRequiredFor = (id: number, requiredFor: string[] | string | null) =>
   request<DocumentCategoryNode>(
     apiClient.put(`${DOCUMENT_CATEGORY_API}/${id}/required-for`, { requiredFor }),
   );
 
-/** Always allowed, even when the category is used on a PC-IV. */
 export const renameDocumentCategory = (id: number, docCategoryName: string) =>
   request<unknown>(
     apiClient.put(`${DOCUMENT_CATEGORY_API}/${id}`, {
@@ -88,6 +77,5 @@ export const renameDocumentCategory = (id: number, docCategoryName: string) =>
     }),
   );
 
-/** Also removes its children. 409 when it is used on a PC-IV. */
 export const deleteDocumentCategory = (id: number) =>
   request<unknown>(apiClient.delete(`${DOCUMENT_CATEGORY_API}/${id}`));

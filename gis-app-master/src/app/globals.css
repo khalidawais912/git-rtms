@@ -134,18 +134,11 @@ main {
 
 .new-custom-modal .modal-content {
   border-radius: 12px !important;
-  /* background: rgba(255, 255, 255, 0) !important; */
 }
 
 .custom-backdrop {
   opacity: 0 !important;
 }
-
-/* body {
-  background-image: url("../../public/images/bg.png");
-  background-repeat: no-repeat;
-  background-size: cover;
-} */
 
 .bg-blur {
   background-color: rgba(255, 255, 255, 0.5);
@@ -177,14 +170,12 @@ main {
   backdrop-filter: blur(1px);
 }
 
-/* Chrome, Safari, Edge, Opera */
 .sortId::-webkit-outer-spin-button,
 .sortId::-webkit-inner-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }
 
-/* Firefox */
 .sortId[type="number"] {
   -moz-appearance: textfield;
   appearance: textfield;
@@ -198,7 +189,7 @@ main {
   color: #80889e !important;
   font-size: 0.875rem;
   font-weight: 500;
-  opacity: 1; /* Ensures full visibility in Firefox */
+  opacity: 1;
 }
 
 .custom-input:focus {
@@ -328,7 +319,6 @@ select {
   letter-spacing: 1px;
 }
 
-/* dashboardThree search input */
 .dSearchInput::placeholder {
   color: #1b2559 !important;
   transition: all 0.3s;
@@ -350,51 +340,32 @@ select {
 .custom-marker {
   display: inline-block;
   transform-origin: center;
-  transition: transform 1s ease-in-out; /* Smooth transition over 1 second */
+  transition: transform 1s ease-in-out;
 }
 
 .gm-style-iw button.gm-ui-hover-effect {
   display: none !important;
 }
 
-/* width */
 ::-webkit-scrollbar {
   width: 15px;
 }
 
-/* Track */
 ::-webkit-scrollbar-track {
   background: #f1f1f1;
   transition: all 0.3s;
 }
 
-/* Handle */
 ::-webkit-scrollbar-thumb {
   background: #22a3bd;
   border-radius: 10px;
   transition: all 0.3s;
 }
 
-/* Handle on hover */
 ::-webkit-scrollbar-thumb:hover {
   background: #108fa8;
   transition: all 0.3s;
 }
-
-/* .ps__rail-y {
-  background: transparent;
-  width: 4px;
-}
-.ps:hover .ps__rail-y {
-  width: 16px;
-}
-.ps__thumb-y {
-  background-color: #22a3bd !important;
-  border-radius: 4px;
-}
-.ps:hover .ps__thumb-y {
-  background-color: #108fa8 !important;
-} */
 
 #dateFilterSideNavAccordian .accordion-button {
   background: rgba(255, 255, 255, 0.8) !important;
@@ -407,17 +378,12 @@ select {
   color: #80889e !important;
   font-size: 0.875rem !important;
   font-weight: 500;
-  opacity: 1; /* Ensures full visibility in Firefox */
+  opacity: 1;
 }
 
 #dateFilterSideNavAccordian .accordion-button:focus {
   box-shadow: 0 0 0 1.5px #0c8ce9 !important;
 }
-
-/* #dateFilterSideNavAccordian .accordion-button:not(.collapsed) {
-  background-color: red;
-  box-shadow: none;
-} */
 
 .custom-editor .CodeMirror,
 .CodeMirror-scroll {
@@ -428,32 +394,30 @@ select {
 }
 
 .custom-editor .CodeMirror-lines {
-  padding-bottom: 20px; /* extra spacing inside content */
+  padding-bottom: 20px;
 }
 
-/* custom toggle switch */
-/* Default appearance of your variant */
 .form-switch .form-check-input.my-switch-primary {
   background-color: "#BBC5CB";
   border: "0px";
 }
 
 .placeholder-bold::placeholder {
-  color: #475569; /* placeholder color */
-  font-weight: bold; /* make it bold */
-  font-size: 15px; /* or whatever size */
+  color: #475569;
+  font-weight: bold;
+  font-size: 15px;
 }
 
 .placeholder-scaled::placeholder {
-  color: #62748e; /* placeholder color */
-  font-weight: 400; /* make it bold */
-  font-size: 183.74px; /* or whatever size */
+  color: #62748e;
+  font-weight: 400;
+  font-size: 183.74px;
 }
 
 .placeholder-scaled-down::placeholder {
-  color: #62748e; /* placeholder color */
-  font-weight: 400; /* make it bold */
-  font-size: 9.57px; /* or whatever size */
+  color: #62748e;
+  font-weight: 400;
+  font-size: 9.57px;
 }
 
 .dynamic-font {
@@ -477,7 +441,6 @@ select {
   outline: none !important;
 }
 
-/* AppLoader: no page scroll while the loader shows */
 body.app-loading {
   overflow: hidden;
 }

@@ -15,7 +15,7 @@ const CompletedProjectsBarChartTile = ({
     id: "my-gradient-color-3",
     from: "#036CCF",
     to: "#004687",
-    direction: "vertical", // optional
+    direction: "vertical",
   };
 
   const data: MyBarChartType[] = [

@@ -73,7 +73,7 @@ function Directions({ setGoogleDuration, recordingData }: DirectionProps) {
       new routesLibrary.DirectionsRenderer({
         map,
         polylineOptions: {
-          strokeColor: "#16800a", // Change this to your desired color
+          strokeColor: "#16800a",
           strokeOpacity: 0.8,
           strokeWeight: 6,
         },
@@ -119,7 +119,7 @@ function Directions({ setGoogleDuration, recordingData }: DirectionProps) {
 
   if (!leg) return null;
 
-  setGoogleDuration(leg.duration?.text); // Send duration to parent
+  setGoogleDuration(leg.duration?.text);
   return (
     <div
       className="col-auto position-absolute p-2"

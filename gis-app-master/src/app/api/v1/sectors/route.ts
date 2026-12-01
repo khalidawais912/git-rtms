@@ -1,4 +1,3 @@
-// app/api/sectors/route.ts
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 

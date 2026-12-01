@@ -42,30 +42,26 @@ const UserProjectsList = ({
   const { data: sectorsData } = useSectors({ refresh });
   const { data: superGroups } = useSuperGroups({ refresh });
   const { data: users } = useAuthentication({ refresh });
-  const [, setOriginalData] = useState<Project[]>([]); // Store the original data
-  const [data, setData] = useState<Project[]>([]); // Store the original data
+  const [, setOriginalData] = useState<Project[]>([]);
+  const [data, setData] = useState<Project[]>([]);
 
 
 
-  // State for search input
   const [searchTerm, setSearchTerm] = useState("");
 
-  // State for filtered data
   const [filteredData, setFilteredData] = useState<Project[]>([]);
 
-  // Handle search logic
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
     setCurrentPage(1);
     const filtered = data.filter((item) =>
       [item.id.toString(), item.gsNo, item.name, item.status]
-        .filter((field) => field) // Remove undefined fields
+        .filter((field) => field)
         .map((field) => field.toLowerCase())
         .some((field) => field.includes(e.target.value.toLowerCase())),
     );
     setFilteredData(filtered);
   };
 
-  // Update searchTerm and clear search if empty
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchTerm(e.target.value);
     handleSearch(e);
@@ -75,7 +71,6 @@ const UserProjectsList = ({
     setOriginalData(data);
   }, [refresh, data]);
 
-  // for sorting
   const [sortConfig, setSortConfig] = useState<{
     key: keyof Project;
     direction: "asc" | "desc";
@@ -96,11 +91,9 @@ const UserProjectsList = ({
     setData([...sortedData]);
   };
 
-  // for selecting rows per page
-  const [rows, setRows] = useState(10); // Default to 11 rows per page
-  const [currentPage, setCurrentPage] = useState(1); // Track the current page
+  const [rows, setRows] = useState(10);
+  const [currentPage, setCurrentPage] = useState(1);
 
-  // Paginate data to display only the current page's rows
   const paginatedData = (searchTerm ? filteredData : data).slice(
     (currentPage - 1) * rows,
     currentPage * rows,

@@ -160,7 +160,6 @@ const Form = ({ api, method, id, setRefresh }: Props) => {
                               {...field}
                               options={booleanOptions}
                               closeMenuOnSelect={true}
-                              // convert backend boolean to select
                               value={
                                 field.value !== undefined
                                   ? booleanOptions.filter(
@@ -170,7 +169,6 @@ const Form = ({ api, method, id, setRefresh }: Props) => {
                                   : []
                               }
                               onChangeSingle={(selectedOption) => {
-                                // convert "true" / "false" to real boolean
                                 field.onChange(
                                   selectedOption?.value === "true",
                                 );

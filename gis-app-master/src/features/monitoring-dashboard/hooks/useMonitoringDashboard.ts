@@ -11,7 +11,6 @@ import { FilterData, MainDashboard, Program } from "../types";
 const withoutDistrict = (filters: FilterData[]) =>
   filters.filter((f) => f.filterIdentifier !== "District");
 
-/** Dashboard figures, the programme switch and the user's filters */
 export const useMonitoringDashboard = () => {
   const dispatch = useDispatch();
   const [data, setData] = useState<MainDashboard>();
@@ -55,7 +54,6 @@ export const useMonitoringDashboard = () => {
 
   const resetFilters = () => applyFilters([]);
 
-  /** District picked on the map: becomes the District filter */
   const selectDistrict = (districtName: string) =>
     applyFilters([
       ...withoutDistrict(otherFilters),

@@ -13,11 +13,9 @@ interface Props {
   chapterNo: number;
   photos: PcvPhoto[];
   readOnly: boolean;
-  /** Reload the PC-V after a photo was added or removed. */
   onChanged: () => void;
 }
 
-/** Photos of chapter 5 or 12 (`allowsPhotos`). Each upload and delete is saved at once. */
 const ChapterPhotos = ({ pcvId, chapterNo, photos, readOnly, onChanged }: Props) => {
   const [busy, setBusy] = useState(false);
 

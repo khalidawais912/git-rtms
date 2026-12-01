@@ -16,7 +16,6 @@ const useAuthorization = (requiredRight: string) => {
   };
 
   const onRouterChange = useEffectEvent(() => {
-    // ✅ Prevent running on the server
     if (typeof window === "undefined") return;
 
     const token = getSession("token");

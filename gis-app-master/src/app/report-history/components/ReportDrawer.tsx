@@ -55,7 +55,6 @@ import { ReportHistory, SubmittedReport } from "../types";
 import FileMenu from "./FileMenu";
 import rr from "./ReportReview.module.css";
 
-// TipTap needs the browser
 const RemarksEditor = dynamic(
   () => import("@/components/RemarksEditor/RemarksEditor"),
   { ssr: false },
@@ -82,7 +81,6 @@ const schema = z.object({
 
 type NotingForm = z.infer<typeof schema>;
 
-/** The tabs whose reports wait for this user's comment (as on the old screen). */
 const COMMENT_TABS = [
   "SUBMITTED BY (AD)",
   "APPROVED BY (DG)",
@@ -91,7 +89,6 @@ const COMMENT_TABS = [
   "REFERBACK BY (DG)",
   "SUBMITTED BY (DIRECTOR)",
 ];
-/** The tabs where the next person is chosen from a list. */
 const FORWARD_TABS = [
   "APPROVED BY (DG)",
   "SUBMITTED BY (AD)",
@@ -111,7 +108,6 @@ interface Props {
   directors: Officer[];
   departmentHead: Officer;
   onClose: () => void;
-  /** The comment was saved: reload the list (and open the next report waiting). */
   onActed: () => void;
 }
 
@@ -141,17 +137,14 @@ const Section = ({
           <ChevronUp size={18} />
         </span>
       </button>
-      {/* hidden, not removed: a folded Comment keeps what was typed */}
       <div hidden={!open}>{children}</div>
     </section>
   );
 };
 
-/** A document, an issued report or a video in the centre panel: PDF in a frame, a picture, or a player. */
 const FileView = ({ file }: { file: ReportFile }) => {
   const url = fileUrl(file, backendFileUrl);
   const kind = fileKind(file.path);
-  /** The picture or video did not load (e.g. the file is missing on the server). */
   const [failed, setFailed] = useState(false);
   if (kind === "pdf")
     return (
@@ -190,12 +183,6 @@ const FileView = ({ file }: { file: ReportFile }) => {
   );
 };
 
-/**
- * Comment / Report History drawer (RTMES design, Monitoring List of Reports): the report's history,
- * then the comment (Referback, the next officer, Approved / Forward). "View PDF" opens the report in a
- * panel on the left; its toolbar opens a relevant document, an issued report or the videos in a panel
- * between the PDF and the drawer.
- */
 const ReportDrawer = ({
   report,
   mode,
@@ -227,7 +214,6 @@ const ReportDrawer = ({
   const [isMarked, setMarked] = useState(false);
 
   const [pdfPath, setPdfPath] = useState<string | null>(null);
-  /** The centre panel: a file, or the videos (a file inside it = one video open). */
   const [centre, setCentre] = useState<{
     view: "file" | "videos";
     file?: ReportFile;
@@ -239,7 +225,6 @@ const ReportDrawer = ({
   const submittedTo = watch("submittedTo");
   const last = history?.[0];
 
-  // The history, newest first
   useEffect(() => {
     let live = true;
     apiClient
@@ -269,11 +254,8 @@ const ReportDrawer = ({
     };
   }, [report.visitId, report.projectId, report.reportType]);
 
-  // The files of the PDF toolbar start loading as soon as the drawer opens, each on its own, so they
-  // are ready by the time the PDF is opened (the project call for the videos is slow: 15-40 s).
   useEffect(() => {
     let live = true;
-    // Relevant Documents: the documents uploaded for this visit
     apiClient
       .get(`${MONITORING_PROJECTS_API}/${report.projectId}/documents/history`, {
         skipAppLoader: true,
@@ -295,8 +277,6 @@ const ReportDrawer = ({
         const found = videoFiles(groups);
         setVideos(found.length ? found : SAMPLE_VIDEOS);
       });
-    // Issued Reports: the project's issued-reports API; where it is not on the server yet (404 / error),
-    // the reports listed by the single project dashboard as before.
     apiClient
       .get(`${MONITORING_PROJECTS_API}/${report.projectId}/issued-reports`, {
         skipAppLoader: true,
@@ -321,7 +301,6 @@ const ReportDrawer = ({
     };
   }, [report.projectId, report.visitId, report.reportPath]);
 
-  // ----- the old Report Noting rules: who the comment goes to by default -----
   const onHistoryOrChoice = useEffectEvent(() => {
     if (!last) return;
     if (role === "deputy director" && last.status === APPROVED) {
@@ -346,7 +325,6 @@ const ReportDrawer = ({
   });
   useEffect(() => onHistory(), [history, onHistory]);
 
-  // Escape closes the centre panel, then the PDF, then the drawer; the page behind does not scroll.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
@@ -409,7 +387,6 @@ const ReportDrawer = ({
       ? report.intiallyUser
       : userName(report.submittedFrom);
 
-  /** The officer the report came from (whom a Referback goes back to), with designation. */
   const reportingOfficer = users.find(
     (u) =>
       u.id ===
@@ -490,7 +467,6 @@ const ReportDrawer = ({
                 activeId={centre?.view === "file" ? centre.file?.id : undefined}
                 onSelect={(file) => setCentre({ view: "file", file })}
               />
-              {/* no issued reports: no button */}
               {issued?.length !== 0 && (
                 <FileMenu
                   icon={<FileCheck2 size={18} />}
@@ -605,7 +581,6 @@ const ReportDrawer = ({
               {centre.view === "file" && centre.file ? (
                 <FileView key={centre.file.id} file={centre.file} />
               ) : (
-                // Videos: the one playing on top (its name under it), the others below in a grid
                 <div className={rr.vids} key={centre.file?.id ?? "all"}>
                   {centre.file && (
                     <>

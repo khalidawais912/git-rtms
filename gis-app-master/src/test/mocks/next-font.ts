@@ -1,4 +1,3 @@
-/* Stand-in for next/font/google and next/font/local in unit tests. */
 const font = () => ({ className: "font", variable: "--font", style: { fontFamily: "font" } });
 
 export const Asap = font;

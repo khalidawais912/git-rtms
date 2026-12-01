@@ -37,7 +37,7 @@ const TimelineCard = ({
   };
 
   const formatMinutesToReadableTime = (minutes: number): string => {
-    const absMinutes = Math.abs(minutes); // Handle negative durations
+    const absMinutes = Math.abs(minutes);
     const hours = Math.floor(absMinutes / 60);
     const remainingMinutes = absMinutes % 60;
 
@@ -47,7 +47,6 @@ const TimelineCard = ({
         ? `${remainingMinutes} min${remainingMinutes > 1 ? "s" : ""}`
         : "";
 
-    // Combine non-empty parts
     return [hourString, minuteString].filter(Boolean).join(", ");
   };
 

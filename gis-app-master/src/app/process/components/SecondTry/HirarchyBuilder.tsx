@@ -54,9 +54,8 @@ const HierarchyBuilder = () => {
 
   const onDataChange = useEffectEvent(() => {
     if (data) {
-      // Convert data to nodes and edges
       const loadedNodes: Node[] = data.map((item, index) => {
-        const id = (index + 1).toString(); // generate node ID from index
+        const id = (index + 1).toString();
         return {
           id,
           data: {
@@ -106,7 +105,7 @@ const HierarchyBuilder = () => {
 
       setNodes(loadedNodes);
       setEdges(loadedEdges);
-      setNodeId(data.length + 1); // increment for new nodes later
+      setNodeId(data.length + 1);
 
     }
   });
@@ -120,7 +119,7 @@ const HierarchyBuilder = () => {
   const getNodeLabel = (
     roleId: number,
     description: string,
-    index: number, // 👈 Accept current index in array
+    index: number,
     onDelete?: () => void
   ) => (
     <div className="position-relative d-flex align-items-center">
@@ -175,7 +174,7 @@ const HierarchyBuilder = () => {
           flexShrink: 0,
         }}
       >
-        {index + 1} {/* 👈 Show index + 1 */}
+        {index + 1}
       </div>
 
       <div className="ms-3">
@@ -227,7 +226,6 @@ const HierarchyBuilder = () => {
     const leafNode = getCurrentLeafNode(nodes, edges);
     setNodes((prev) => [...prev, newNode]);
 
-    // Create edge from previous node to this node
     if (leafNode) {
       const newEdge: Edge = {
         id: `e${leafNode.id}-${newId}`,
@@ -254,19 +252,15 @@ const HierarchyBuilder = () => {
 
   const handleDeleteNode = (idToDelete: string) => {
     setNodes((prevNodes) => {
-      // Get index of the node to be deleted
       const indexToDelete = prevNodes.findIndex(
         (node) => node.id === idToDelete
       );
 
-      // Get previous and next nodes (based on index BEFORE deletion)
       const prevNode = prevNodes[indexToDelete - 1];
       const nextNode = prevNodes[indexToDelete + 1];
 
-      // Filter out the node to delete
       const filteredNodes = prevNodes.filter((node) => node.id !== idToDelete);
 
-      // Update labels
       const updatedNodes = filteredNodes.map((node, index) => ({
         ...node,
         data: {
@@ -280,7 +274,6 @@ const HierarchyBuilder = () => {
         },
       }));
 
-      // Update edges after node state is changed
       setEdges((prevEdges) => {
         const cleanedEdges = prevEdges.filter(
           (e) => e.source !== idToDelete && e.target !== idToDelete
@@ -326,12 +319,10 @@ const HierarchyBuilder = () => {
   const [trackTime, setTrackTime] = useState<string>("");
   const [lastUpdated, setLastUpdated] = useState<string>("");
 
-  // Watch for changes in nodes
   useEffect(() => {
     const now = new Date().toISOString();
     setLastUpdated(now);
 
-    // Optional: for immediate display
     setTrackTime(getTimeAgo(now));
   }, [nodes.length]);
 
@@ -340,7 +331,7 @@ const HierarchyBuilder = () => {
       if (lastUpdated) {
         setTrackTime(getTimeAgo(lastUpdated));
       }
-    }, 60000); // update every 60 seconds
+    }, 60000);
 
     return () => clearInterval(interval);
   }, [lastUpdated]);

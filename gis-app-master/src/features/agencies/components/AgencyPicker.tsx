@@ -8,24 +8,14 @@ import styles from "./AgencyPicker.module.css";
 
 interface Props {
   label: string;
-  /** Selected agency ids: send as `sponsoringAgencyIds` / `executingAgencyIds`. */
   value: number[];
   onChange: (ids: number[]) => void;
-  /**
-   * Agencies already on the PC-IV (`sponsoringAgency` / `executingAgency` from the GET).
-   * Names for the chips while the tree loads, or for an agency deleted since.
-   */
   selected?: AgencyItem[];
-  /** Pass the tree when several pickers share one load; otherwise the picker loads it. */
   tree?: AgencyNode[];
   disabled?: boolean;
   placeholder?: string;
 }
 
-/**
- * Picks any number of agencies for one side of a PC-IV (sponsoring or executing).
- * Top-level agencies and the agencies under them can both be picked.
- */
 const AgencyPicker = ({
   label,
   value,
@@ -54,7 +44,6 @@ const AgencyPicker = ({
     };
   }, [givenTree]);
 
-  // Close when clicking outside
   useEffect(() => {
     if (!open) return;
     const onDown = (e: MouseEvent) => {
@@ -64,7 +53,6 @@ const AgencyPicker = ({
     return () => document.removeEventListener("mousedown", onDown);
   }, [open]);
 
-  /** Name for every id: the live tree first, then what the PC-IV GET sent. */
   const names = useMemo(() => {
     const map = new Map<number, string>(selected.map((a) => [a.agencyId, a.agencyName]));
     flattenAgencies(tree ?? []).forEach((a) => map.set(a.id, a.agencyName));
@@ -74,7 +62,6 @@ const AgencyPicker = ({
   const visible = useMemo(() => {
     const term = search.trim().toLowerCase();
     if (!term) return tree ?? [];
-    // A top-level agency stays with all its children when it matches, else with the matching children
     return (tree ?? []).flatMap((main): AgencyNode[] => {
       if (main.agencyName.toLowerCase().includes(term)) return [main];
       const children = (main.children ?? []).filter((c) => c.agencyName.toLowerCase().includes(term));

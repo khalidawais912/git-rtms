@@ -17,7 +17,6 @@ import UploadProfileImgAndSign from "./UploadProfileImgAndSign";
 import navStyles from "../Navbar/Navbar.module.css";
 import { useEffectEvent } from "@/hooks/useEffectEvent";
 
-/** "super_admin" → "SA", "umar shafiq" → "US" */
 const initials = (name: string) =>
   name
     .split(/[\s_.-]+/)
@@ -61,7 +60,7 @@ const UserDropDown = () => {
   };
 
   useEffect(() => {
-    if (typeof window === "undefined") return; // Prevents SSR crash
+    if (typeof window === "undefined") return;
     const handleOutsideClick = (event: MouseEvent) => {
       if (
         dropdownRef.current &&

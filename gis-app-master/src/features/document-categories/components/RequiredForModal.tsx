@@ -7,22 +7,15 @@ import RequiredForFields from "./RequiredForFields";
 
 interface Props {
   document: DocumentCategoryNode;
-  /** The server keeps several proformas per document (build with script 036). */
   several: boolean;
-  /** requiredFor as sent: a list of codes ([] = optional) or, on the older build, one code or null. */
   onSave: (requiredFor: string[] | string | null) => Promise<void>;
   onClose: () => void;
 }
 
-/**
- * Changes "Required for" on one document. Making it required for a proforma asks first, as records saved
- * before then show the document as missing until it is added and uploaded.
- */
 const RequiredForModal = ({ document, several, onSave, onClose }: Props) => {
   const before = codesOf(document);
   const [codes, setCodes] = useState<RequiredForCode[]>(before);
   const [required, setRequired] = useState(before.length > 0);
-  /** The proformas that become required, while the confirm is shown. */
   const [confirming, setConfirming] = useState<RequiredForCode[] | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -47,7 +40,6 @@ const RequiredForModal = ({ document, several, onSave, onClose }: Props) => {
     }
     setBusy(true);
     try {
-      // Optional: [] on the 036 build, null before it
       await onSave(body.value ?? (several ? [] : null));
     } catch (err) {
       setConfirming(null);

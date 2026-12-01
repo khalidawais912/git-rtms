@@ -12,7 +12,6 @@ export interface UserProfile {
   lastName: string;
 }
 
-/** `data` of the backend login response (POST /api/Authentication/login). */
 export interface LoginData {
   token: string;
   expiration: string;
@@ -24,7 +23,6 @@ export interface LoginData {
 
 export type LoginResponse = BaseResponse<LoginData>;
 
-/** What the Next.js route /api/auth/login sends back to the browser. */
 export interface LoginRouteResponse {
   message: string;
   user: UserData;

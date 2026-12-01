@@ -3,14 +3,14 @@ import { useMemo } from "react";
 interface Props {
   checked: boolean;
   onChange: (checked: boolean) => void;
-  onColor?: string; // background color
-  offColor?: string; // background color
-  onHandleColor?: string; //thumb color
-  offHandleColor?: string; //thumb color
-  handleDiameter?: number; //thumb size
+  onColor?: string;
+  offColor?: string;
+  onHandleColor?: string;
+  offHandleColor?: string;
+  handleDiameter?: number;
   id: string;
-  width?: number; // optional width, defaults to calculated based on handleDiameter
-  height?: number; // optional height, defaults to calculated based on handleDiameter
+  width?: number;
+  height?: number;
   disabled?: boolean;
 }
 
@@ -27,13 +27,11 @@ const CustomToggleSwitch = ({
   height = 20,
   disabled = false,
 }: Props) => {
-  // Calculate dimensions based on handle diameter if not provided
   const switchWidth = width || handleDiameter * 2.2;
   const switchHeight = height || handleDiameter * 1.3;
   const handleOffset = (switchHeight - handleDiameter) / 2;
   const translateDistance = switchWidth - handleDiameter - handleOffset * 2;
 
-  // Helper function to detect if a color is a gradient
   const isGradient = (color: string) => {
     return (
       color.includes("gradient") ||
@@ -42,7 +40,6 @@ const CustomToggleSwitch = ({
     );
   };
 
-  // Generate unique class names to avoid conflicts
   const uniqueId = `toggle-${id}`;
 
   const toggleStyles = useMemo(
@@ -74,7 +71,6 @@ const CustomToggleSwitch = ({
       opacity: ${disabled ? 0.6 : 1};
     }
 
-    /* OFF state thumb */
     .${uniqueId} .custom-toggle-slider:before {
       position: absolute;
       content: "";
@@ -91,7 +87,6 @@ const CustomToggleSwitch = ({
       z-index: 2;
     }
 
-    /* ON state thumb */
     .${uniqueId} .custom-toggle-slider:after {
       position: absolute;
       content: "";
@@ -108,12 +103,10 @@ const CustomToggleSwitch = ({
       z-index: 1;
     }
 
-    /* When checked - change background */
     .${uniqueId} .custom-toggle-input:checked + .custom-toggle-slider {
       background: ${isGradient(onColor) ? onColor : `${onColor}`};
     }
 
-    /* When checked - move both thumbs and toggle their opacity */
     .${uniqueId} .custom-toggle-input:checked + .custom-toggle-slider:before {
       transform: translateX(${translateDistance}px);
       opacity: 0;
@@ -124,24 +117,10 @@ const CustomToggleSwitch = ({
       opacity: 1;
     }
 
-    .${uniqueId} .custom-toggle-slider:hover:not(.disabled) {
-      // box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.15), 0 0 0 3px rgba(59, 130, 246, 0.1);
-    }
-
     .${uniqueId} .custom-toggle-input:focus + .custom-toggle-slider:not(.disabled) {
-      // box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1), 0 0 0 3px rgba(59, 130, 246, 0.2);
       outline: none;
     }
 
-    .${uniqueId} .custom-toggle-input:checked + .custom-toggle-slider:hover:not(.disabled) {
-      // box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.15), 0 0 0 3px rgba(16, 185, 129, 0.1);
-    }
-
-    .${uniqueId} .custom-toggle-input:checked:focus + .custom-toggle-slider:not(.disabled) {
-      // box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1), 0 0 0 3px rgba(16, 185, 129, 0.2);
-    }
-
-    /* Disabled state */
     .${uniqueId} .custom-toggle-slider.disabled {
       cursor: not-allowed;
     }

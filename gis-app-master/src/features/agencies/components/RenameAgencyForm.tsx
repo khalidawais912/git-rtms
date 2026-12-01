@@ -5,12 +5,10 @@ import styles from "./Agencies.module.css";
 
 interface Props {
   initialValue: string;
-  /** Throw to keep the form open and show the message (e.g. 409 duplicate name). */
   onSubmit: (name: string) => Promise<void>;
   onCancel: () => void;
 }
 
-/** Rename in place: one text field, Save and Cancel. */
 const RenameAgencyForm = ({ initialValue, onSubmit, onCancel }: Props) => {
   const [value, setValue] = useState(initialValue);
   const [error, setError] = useState("");

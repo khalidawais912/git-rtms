@@ -27,7 +27,6 @@ const DepartmentCategoryFilter = () => {
         style={{ background: "#EBEFFD" }}
         role="group"
       >
-        {/* SLIDING GRADIENT DIV */}
         <div
           className="position-absolute rounded-pill border-0 px-4 fw-normal"
           style={{

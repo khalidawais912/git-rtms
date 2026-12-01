@@ -1,8 +1,3 @@
-/* Monitoring "List of Reports" + Comment drawer, from the RTMES design (RTMES-monitoring-reports).
-   The page, cards, tabs and drawer come from Proformas.module.css; this file holds the Monitoring
-   colour, the corner ribbon, the history route, the PDF toolbar and the documents / videos panel. */
-
-/* Monitoring blue (doubled class: wins over .page / .drawerRoot of the shared styles) */
 .mon.mon {
   --tc: #1f58a8;
   --td: #184686;
@@ -11,7 +6,6 @@
   --brand-700: #1f58a8;
 }
 
-/* ---------- list ---------- */
 .card {
   position: relative;
   overflow: hidden;
@@ -22,7 +16,6 @@
   padding-right: 90px;
 }
 
-/* Sr# and GS No.: a light tint of the list colour */
 .card .chipTint {
   border: 1px solid color-mix(in srgb, var(--tc) 22%, transparent);
   background: color-mix(in srgb, var(--tc) 12%, #fff);
@@ -33,7 +26,6 @@
   color: var(--td);
 }
 
-/* "MONITORING" / "EVALUATION" as a diagonal corner ribbon, as on the old screen */
 .ribbon {
   position: absolute;
   top: 22px;
@@ -66,7 +58,6 @@
   max-width: 980px;
 }
 
-/* Issued: District, Sector, Sponsor and Executing Department in one strip under the facts */
 .cardPlace {
   align-items: end;
   container-type: inline-size;
@@ -124,7 +115,6 @@
   overflow-wrap: anywhere;
 }
 
-/* two by two when the card is narrow, one per row on a phone */
 @container (max-width: 1000px) {
   .place {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -157,7 +147,6 @@
   }
 }
 
-/* "Ongoing Process" at the end of the tabs: a link to its own page */
 .tabLink {
   margin-left: auto;
   color: var(--td);
@@ -169,7 +158,6 @@
   color: var(--td);
 }
 
-/* ---------- history entry: From → To, View PDF Report, then the date and the comment ---------- */
 .stepTop {
   display: flex;
   align-items: center;
@@ -240,7 +228,6 @@
   color: var(--ink);
 }
 
-/* Select Director / Deputy Director */
 .select {
   width: 100%;
   height: 50px;
@@ -268,7 +255,6 @@
   font-weight: 700;
 }
 
-/* ---------- PDF toolbar: Documents ▾ | Issued ▾ | Videos | Open in new window ---------- */
 .bar {
   position: relative;
   z-index: 1;
@@ -453,7 +439,6 @@
   color: var(--tc);
 }
 
-/* ---------- centre panel: a document, or the videos ---------- */
 .docHeadIcon {
   background: var(--td) !important;
 }
@@ -600,13 +585,10 @@
   }
 }
 
-/* ---------- responsive: the PDF toolbar follows the PANEL width (it is full, or half when a document is
-   open), the drawer head and foot follow the screen ---------- */
 .pdfPanel {
   container-type: inline-size;
 }
 
-/* a dropdown under its button, never wider than the panel */
 .pdfPanel .menu {
   width: min(420px, calc(100cqw - 40px));
 }
@@ -615,8 +597,6 @@
   white-space: nowrap;
 }
 
-/* 600-839px: short labels ("Documents", "Issued", "Videos", full names in the tooltips);
-   an open dropdown spans the toolbar instead of hanging off its button */
 @container (max-width: 839px) {
   .lw {
     display: none;
@@ -640,7 +620,6 @@
   }
 }
 
-/* under 600px: Documents | Issued | new window on row 1, Videos under Documents on row 2 */
 @container (max-width: 599px) {
   .bar {
     display: grid;
@@ -668,13 +647,10 @@
   }
 }
 
-/* The drawer narrows when the PDF and a document are open beside it (30% of the screen), so its
-   history cards, head and foot follow the DRAWER width, on a wide screen as on a phone. */
 .drawer {
   container-type: inline-size;
 }
 
-/* a history card: From → To on its own row, View PDF Report under it, full width */
 @container (max-width: 640px) {
   .stepTop {
     flex-wrap: wrap;
@@ -692,7 +668,6 @@
   }
 }
 
-/* very narrow: From over To, the arrow turned down */
 @container (max-width: 420px) {
   .route {
     flex-direction: column;
@@ -704,7 +679,6 @@
   }
 }
 
-/* head: the title on its own row, View PDF under it; foot: the two buttons share the row */
 @container (max-width: 560px) {
   .drawerHead {
     flex-wrap: wrap;
@@ -731,7 +705,6 @@
   }
 }
 
-/* phone: the search fills the row, Download beside it */
 @media (max-width: 600px) {
   .tools {
     width: 100%;
@@ -744,7 +717,6 @@
   }
 }
 
-/* ---------- a video playing: the player on top, its name, then "More videos" ---------- */
 .stage .viewer {
   flex: none;
   padding: 0;

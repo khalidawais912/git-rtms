@@ -8,7 +8,7 @@ interface Props {
 }
 
 const SyncModal = ({ handleSubmit, id }: Props) => {
-  const modalId = `syncModal-${id}`; // Unique modal ID
+  const modalId = `syncModal-${id}`;
 
   return (
     <>

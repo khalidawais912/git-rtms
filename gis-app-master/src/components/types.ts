@@ -36,8 +36,8 @@ export interface MyBarChartType {
   value: number;
   season?: string;
   percentage?: number;
-  color?: string; // solid color
-  gradient?: ChartGradient; // optional gradient
+  color?: string;
+  gradient?: ChartGradient;
 }
 
 export interface MyBarChartStyle {
@@ -89,22 +89,20 @@ export interface PieItem {
   color?: string;
   gradient?: ChartGradient;
 
-  [key: string]: unknown; // ✅ REQUIRED for Recharts
+  [key: string]: unknown;
 }
 
 export interface TwoLevelPieData {
-  outer: PieItem[]; // level 1
-  inner: PieItem[]; // level 2
+  outer: PieItem[];
+  inner: PieItem[];
 }
 
 export interface MyTwoLevelPieChartStyle {
   height?: number;
 
-  // Outer ring
   outerInnerRadius?: number | string;
   outerOuterRadius?: number | string;
 
-  // Inner ring
   innerInnerRadius?: number | string;
   innerOuterRadius?: number | string;
 

@@ -12,7 +12,6 @@ interface Props {
   role: string;
 }
 
-/** Projects by cost, i.e. by the forum that approves them */
 const CostSlabPanel = ({ data, projects, role }: Props) => {
   const counts = COST_SLABS.map((s) => data?.[s.field] ?? 0);
   const max = Math.max(...counts);

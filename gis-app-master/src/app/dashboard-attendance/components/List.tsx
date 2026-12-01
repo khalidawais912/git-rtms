@@ -5,7 +5,6 @@ import { getSession } from "@/utils/session";
 import { FaDownload, FaSearch } from "react-icons/fa";
 import { useEffectEvent } from "@/hooks/useEffectEvent";
 
-/** One row of the DailyPresent API */
 interface PresentRecord {
   employeeName: string;
 }
@@ -14,29 +13,27 @@ const PresentAttendance = () => {
   const [attendanceData, setAttendanceData] = useState<PresentRecord[]>();
 
   const [pageName] = useState("Present");
-  const [filteredData, setFilteredData] = useState<PresentRecord[]>([]); // For filtered data based on search
-  const [selectedDate, setSelectedDate] = useState(""); // For manual date selection
-  const [searchTerm, setSearchTerm] = useState(""); // For search input field
-  const [currentPage, setCurrentPage] = useState(1); // For pagination
-  const [recordsPerPage] = useState(40); // Number of records to show per page
+  const [filteredData, setFilteredData] = useState<PresentRecord[]>([]);
+  const [selectedDate, setSelectedDate] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [recordsPerPage] = useState(40);
 
 
-  // Function to get today's date in the required format
   const getFormattedDate = (date: Date | string) => {
     const d = new Date(date);
-    let month = "" + (d.getMonth() + 1); // Months are 0-indexed, so add 1
+    let month = "" + (d.getMonth() + 1);
     let day = "" + d.getDate();
     const year = d.getFullYear();
 
     if (month.length < 2) month = "0" + month;
     if (day.length < 2) day = "0" + day;
 
-    return [year, month, day].join("-"); // Returns 'yyyy-mm-dd' format
+    return [year, month, day].join("-");
   };
 
-  // Function to call the DailyAttendance API
   const fetchAttendance = async (date: Date | string) => {
-    const token = getSession("token"); // Get token from cookies for authentication
+    const token = getSession("token");
 
     if (!token) {
       alert("Please log in to access the page");
@@ -45,20 +42,19 @@ const PresentAttendance = () => {
 
     try {
       const response = await axios.post(
-        "http://110.39.184.210:5441/api/Admin/DailyPresent", // Replace with actual API URL
+        "http://110.39.184.210:5441/api/Admin/DailyPresent",
         {
-          startDate: getFormattedDate(date), // Send selected date or today's date in the request body
+          startDate: getFormattedDate(date),
         },
         {
           headers: {
-            Authorization: `Bearer ${token}`, // Attach token in the header for authorization
+            Authorization: `Bearer ${token}`,
           },
         },
       );
       setAttendanceData(response.data.attendanceList || []);
       setFilteredData(response.data.attendanceList || []);
 
-      // Convert the date to 'yyyy-mm-dd' format to display in input field
       if (response.data.date) {
         setSelectedDate(getFormattedDate(response.data.date));
       }
@@ -67,22 +63,17 @@ const PresentAttendance = () => {
     }
   };
 
-  // Automatically fetch today's attendance when component mounts
   const onMount = useEffectEvent(() => {
-    fetchAttendance(new Date()); // Call API with today's date on initial load
+    fetchAttendance(new Date());
   });
   useEffect(() => onMount(), [onMount]);
 
-  // Handle manual date selection and API call
 
-
-  // Real-time search handler
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
     setCurrentPage(1);
     const searchValue = e.target.value.toLowerCase();
     setSearchTerm(searchValue);
 
-    // Filter attendance data based on search term
     const filtered = (attendanceData ?? []).filter((data) =>
       data.employeeName.toLowerCase().includes(searchValue),
     );
@@ -91,10 +82,9 @@ const PresentAttendance = () => {
 
   const clearSearch = () => {
     setSearchTerm("");
-    setFilteredData(attendanceData ?? []); // Reset to original data
+    setFilteredData(attendanceData ?? []);
   };
 
-  // Calculate current records for pagination
   const indexOfLastRecord = currentPage * recordsPerPage;
   const indexOfFirstRecord = indexOfLastRecord - recordsPerPage;
   const currentRecords = filteredData.slice(
@@ -102,10 +92,8 @@ const PresentAttendance = () => {
     indexOfLastRecord,
   );
 
-  // Change page
   const paginate = (pageNumber: number) => setCurrentPage(pageNumber);
 
-  // Total pages for pagination
   const totalPages = Math.ceil(filteredData.length / recordsPerPage);
 
   return (
@@ -126,7 +114,7 @@ const PresentAttendance = () => {
                 placeholder="Employee Name"
                 aria-label="Search Employee Name"
                 value={searchTerm}
-                onChange={handleSearch} // Real-time search
+                onChange={handleSearch}
               />
               {searchTerm && (
                 <span
@@ -138,10 +126,9 @@ const PresentAttendance = () => {
                     cursor: "pointer",
                     fontSize: "14px",
                   }}
-                  onClick={clearSearch} // Clear search term
+                  onClick={clearSearch}
                 >
                   <i className="fas fa-times"></i>{" "}
-                  {/* Font Awesome cross icon */}
                 </span>
               )}
             </div>
@@ -244,7 +231,6 @@ const PresentAttendance = () => {
                             data-bs-toggle="dropdown"
                             aria-expanded="false"
                           >
-                            {/* Three vertical dots */}
                             <div className="dot"></div>
                             <div className="dot"></div>
                             <div className="dot"></div>
@@ -283,7 +269,6 @@ const PresentAttendance = () => {
               </tbody>
             </table>
           </div>
-          {/* Pagination Controls */}
           <nav aria-label="Page navigation">
             <ul className="pagination justify-content-center">
               <li

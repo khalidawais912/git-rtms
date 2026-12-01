@@ -38,14 +38,13 @@ const ProjectsList = ({
   });
   const { data: sectorsData } = useSectors({ refresh });
   useAttributeGroups({ refresh });
-  const [, setOriginalData] = useState<Project[]>([]); // Store the original data
+  const [, setOriginalData] = useState<Project[]>([]);
 
   const deleteMessage = "Deleted Successfully!";
 
   const notifyCreate = (message: string) => toast.success(message);
   const notifyError = (message: string) => toast.error(message);
 
-  // for sorting
   const [sortConfig, setSortConfig] = useState<{
     key: keyof Project;
     direction: "asc" | "desc";
@@ -73,7 +72,6 @@ const ProjectsList = ({
   const handleDelete = async (id: number) => {
     try {
       await apiClient.delete(`${SMDP_SYNC_API}/${id}`);
-      // remove the deleted item from the data array
       setData((prevData) => prevData.filter((item) => item.id !== id));
       notifyCreate(deleteMessage);
     } catch (err) {
@@ -83,37 +81,30 @@ const ProjectsList = ({
     }
   };
 
-  // for selecting rows per page
-  const [rows, setRows] = useState(10); // Default to 11 rows per page
-  const [currentPage, setCurrentPage] = useState(1); // Track the current page
+  const [rows, setRows] = useState(10);
+  const [currentPage, setCurrentPage] = useState(1);
 
   const handleRowsPerPage = (e: React.ChangeEvent<HTMLSelectElement>) => {
     setRows(parseInt(e?.target.value, 10));
     setCurrentPage(1);
   };
 
-  // Determine the data to display for the current page
   const indexOfLastRow = currentPage * rows;
   const indexOfFirstRow = indexOfLastRow - rows;
   const currentData = data.slice(indexOfFirstRow, indexOfLastRow);
 
-  // for pagination buttons
   const totalPages = Math.ceil(data.length / rows);
-  // Handle previous page
   const handlePreviousPage = () => {
     if (currentPage > 1) {
       setCurrentPage(currentPage - 1);
     }
   };
 
-  // Handle next page
   const handleNextPage = () => {
     if (currentPage < totalPages) {
       setCurrentPage(currentPage + 1);
     }
   };
-
-  // Paginate data to display only the current page's rows
 
 
   const getName = (id: number, data: Sector[]) => {
@@ -121,32 +112,27 @@ const ProjectsList = ({
     return sector?.name;
   };
 
-  const [loading, setLoading] = useState(true); // Set initial loading state
-  const [isVisible, setIsVisible] = useState(false); // Initially true to show the text
+  const [loading, setLoading] = useState(true);
+  const [isVisible, setIsVisible] = useState(false);
 
-  // Handle fake loading and showing table when showData is true
   useEffect(() => {
     if (showData) {
-      // Set a 20-second timer for fake loading
       const timer = setTimeout(() => {
-        setLoading(false); // Stop loading after 20 seconds
+        setLoading(false);
         setIsVisible(true);
       }, 20000);
 
-      // Clear the timer on component unmount or when showData changes
       return () => clearTimeout(timer);
     } else {
-      setLoading(true); // Reset loading when showData is false
+      setLoading(true);
     }
   }, [showData]);
 
   useEffect(() => {
-    // Set a timer to hide the text after 5 seconds
     const timer = setTimeout(() => {
-      setIsVisible(false); // Hide the text after 5 seconds
-    }, 5000); // 5000ms = 5 seconds
+      setIsVisible(false);
+    }, 5000);
 
-    // Cleanup the timer when the component unmounts
     return () => clearTimeout(timer);
   }, [isVisible]);
 
@@ -193,24 +179,22 @@ const ProjectsList = ({
       {showData && (
         <>
           {loading ? (
-            // Show this div during the loading state (first 20 seconds)
             <div className="col text-center">
               <div className="spinner-border text-primary"></div>
               <motion.div
-                initial={{ opacity: 0 }} // Fade in from opacity 0
-                animate={{ opacity: 1 }} // Fade in to opacity 1
-                exit={{ opacity: 0 }} // Fade out to opacity 0
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
                 transition={{
-                  duration: 1.5, // Duration for the fade-in/fade-out animation
-                  repeat: Infinity, // Repeat the animation infinitely
-                  repeatType: "reverse", // Alternate between fade-in and fade-out
+                  duration: 1.5,
+                  repeat: Infinity,
+                  repeatType: "reverse",
                 }}
               >
                 <p className="text-center fw-bold">SMDP SYNCHRONIZING...</p>
               </motion.div>
             </div>
           ) : (
-            // After loading (20 seconds), show this div with data
             <>
               {isVisible && (
                 <motion.div
@@ -233,7 +217,6 @@ const ProjectsList = ({
                 </div>
               </div>
 
-              {/* Add your table or other content to show after the loading */}
               <div className="table-responsive">
                 <table
                   className="table table-hover mb-5"
@@ -326,7 +309,6 @@ const ProjectsList = ({
                 </table>
                 <div className="row d-flex mb-3">
                   <div className="col-lg-6 col-md-6 col-sm-12 mt-2">
-                    {/* Display the current range and total */}
                     {indexOfFirstRow + 1} -{" "}
                     {Math.min(indexOfLastRow, data.length)} of {data.length}
                   </div>

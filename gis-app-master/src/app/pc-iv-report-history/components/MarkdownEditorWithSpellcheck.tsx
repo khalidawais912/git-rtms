@@ -8,10 +8,9 @@ const MarkdownEditorWithSpellcheck = () => {
     "# Hello\n\nType here to see *spell checking* in action."
   );
 
-  // No paid API keys needed. English dictionary out of the box.
   const options: EasyMDE.Options = useMemo(
     () => ({
-      spellChecker: false, // ❌ disable EasyMDE's fake spellchecker
+      spellChecker: false,
       placeholder: "Write your markdown...",
       toolbar: [
         "bold",
@@ -34,7 +33,6 @@ const MarkdownEditorWithSpellcheck = () => {
       ],
       textareaProps: { spellCheck: true, autoCorrect: "on" },
       autoDownloadFontAwesome: false,
-      // ✅ also tell CodeMirror to use native spellcheck
       renderingConfig: {
         codeSyntaxHighlighting: true,
       },

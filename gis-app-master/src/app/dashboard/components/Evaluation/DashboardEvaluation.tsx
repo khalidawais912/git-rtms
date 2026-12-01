@@ -95,9 +95,6 @@ const DashboardEvaluation = () => {
         <DashboardWrapper>
           <div className={styles.wrapper}>
             <div className={`${lexend.className} px-1`}>
-              {/* PC-IV numbers: the same fields the old tiles showed. PC-V numbers: from
-                  /api/pcv/overview/counts; "–" until they load. Referback and Attached Dept. (both types)
-                  count the rows of the tabs they open. */}
               <SecretaryTiles
                 counts={{
                   totalPc4: data?.totalSubmittedPCIvs,

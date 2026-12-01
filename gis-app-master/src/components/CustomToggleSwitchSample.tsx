@@ -76,7 +76,6 @@ const CustomToggleSwitchSample = () => {
       box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1), 0 0 0 3px rgba(16, 185, 129, 0.2);
     }
 
-    /* Animation enhancement */
     .custom-toggle-slider:before {
       transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
@@ -85,7 +84,6 @@ const CustomToggleSwitchSample = () => {
       transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
-    /* Label styling to match your existing design */
     .form-label-color-black {
       color: #000;
     }
@@ -124,7 +122,6 @@ const CustomToggleSwitchSample = () => {
         </label>
       </div>
 
-      {/* Demo section to show different states */}
       <div className="mt-4">
         <h5>Current State: {isMultiSelect ? "ON" : "OFF"}</h5>
         <p className="text-muted">
@@ -132,11 +129,9 @@ const CustomToggleSwitchSample = () => {
         </p>
       </div>
 
-      {/* Additional toggle examples with different colors */}
       <div className="mt-4">
         <h6>Color Variations:</h6>
         <div className="d-flex gap-3 align-items-center flex-wrap">
-          {/* Purple variant */}
           <div>
             <style>{`
               .purple-toggle .custom-toggle-slider:before {
@@ -155,7 +150,6 @@ const CustomToggleSwitchSample = () => {
             <small className="d-block text-center mt-1">Purple</small>
           </div>
 
-          {/* Orange variant */}
           <div>
             <style>{`
               .orange-toggle .custom-toggle-slider:before {
@@ -174,7 +168,6 @@ const CustomToggleSwitchSample = () => {
             <small className="d-block text-center mt-1">Orange</small>
           </div>
 
-          {/* Pink variant */}
           <div>
             <style>{`
               .pink-toggle .custom-toggle-slider:before {

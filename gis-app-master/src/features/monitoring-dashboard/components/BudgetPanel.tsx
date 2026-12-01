@@ -6,7 +6,6 @@ import { millionsToBillions, percent } from "../utils";
 import Icon from "./Icon";
 import styles from "./MonitoringDashboard.module.css";
 
-/** Allocation figures shown under "Details" (same fixed values as the old Approved Cost card) */
 const ALLOCATION_FIGURES = [
   { value: "7409", label: "Total Scheme" },
   { value: "842.00 B", label: "Original Allocation" },
@@ -17,7 +16,6 @@ const ALLOCATION_FIGURES = [
   { value: "249.86 B", label: "Utilization" },
 ];
 
-/** Approved cost against expenditure (backend amounts are in millions) */
 const BudgetPanel = ({ data }: { data?: MainDashboard }) => {
   const used = percent(data?.expenditure, data?.approvedCost);
 

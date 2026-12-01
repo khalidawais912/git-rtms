@@ -2,9 +2,7 @@
 import { useEffect } from "react";
 import { getSession, LOGOUT_MESSAGE, SESSION_CHANNEL } from "@/utils/session";
 
-/** Pages that work without a login: never sent anywhere */
 const PUBLIC_PATHS = ["/login", "/not-authorized"];
-/** How often an open tab checks that the login is still there */
 const CHECK_EVERY_MS = 15_000;
 
 const toLogin = () => {
@@ -17,7 +15,6 @@ const toLogin = () => {
 const SessionWatcher = () => {
   useEffect(() => {
     const loggedIn = !!getSession("token");
-    // No token cookie any more: logged out in another tab, or the login expired
     const checkSession = () => {
       if (loggedIn && !getSession("token")) toLogin();
     };
@@ -29,7 +26,6 @@ const SessionWatcher = () => {
         if (e.data === LOGOUT_MESSAGE) toLogin();
       };
     } catch {
-      // No BroadcastChannel: the checks below still catch it
     }
 
     const onVisible = () => {

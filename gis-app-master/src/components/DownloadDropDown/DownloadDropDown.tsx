@@ -24,7 +24,7 @@ const DownloadDropDown = ({
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (typeof window === "undefined") return; // Prevents SSR crash
+    if (typeof window === "undefined") return;
     const handleOutsideClick = (event: MouseEvent) => {
       if (
         dropdownRef.current &&

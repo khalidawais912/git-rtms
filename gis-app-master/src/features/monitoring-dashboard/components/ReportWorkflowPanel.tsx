@@ -14,7 +14,6 @@ interface Props {
   reportReview?: ReviewCount;
 }
 
-/** Reports being written and reports waiting for review */
 const ReportWorkflowPanel = ({ data, projects, role, reportReview }: Props) => {
   const inProcess = data?.inProcessProjects ?? 0;
 

@@ -10,7 +10,7 @@ import { useEffectEvent } from "@/hooks/useEffectEvent";
 
 interface Props<T> {
   children: (
-    firstRowRef: React.RefObject<HTMLTableRowElement> // AFTER: Remove the | null from the RefObject generic
+    firstRowRef: React.RefObject<HTMLTableRowElement>
   ) => ReactNode;
   setRows: Dispatch<SetStateAction<number>>;
   currentPage: number;
@@ -36,7 +36,6 @@ export const TableWrapper = <T,>({
   const onDataChange = useEffectEvent(() => {
     if (isPageLimit || !containerRef.current) return;
 
-    // Delay measurement slightly to allow DOM/layout settle
     const timeout = setTimeout(() => {
       const container = containerRef.current;
       if (!container) return;
@@ -53,13 +52,12 @@ export const TableWrapper = <T,>({
       const bufferPx = 4;
       const avgHeight = totalHeight / allRows.length + bufferPx;
 
-      // Ignore minor variations < 3px
       if (!rowHeight || Math.abs(avgHeight - rowHeight) > 3) {
         const maxRows = Math.max(1, Math.floor(availableHeight / avgHeight));
         setRows(maxRows);
         setRowHeight(avgHeight);
       }
-    }, 200); // slight delay smooths flicker
+    }, 200);
 
     return () => clearTimeout(timeout);
   });

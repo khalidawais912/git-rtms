@@ -22,7 +22,6 @@
   z-index: 2;
 }
 
-/* Nested selectors so these win over Bootstrap's .row > *, .form-control and .btn rules. */
 .wrapper .card {
   border: 1px solid rgba(255, 255, 255, 0.3);
   position: fixed;

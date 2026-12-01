@@ -21,7 +21,6 @@ import { formatDateTime } from "../utils";
 import DocumentsMenu from "./DocumentsMenu";
 import styles from "./Proformas.module.css";
 
-// TipTap needs the browser
 const RemarksEditor = dynamic(() => import("@/components/RemarksEditor/RemarksEditor"), { ssr: false });
 
 export type DrawerMode = "act" | "history";
@@ -33,7 +32,6 @@ interface Props {
   userId: number;
   users: ReportHistoryUser[];
   onClose: () => void;
-  /** A button succeeded: reload the list (and open the next waiting proforma). */
   onActed: () => void;
 }
 
@@ -51,7 +49,6 @@ const CONFIRM = new Set<PcivButton>(["complete", "cancel"]);
 interface SectionProps {
   icon: ReactNode;
   title: string;
-  /** History starts folded; Take Action starts open. */
   defaultOpen: boolean;
   children: ReactNode;
 }
@@ -72,13 +69,6 @@ const Section = ({ icon, title, defaultOpen, children }: SectionProps) => {
   );
 };
 
-/**
- * Take Action / Proforma History drawer (RTMES design): the history of the proforma, then the
- * buttons the server gives this user. Ticking "Referback" turns the action into a refer back;
- * otherwise it is forwarded to the next level (or completed / cancelled).
- * The proforma's PDF opens in a panel to the left of the drawer. Its "Attached Documents" menu
- * opens a document in a second panel, between the PDF and the drawer.
- */
 const ProformaDrawer = ({ adapter, row, mode, userId, users, onClose, onActed }: Props) => {
   const id = row.pcivId;
   const [history, setHistory] = useState<PcivReportTrail[]>();
@@ -92,7 +82,6 @@ const ProformaDrawer = ({ adapter, row, mode, userId, users, onClose, onActed }:
   const [busy, setBusy] = useState<PcivButton | null>(null);
   const [pdfPath, setPdfPath] = useState<string | null>(null);
   const [documents, setDocuments] = useState<ProformaDocument[]>();
-  /** The attached document open in its own panel, next to the PDF. */
   const [openDoc, setOpenDoc] = useState<ProformaDocument | null>(null);
 
   const load = useCallback(async () => {
@@ -121,7 +110,6 @@ const ProformaDrawer = ({ adapter, row, mode, userId, users, onClose, onActed }:
     load();
   }, [load]);
 
-  // Escape closes the document, then the PDF, then the drawer; the page behind does not scroll.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
@@ -145,7 +133,6 @@ const ProformaDrawer = ({ adapter, row, mode, userId, users, onClose, onActed }:
 
   const userName = useCallback((uid: number) => users.find((u) => u.id === uid)?.fullName, [users]);
 
-  // The person who last sent it to this user (not by a refer back) gets the refer back.
   const referBackTo = useMemo(() => {
     const sentToMe = history?.find((h) => h.mark_to === userId && h.action !== PCIV_ACTION.REFER_BACK);
     return sentToMe ? userName(sentToMe.mark_From) : undefined;
@@ -174,7 +161,6 @@ const ProformaDrawer = ({ adapter, row, mode, userId, users, onClose, onActed }:
     } catch (err) {
       toast.error(proformaErrorText(err));
       const code = proformaErrorCode(err);
-      // 403 / 409: someone else acted or the step changed; show the current buttons
       if (code === 403 || code === 409) await load();
     } finally {
       setBusy(null);

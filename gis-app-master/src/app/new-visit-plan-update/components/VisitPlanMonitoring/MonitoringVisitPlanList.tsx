@@ -94,7 +94,6 @@ const MonitoringVisitPlanList = ({
 
   const onSubmit = async (values: TempTourFormValues) => {
     try {
-      // ✅ Only send editable fields to the API
       const payload = values.formsData.map((form) => ({
         id: form.id ?? 0,
         department_id: form.department_id ?? 0,
@@ -130,7 +129,6 @@ const MonitoringVisitPlanList = ({
     if (data && data.length > 0) {
       const sanitizedData = data.map((item) => ({
         ...item,
-        // ensure boolean and number defaults
         isFocalPerson: item.isFocalPerson ?? true,
         type: item.type ?? 0,
       }));
@@ -175,11 +173,9 @@ const MonitoringVisitPlanList = ({
 
   const handleDelete = async (tempId: number, index: number) => {
     try {
-      // Only call API if this record exists in backend (id > 0)
       await apiClient.delete(
         `${TEMP_TOUR_PLAN_API}/${tempId}`,
       );
-      // Remove row from field array
       remove(index);
     } catch (err) {
       console.error("Failed to delete item", err);

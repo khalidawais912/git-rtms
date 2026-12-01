@@ -21,12 +21,11 @@ const WorkInProgress = () => {
               style={{
                 background: "#141518",
                 border: ".43px solid #1D1F25",
-                padding: "8px", // smaller vertical padding
-                lineHeight: 1, // makes height tight
+                padding: "8px",
+                lineHeight: 1,
               }}
             >
               <GiHamburgerMenu style={{ padding: "2px 1px" }} size={16} />{" "}
-              {/* increased icon size */}
             </Button>
             <Button
               className="btn rounded-start rounded-pill text-white d-flex align-items-center justify-content-center"
@@ -53,7 +52,7 @@ const WorkInProgress = () => {
                 className="img-fluid w-100 h-100"
                 style={{
                   objectFit: "cover",
-                  objectPosition: "center", // ✅ ensures content is centered
+                  objectPosition: "center",
                 }}
                 src="/images/observationImage.png"
                 alt="observationImage"
@@ -62,7 +61,6 @@ const WorkInProgress = () => {
               />
             </div>
 
-            {/* Text overlay */}
             <div
               className="position-absolute text-white"
               style={{
@@ -78,7 +76,6 @@ const WorkInProgress = () => {
               </p>
             </div>
 
-            {/* Gradient overlay */}
             <div
               className="position-absolute w-100 bottom-0"
               style={{
@@ -101,7 +98,7 @@ const WorkInProgress = () => {
                 className="img-fluid w-100 h-100"
                 style={{
                   objectFit: "cover",
-                  objectPosition: "center", // ✅ ensures content is centered
+                  objectPosition: "center",
                 }}
                 src="/images/observationImage.png"
                 alt="observationImage"
@@ -110,7 +107,6 @@ const WorkInProgress = () => {
               />
             </div>
 
-            {/* Text overlay */}
             <div
               className="position-absolute text-white"
               style={{
@@ -126,7 +122,6 @@ const WorkInProgress = () => {
               </p>
             </div>
 
-            {/* Gradient overlay */}
             <div
               className="position-absolute w-100 bottom-0"
               style={{
@@ -151,7 +146,7 @@ const WorkInProgress = () => {
                 className="img-fluid w-100 h-100"
                 style={{
                   objectFit: "cover",
-                  objectPosition: "center", // ✅ ensures content is centered
+                  objectPosition: "center",
                 }}
                 src="/images/observationImage.png"
                 alt="observationImage"
@@ -160,7 +155,6 @@ const WorkInProgress = () => {
               />
             </div>
 
-            {/* Text overlay */}
             <div
               className="position-absolute text-white"
               style={{
@@ -176,7 +170,6 @@ const WorkInProgress = () => {
               </p>
             </div>
 
-            {/* Gradient overlay */}
             <div
               className="position-absolute w-100 bottom-0"
               style={{
@@ -199,7 +192,7 @@ const WorkInProgress = () => {
                 className="img-fluid w-100 h-100"
                 style={{
                   objectFit: "cover",
-                  objectPosition: "center", // ✅ ensures content is centered
+                  objectPosition: "center",
                 }}
                 src="/images/observationImage.png"
                 alt="observationImage"
@@ -208,7 +201,6 @@ const WorkInProgress = () => {
               />
             </div>
 
-            {/* Text overlay */}
             <div
               className="position-absolute text-white"
               style={{
@@ -224,7 +216,6 @@ const WorkInProgress = () => {
               </p>
             </div>
 
-            {/* Gradient overlay */}
             <div
               className="position-absolute w-100 bottom-0"
               style={{

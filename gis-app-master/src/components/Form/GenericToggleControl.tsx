@@ -10,9 +10,7 @@ interface BaseProps {
   checked: boolean;
   onCheckedChange: (checked: boolean) => Promise<void>;
   controlType?: ControlType;
-  /** Required for radio groups to bind option values */
   name?: string;
-  /** Optional custom CSS classes for the container */
   className?: string;
   disabled?: boolean;
 }
@@ -45,7 +43,6 @@ const GenericToggleControl = ({
     }
   };
 
-  // Helper to render the appropriate Bootstrap markup
   const renderControlElement = () => {
     switch (controlType) {
       case "switch":

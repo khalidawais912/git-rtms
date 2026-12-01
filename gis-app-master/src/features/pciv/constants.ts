@@ -1,7 +1,5 @@
 import { PcivButton } from "./types";
 
-// PC-IV workflow statuses. Separate from shared/constants/statuses,
-// which monitoring visits still use.
 export const PCIV_STATUS = {
   IN_PROCESS: 1,
   SUBMITTED: 2,
@@ -24,7 +22,6 @@ export const PCIV_STATUS_NAME: Record<number, string> = {
   8: "Cancelled",
 };
 
-/** Bootstrap classes for the status badge / Sr# block. */
 export const PCIV_STATUS_CLASS: Record<number, string> = {
   1: "bg-secondary text-light",
   2: "bg-primary text-light",
@@ -36,7 +33,6 @@ export const PCIV_STATUS_CLASS: Record<number, string> = {
   8: "bg-danger text-light",
 };
 
-/** Statuses after which nobody has a button. */
 export const PCIV_FINAL_STATUSES: number[] = [
   PCIV_STATUS.COMPLETED,
   PCIV_STATUS.MARKED_TO_EVALUATION,
@@ -55,7 +51,6 @@ export const PCIV_REMARKS_REQUIRED = new Set<PcivButton>(["referBack", "cancel"]
 export const PCIV_NEEDS_PERSON = new Set<PcivButton>(["forward"]);
 export const PCIV_CONFIRM = new Set<PcivButton>(["complete", "cancel"]);
 
-/** History row `action`. 3 and 6 appear only on rows from the previous workflow. */
 export const PCIV_ACTION = {
   SUBMIT: 1,
   REFER_BACK: 2,

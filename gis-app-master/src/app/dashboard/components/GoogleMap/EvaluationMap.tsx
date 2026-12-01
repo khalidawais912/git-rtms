@@ -89,11 +89,11 @@ const EvaluationMap = ({
             </div>
             <div className="col position-relative">
               <motion.span
-                animate={{ opacity: [0, 1, 1, 0] }} // Keyframes: fade in and out
+                animate={{ opacity: [0, 1, 1, 0] }}
                 transition={{
-                  duration: 2, // Time for one complete cycle
-                  repeat: Infinity, // Loop animation infinitely
-                  ease: "easeInOut", // Smoother transition
+                  duration: 2,
+                  repeat: Infinity,
+                  ease: "easeInOut",
                 }}
               >
                 <Image
@@ -280,7 +280,6 @@ const MapUpdater = ({
       });
       map.fitBounds(bounds);
     } else {
-      // Reset to default center if needed
       map.panTo({ lat: 31.1704, lng: 72.7097 });
       map.setZoom(7);
     }

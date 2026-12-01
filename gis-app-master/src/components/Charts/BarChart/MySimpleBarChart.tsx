@@ -93,7 +93,7 @@ const MySimpleBarChart = ({
                 fill: style?.axis?.tickColor ?? "#fff",
                 fontSize: style?.axis?.fontSize ?? 12,
               }}
-              height={xAxisHeight} // ✅ AUTO height
+              height={xAxisHeight}
               tickFormatter={(value) =>
                 `${formatAmountWithCommas(Number(value), 0)}${unit}`
               }
@@ -115,7 +115,7 @@ const MySimpleBarChart = ({
               dataKey="label"
               scale="point"
               interval={0}
-              height={xAxisHeight} // ✅ AUTO height
+              height={xAxisHeight}
               padding={{
                 left: style?.axis?.padding?.left ?? 30,
                 right: style?.axis?.padding?.right ?? 30,
@@ -147,7 +147,6 @@ const MySimpleBarChart = ({
           </>
         )}
 
-        {/* ================= TOOLTIP & GRID ================= */}
         <Tooltip
           {...style?.tooltip}
           cursor={{ fill: "transparent" }}
@@ -183,7 +182,6 @@ const MySimpleBarChart = ({
               }
             />
           ))}
-          {/* Show Percentage On Top of Bar */}
           {showLabels && (
             <LabelList
               dataKey="value"

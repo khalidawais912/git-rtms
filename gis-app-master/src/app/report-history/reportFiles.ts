@@ -1,21 +1,16 @@
 import { APPROVED, REFERBACK, SUBMITTED } from "@/constants/statuses";
 
-/** A file shown with a report: a relevant document (annex), an issued report or a video. */
 export interface ReportFile {
   id: string;
   name: string;
   path: string;
-  /** A short line under the name, e.g. the file name. */
   note?: string;
-  /** A file of this app (public/), not of the backend. */
   local?: boolean;
 }
 
-/** Where the browser loads a file from. */
 export const fileUrl = (file: ReportFile, backendUrl: (path: string) => string) =>
   file.local ? file.path : backendUrl(file.path);
 
-/** Shown under Videos while no video has been uploaded for the visit (a sample, for the demo). */
 export const SAMPLE_VIDEOS: ReportFile[] = [
   {
     id: "video-sample",
@@ -46,7 +41,6 @@ interface Attribute {
   values?: AttributeValue[] | null;
 }
 
-/** A group of the project form (GET /api/Projects/{id}?visitId=), with sub-groups in `group`. */
 export interface ProjectGroup {
   name?: string | null;
   attributes?: Attribute[] | null;
@@ -68,7 +62,6 @@ const attributesOf = (group: ProjectGroup): Attribute[] => [
   ...(group.group ?? []).flatMap(attributesOf),
 ];
 
-/** Every uploaded file in the first group whose name matches, named by what the officer typed. */
 const filesOfGroup = (groups: ProjectGroup[] | undefined, match: RegExp, prefix: string): ReportFile[] => {
   const group = groups?.find((g) => match.test(g.name ?? ""));
   if (!group) return [];
@@ -84,18 +77,12 @@ const filesOfGroup = (groups: ProjectGroup[] | undefined, match: RegExp, prefix:
   );
 };
 
-/** Relevant Documents: the files under "Annexures". */
 export const annexFiles = (groups?: ProjectGroup[]) => filesOfGroup(groups, /annex/i, "annex");
 
-/** Videos: the files under "Videos (Drone, Mobile, etc)". */
 export const videoFiles = (groups?: ProjectGroup[]) => filesOfGroup(groups, /video/i, "video");
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-/**
- * "Issued Report · Jul 2026" from an upload path such as /upload/2026-2027/Jul/…/MR_000_1523_V1.3.pdf
- * (the folder is the financial year: July to December are in its first year).
- */
 export const issuedName = (path: string, n: number) => {
   const m = path.match(/\/(\d{4})-(\d{4})\/([A-Za-z]{3})\//);
   const month = m ? MONTHS.findIndex((x) => x.toLowerCase() === m[3].toLowerCase()) : -1;
@@ -103,17 +90,12 @@ export const issuedName = (path: string, n: number) => {
   return `Issued Report · ${MONTHS[month]} ${month >= 6 ? m[1] : m[2]}`;
 };
 
-/** Issued Reports: the project's earlier issued reports (GET /api/SingleProjectDashboard → reports), not this one. */
 export const issuedFiles = (reports: { reportPath?: string | null }[] | undefined, currentPath?: string) =>
   (reports ?? [])
     .map((r) => r.reportPath?.trim() ?? "")
     .filter((p, i, all) => p && p !== currentPath && all.indexOf(p) === i)
     .map((path, i) => ({ id: `issued-${i}`, name: issuedName(path, i + 1), path, note: fileName(path) }));
 
-/**
- * The status a comment saves, by role, the report's status and the Referback tick.
- * Kept exactly as the old Report Noting screen worked out (the last fallback is Approved).
- */
 export const nextStatus = (role: string, status: number, isReferback: boolean) => {
   if (role === "deputy director" && status === SUBMITTED && !isReferback) return SUBMITTED;
   if (role === "deputy director" && status === SUBMITTED && isReferback) return REFERBACK;
@@ -147,8 +129,6 @@ const shortDate = (value: string) => {
     : d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
 };
 
-/** "21 Apr 2025, 3:42 PM"; only the date when the value has no time. */
-/** "21 Apr 2025, 3:42 PM"; the date alone when the value has no time */
 export const dateTime = (value: string) => {
   const day = shortDate(value);
   if (!day || !/T\d{2}:\d{2}/.test(value)) return day;
@@ -157,12 +137,6 @@ export const dateTime = (value: string) => {
   return `${day}, ${h % 12 || 12}:${String(d.getMinutes()).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
 };
 
-/**
- * Issued Reports from GET /api/monitoring/projects/{projectId}/issued-reports.
- * Reads the list from `data.reports` (or an array / `data.items`) and each PDF from reportPath (or
- * pdfPath / filePath / path): "Issued Report · Visit 2", under it "Issued 31 Jul 2025 · officer".
- * Rows without a PDF and the report on screen are left out.
- */
 export const issuedFromApi = (body: unknown, currentPath?: string): ReportFile[] => {
   const data = (body as { data?: unknown } | null)?.data ?? body;
   const list = Array.isArray(data)
@@ -198,10 +172,6 @@ interface VisitDocument {
   uploadedByName?: string | null;
 }
 
-/**
- * Relevant Documents of one visit, from GET /api/monitoring/projects/{projectId}/documents/history
- * (data.visits[].documents); only uploaded files, named as uploaded.
- */
 export const visitDocuments = (body: unknown, visitId: number): ReportFile[] => {
   const visits = (body as { data?: { visits?: { visitId?: number; documents?: VisitDocument[] }[] } } | null)?.data
     ?.visits;
@@ -220,10 +190,6 @@ export const visitDocuments = (body: unknown, visitId: number): ReportFile[] => 
 
 const RANK = /^(assistant|deputy|additional|director|general|secretary|chief|managing|provincial|project)$/i;
 
-/**
- * "Assistant Director" → "AD", "Deputy Director Evaluation-I (…)" → "DD", "DIRECTOR_GENERAL (BS-20)" → "DG":
- * the initials of the rank it starts with, else of all its words; a one-word designation stays as it is.
- */
 export const shortDesignation = (designation?: string | null) => {
   const text = designation?.replace(/\(.*?\)/g, "").trim() ?? "";
   const words = text.split(/[\s,/_]+/).filter((w) => /^[A-Za-z]/.test(w) && !/^(of|and|the|for)$/i.test(w));
@@ -233,10 +199,6 @@ export const shortDesignation = (designation?: string | null) => {
   return use.length > 1 ? use.map((w) => w[0].toUpperCase()).join("") : text;
 };
 
-/**
- * The officer's own name. An office account ("Deputy Director Evaluation") keeps the name of the officer in its
- * designation, "Deputy Director Evaluation-I (Engr Masood BS-18)" → "Engr Masood"; otherwise the full name.
- */
 export const officerName = (user?: { fullName?: string | null; designation?: string | null } | null) => {
   const inBrackets = user?.designation?.match(/\(([^)]*\bBS-?\s*\d+[^)]*)\)/i)?.[1];
   const name = inBrackets?.replace(/,?\s*\bBS-?\s*\d+\b/i, "").trim();

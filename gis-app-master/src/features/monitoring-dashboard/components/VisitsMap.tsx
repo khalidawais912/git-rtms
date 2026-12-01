@@ -11,7 +11,6 @@ import Icon from "./Icon";
 import styles from "./MonitoringDashboard.module.css";
 import type { BaseLayer } from "./VisitsMapCanvas";
 
-// Leaflet needs the browser
 const VisitsMapCanvas = dynamic(() => import("./VisitsMapCanvas"), {
   ssr: false,
   loading: () => <div className={styles.mapLoading}>Loading map…</div>,
@@ -19,13 +18,11 @@ const VisitsMapCanvas = dynamic(() => import("./VisitsMapCanvas"), {
 
 interface Props {
   districts: DistrictList[];
-  /** District filter in use; when it is removed elsewhere the map shows all districts again */
   selectedDistrictName?: string;
   onSelectDistrict: (districtName: string) => void;
   onClearDistrict: () => void;
 }
 
-/** "Where we visited": district circles; a click filters the dashboard and shows its projects */
 const VisitsMap = ({ districts, selectedDistrictName, onSelectDistrict, onClearDistrict }: Props) => {
   const router = useRouter();
   const cardRef = useRef<HTMLDivElement>(null);
@@ -42,7 +39,6 @@ const VisitsMap = ({ districts, selectedDistrictName, onSelectDistrict, onClearD
   }, [selectedDistrictName, activeDistrict]);
 
   const handleDistrictClick = async (district: DistrictList) => {
-    // Second click on the same district shows all districts again
     if (activeDistrict?.id === district.id) return handleBack();
 
     setActiveDistrict(district);

@@ -6,19 +6,15 @@ import { documentLine } from "../utils";
 import styles from "./Proformas.module.css";
 
 interface Props {
-  /** undefined while they load. */
   documents?: ProformaDocument[];
-  /** The document open in its panel. */
   activeId?: ProformaDocument["id"];
   onSelect: (doc: ProformaDocument) => void;
 }
 
-/** "Attached Documents n ⌄" in the PDF panel's header; choosing one opens it in its own panel. */
 const DocumentsMenu = ({ documents, activeId, onSelect }: Props) => {
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
 
-  // Outside click, a click into the PDF (the window loses focus) or Escape closes the menu.
   useEffect(() => {
     if (!open) return;
     const close = () => setOpen(false);

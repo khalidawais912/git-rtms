@@ -7,9 +7,8 @@ import axios from "axios";
 const ReactQuill = dynamic(() => import("react-quill"), { ssr: false });
 import "react-quill/dist/quill.snow.css";
 
-const SAPLING_API_KEY = process.env.NEXT_PUBLIC_SAPLING_KEY; // <-- replace with your Sapling key
+const SAPLING_API_KEY = process.env.NEXT_PUBLIC_SAPLING_KEY;
 
-/** One suggestion from the Sapling edits API */
 interface SaplingEdit {
   error_type: string;
   suggestion: string;
@@ -20,7 +19,6 @@ export default function SaplingEditor() {
   const [content, setContent] = useState("");
   const [errors, setErrors] = useState<SaplingEdit[]>([]);
 
-  // Call Sapling grammar check
   const checkGrammar = async () => {
     try {
       const response = await axios.post("https://api.sapling.ai/api/v1/edits", {

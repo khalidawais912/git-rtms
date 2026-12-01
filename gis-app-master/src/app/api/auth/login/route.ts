@@ -16,7 +16,6 @@ export async function POST(req: NextRequest) {
       }
     );
 
-    // Check if the backend response was successful (e.g., 200 OK)
     if (backendRes.status !== 200) {
       return NextResponse.json(
         backendRes.data || { error: "Backend login failed" },
@@ -29,7 +28,6 @@ export async function POST(req: NextRequest) {
     const { token, expiration, userData, userProfile, role, rights } =
       backendRes.data.data;
 
-    // 2. Prepare cookies to be set in the browser
     const response = NextResponse.json<LoginRouteResponse>(
       {
         message: "Login successfull",
@@ -41,17 +39,15 @@ export async function POST(req: NextRequest) {
     );
 
     const tokenCookie = serialize("token", `Bearer ${token}`, {
-      httpOnly: true, // THIS IS THE KEY!
-      secure: process.env.NODE_ENV === "production", // Use secure in production (HTTPS)
-      path: "/", // Make it available across the whole site
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      path: "/",
       expires: new Date(expiration),
-      sameSite: "lax", // Recommended for security: 'lax' or 'strict'
+      sameSite: "lax",
     });
 
     response.headers.append("Set-Cookie", tokenCookie);
 
-    // Set other cookies that you need client-side (NOT HttpOnly)
-    // These will be accessible by client-side JavaScript, as you intended for your previous setup
     if (userData) {
       const userNameCookie = serialize("userName", userData.userName, {
         secure: process.env.NODE_ENV === "production",
@@ -79,7 +75,6 @@ export async function POST(req: NextRequest) {
     }
 
     if (userProfile?.department_Id !== undefined) {
-      // Check if departmentId exists
       const departmentIdCookie = serialize(
         "departmentId",
         userProfile.department_Id.toString(),
@@ -117,11 +112,10 @@ export async function POST(req: NextRequest) {
       response.headers.append("Set-Cookie", rightsCookie);
     }
 
-    return response; // Return the NextResponse with cookies
+    return response;
   } catch (err) {
     console.error("Login API route error:", err);
 
-    // Handle Axios errors (from backend API call)
     if (axios.isAxiosError(err)) {
       const status = err.response?.status || 500;
       const errorMessage =
@@ -131,7 +125,6 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: errorMessage }, { status });
     }
 
-    // Handle other types of errors
     return NextResponse.json(
       { error: "An unexpected error occurred during login." },
       { status: 500 }

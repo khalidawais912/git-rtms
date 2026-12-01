@@ -9,12 +9,9 @@ interface Props {
 
 const WBSSummary = ({ majorDeliverables, progressAnalysis }: Props) => {
 
-  // Generate unique IDs for nodes and edges
   const getNodeId = (prefix: string, id: string | number) => `${prefix}-${id}`;
 
-  // Transform data into nodes
   const nodes = [
-    // Major Deliverable Node
     {
       id: getNodeId("major", "Total"),
       type: "default",
@@ -48,9 +45,7 @@ const WBSSummary = ({ majorDeliverables, progressAnalysis }: Props) => {
     },
   ];
 
-  // Transform data into edges
   const edges = [
-    // Edges from Major Deliverable to Groups
     ...majorDeliverables.attributes.map((attribute) => ({
       id: `edge-major-${attribute.attributeId}`,
       source: getNodeId("major", majorDeliverables.id),
@@ -73,7 +68,6 @@ const WBSSummary = ({ majorDeliverables, progressAnalysis }: Props) => {
   );
 };
 
-// Styles for nodes and edges
 const nodeStyle = {
   borderRadius: "8px",
   background: "#2B2B38",

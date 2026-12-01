@@ -5,10 +5,10 @@ import { useEffect } from "react";
 
 const CustomRouteMap = () => {
   const routeCoordinates = [
-    { lat: 43.6532, lng: -79.3832 }, // Toronto
-    { lat: 44.2312, lng: -76.4859 }, // Kingston
-    { lat: 45.4215, lng: -75.6972 }, // Ottawa
-    { lat: 45.5017, lng: -73.5673 }, // Montreal
+    { lat: 43.6532, lng: -79.3832 },
+    { lat: 44.2312, lng: -76.4859 },
+    { lat: 45.4215, lng: -75.6972 },
+    { lat: 45.5017, lng: -73.5673 },
   ];
 
   return (
@@ -38,24 +38,20 @@ function RoutePolyline({
   useEffect(() => {
     if (!map) return;
 
-    // Create a new Polyline
     const routePath = new google.maps.Polyline({
       path: routeCoordinates,
       geodesic: true,
-      strokeColor: "#FF0000", // Line color
+      strokeColor: "#FF0000",
       strokeOpacity: 0.8,
-      strokeWeight: 4, // Line thickness
+      strokeWeight: 4,
     });
 
-    // Add the Polyline to the map
     routePath.setMap(map);
 
-    // Optional: Adjust the viewport to include all the coordinates
     const bounds = new google.maps.LatLngBounds();
     routeCoordinates.forEach((coord) => bounds.extend(coord));
     map.fitBounds(bounds);
 
-    // Cleanup function to remove the Polyline when the component unmounts
     return () => {
       routePath.setMap(null);
     };

@@ -34,7 +34,6 @@ const LoginNew = () => {
   const onSubmit = async (formData: LoginFormData) => {
     try {
       setSubmitting(true);
-      // The route sets the auth cookies and returns { message, user }.
       const response = await axios.post<LoginRouteResponse>(
         `/api/auth/login`,
         formData,
@@ -53,7 +52,7 @@ const LoginNew = () => {
           errorMessage,
       );
     } finally {
-      setSubmitting(false); // Always run after try/catch
+      setSubmitting(false);
     }
   };
 

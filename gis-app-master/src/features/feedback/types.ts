@@ -1,4 +1,3 @@
-/** Feedback entry returned by the feedback API. */
 export interface FeedbackItem {
   id: number;
   projectId: number;

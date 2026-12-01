@@ -33,7 +33,7 @@ const schema = z.object({
     .array(z.number({ invalid_type_error: "Please add Attribute!" }))
     .min(1, "At least one attribute is required"),
   groupByFields: z.array(z.string()),
-  attributeFunctions: z.record(z.string()), // Accepts dynamic keys with string values
+  attributeFunctions: z.record(z.string()),
   orderByFields: z
     .array(z.string().min(1, { message: "Please add OrderBy!" }))
     .min(1, { message: "Please select an Option!" }),
@@ -59,7 +59,7 @@ const Form = ({ handleClose, attributes, show, setRefreshTabs }: Props) => {
   } = useForm<MasterReportGenerate>({
     resolver: zodResolver(schema),
     defaultValues: {
-      attributeFunctions: {}, // 👈 This is the key-value map you want to populate
+      attributeFunctions: {},
     },
   });
   const [isSubmitting, setSubmitting] = useState(false);
@@ -111,10 +111,8 @@ const Form = ({ handleClose, attributes, show, setRefreshTabs }: Props) => {
   const handleAddAttribute = (attributeId: number) => {
     const current = getValues("attributeIds") || [];
 
-    // update form value
     setValue("attributeIds", [...current, attributeId]);
 
-    // remove from display list
     setAvailableAttributes((prev) =>
       prev.filter((attr) => attr.attributeId !== attributeId)
     );
@@ -125,7 +123,6 @@ const Form = ({ handleClose, attributes, show, setRefreshTabs }: Props) => {
     const updated = current.filter((attrId) => attrId !== id);
     setValue("attributeIds", updated);
 
-    // Restore back to available attributes
     const restoredAttr = attributes.find((a) => a.attributeId === id);
     if (restoredAttr) {
       setAvailableAttributes((prev) => [...prev, restoredAttr]);
@@ -163,14 +160,12 @@ const Form = ({ handleClose, attributes, show, setRefreshTabs }: Props) => {
       console.error("Submission error:", err);
       toast.error((err as AxiosError).message);
     } finally {
-      setSubmitting(false); // Always run after try/catch
+      setSubmitting(false);
     }
   };
 
-  // State for search input
   const [searchTerm, setSearchTerm] = useState("");
 
-  // State for filtered data
   const [filteredAttributes, setFilteredAttributes] = useState<Attribute[]>([]);
 
   useEffect(() => {
@@ -231,10 +226,9 @@ const Form = ({ handleClose, attributes, show, setRefreshTabs }: Props) => {
                   render={({ field }) => (
                     <CustomSelect
                       {...field}
-                      options={orderByOptions} // must be in format { value, label }
+                      options={orderByOptions}
                       placeholder="Select Order By"
                       radius="pill"
-                      // Convert between react-select and raw value
                       value={
                         orderByOptions.find(
                           (opt) => opt.value === field.value?.[0]
@@ -394,7 +388,6 @@ const Form = ({ handleClose, attributes, show, setRefreshTabs }: Props) => {
               >
                 <table className="table table-hover mb-0">
                   <thead>
-                    {/* First sticky header row */}
                     <tr
                       className="position-sticky top-0 bg-white"
                       style={{ zIndex: 3 }}
@@ -403,11 +396,10 @@ const Form = ({ handleClose, attributes, show, setRefreshTabs }: Props) => {
                       <TableHeading name="Action" className="text-nowrap" />
                     </tr>
 
-                    {/* Second sticky row (search) */}
                     <tr
                       className="position-sticky bg-white"
                       style={{
-                        top: "45px", // adjust height based on your first row
+                        top: "45px",
                         zIndex: 2,
                       }}
                     >

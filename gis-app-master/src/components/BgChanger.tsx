@@ -43,10 +43,9 @@ const BgChanger = () => {
     "pc-iv-referback-review",
   ];
 
-  const pathSegment = currentPath.split("/")[1]; // e.g., "sectors"
+  const pathSegment = currentPath.split("/")[1];
   const isImagePath = pagePathsForBgImage.includes(pathSegment);
 
-  // #CFE6F8
   useBackground(
     isImagePath
       ? "/images/bg2.png"
@@ -65,10 +64,10 @@ const BgChanger = () => {
                   : !currentType && pathSegment !== "charts"
                     ? "#CFE6F8"
                     : "",
-    isImagePath, // true if it's an image, false if it's a color
+    isImagePath,
   );
 
-  return <></>; // empty component just to trigger hook
+  return <></>;
 };
 
 export default BgChanger;

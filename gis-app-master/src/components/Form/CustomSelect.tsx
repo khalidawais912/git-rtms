@@ -14,7 +14,7 @@ import { OptionType } from "../types";
 interface Props {
   options: OptionType[];
   id?: string;
-  value?: OptionType | OptionType[] | null; // can be undefined for uncontrolled/react-hook-form
+  value?: OptionType | OptionType[] | null;
   onChangeSingle?: (
     newValue: SingleValue<OptionType>,
     actionMeta: ActionMeta<OptionType>
@@ -68,7 +68,6 @@ const CustomSelect = forwardRef<unknown, Props>(
       setMenuPortalTarget(document.body);
     }, []);
 
-    // Custom Single Select Style
     const customSingleSelectStyles: StylesConfig<
       OptionType,
       false,
@@ -77,7 +76,7 @@ const CustomSelect = forwardRef<unknown, Props>(
       control: (base, state) => ({
         ...base,
         "::-webkit-scrollbar": {
-          width: "8px", // Narrower scrollbar
+          width: "8px",
           height: "8px",
         },
         "::-webkit-scrollbar-track": {
@@ -97,7 +96,7 @@ const CustomSelect = forwardRef<unknown, Props>(
         fontSize: "14px",
         border: "none",
         boxShadow: state.isFocused
-          ? "0 0 0 1.5px #0C8CE9" // focus glow
+          ? "0 0 0 1.5px #0C8CE9"
           : "0 0 0 1.5px #eff0f2",
         transition: "all 0.3s",
       }),
@@ -107,7 +106,7 @@ const CustomSelect = forwardRef<unknown, Props>(
       }),
       indicatorSeparator: (base) => ({
         ...base,
-        display: "none", // remove vertical line if needed
+        display: "none",
       }),
       clearIndicator: (base) => ({
         ...base,
@@ -137,19 +136,18 @@ const CustomSelect = forwardRef<unknown, Props>(
       option: (base, state) => ({
         ...base,
         backgroundColor: state.isSelected
-          ? "#C2E7E4" // selected background color
+          ? "#C2E7E4"
           : state.isFocused
-          ? "#E4EDEC" // hover background color
+          ? "#E4EDEC"
           : "white",
         color: "#333",
         fontSize: "14px",
         padding: "10px",
         borderRadius: 7,
       }),
-      // Styles for the dropdown menu list (this is where scrollbar lives)
       menuList: (base) => ({
         ...base,
-        maxHeight, // show 6 options, then scroll
+        maxHeight,
         "::-webkit-scrollbar": {
           width: "8px",
           height: "8px",
@@ -167,7 +165,6 @@ const CustomSelect = forwardRef<unknown, Props>(
       }),
     };
 
-    // Custom styles for react-select multi selection options
     const customMultiSelectStyles: StylesConfig<
       OptionType,
       true,
@@ -176,7 +173,7 @@ const CustomSelect = forwardRef<unknown, Props>(
       control: (base, state) => ({
         ...base,
         "::-webkit-scrollbar": {
-          width: "8px", // Narrower scrollbar
+          width: "8px",
           height: "8px",
         },
         "::-webkit-scrollbar-track": {
@@ -193,19 +190,19 @@ const CustomSelect = forwardRef<unknown, Props>(
         borderRadius: 7,
         background: "rgba(255, 255, 255, 0.8)",
         border: state.isFocused
-          ? "1px solid #0c8ce9" // border on focus
-          : "1px solid #eff0f2", // default border
+          ? "1px solid #0c8ce9"
+          : "1px solid #eff0f2",
         boxShadow: state.isFocused
-          ? "0 0 0 1px rgba(12, 140, 233, 0.4)" // focus glow
+          ? "0 0 0 1px rgba(12, 140, 233, 0.4)"
           : "none",
         "&:hover": {
-          border: "1px solid #0c8ce9", // hover border color
-          boxShadow: "0 0 0 1px rgba(12, 140, 233, 0.4)", // hover glow
+          border: "1px solid #0c8ce9",
+          boxShadow: "0 0 0 1px rgba(12, 140, 233, 0.4)",
         },
       }),
       singleValue: (base) => ({
         ...base,
-        color: "#1C6BA6", // ✅ selected value text
+        color: "#1C6BA6",
       }),
       dropdownIndicator: (base) => ({
         ...base,
@@ -213,7 +210,7 @@ const CustomSelect = forwardRef<unknown, Props>(
       }),
       indicatorSeparator: (base) => ({
         ...base,
-        display: "none", // remove vertical line if needed
+        display: "none",
       }),
       clearIndicator: (base) => ({
         ...base,
@@ -248,10 +245,9 @@ const CustomSelect = forwardRef<unknown, Props>(
         padding: "10px",
         borderRadius: 7,
       }),
-      // Styles for the dropdown menu list (this is where scrollbar lives)
       menuList: (base) => ({
         ...base,
-        maxHeight, // show 6 options, then scroll
+        maxHeight,
         "::-webkit-scrollbar": {
           width: "8px",
           height: "8px",
@@ -269,7 +265,7 @@ const CustomSelect = forwardRef<unknown, Props>(
       }),
       multiValue: (provided) => ({
         ...provided,
-        backgroundColor: "#B0E0E6", // Light blue for selected values
+        backgroundColor: "#B0E0E6",
       }),
     };
 

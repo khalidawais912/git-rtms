@@ -1,28 +1,16 @@
-/**
- * Spelling and grammar suggestions from LanguageTool (https://languagetool.org).
- * The public server needs no key; set NEXT_PUBLIC_LANGUAGETOOL_URL to use our own server
- * instead, so remarks do not leave the network. The text is sent only when the user presses
- * "Check grammar".
- */
 import axios from "axios";
 
 export const GRAMMAR_URL =
   process.env.NEXT_PUBLIC_LANGUAGETOOL_URL?.trim() || "https://api.languagetool.org/v2/check";
 
-/** One suggestion, with offsets into the plain text that was checked. */
 export interface GrammarSuggestion {
   id: string;
-  /** Start and end in the checked text. */
   from: number;
   to: number;
-  /** The words to change, and what to put instead. */
   original: string;
   replacement: string;
-  /** Other replacements the checker offered, best first. */
   alternatives: string[];
-  /** "Spelling", "Grammar", "Punctuation", "Style". */
   kind: string;
-  /** The checker's explanation. */
   message: string;
 }
 
@@ -42,7 +30,6 @@ const kindOf = (m: LanguageToolMatch) => {
   return "Grammar";
 };
 
-/** LanguageTool matches → suggestions (pure, for tests). Matches with no replacement are left out. */
 export const toSuggestions = (text: string, matches: LanguageToolMatch[]): GrammarSuggestion[] =>
   matches
     .filter((m) => m.replacements.length > 0)
@@ -75,10 +62,6 @@ export const checkGrammar = async (text: string): Promise<GrammarSuggestion[]> =
   }
 };
 
-/**
- * After a suggestion is applied, the ones after it move by the change in length;
- * any that overlapped it are dropped.
- */
 export const shiftAfterApply = (list: GrammarSuggestion[], applied: GrammarSuggestion) => {
   const delta = applied.replacement.length - (applied.to - applied.from);
   return list
@@ -86,10 +69,8 @@ export const shiftAfterApply = (list: GrammarSuggestion[], applied: GrammarSugge
     .map((s) => (s.from >= applied.to ? { ...s, from: s.from + delta, to: s.to + delta } : s));
 };
 
-/** Plain text of a ProseMirror-like document, blocks split by "\n", with a map back to positions. */
 export interface TextMap {
   text: string;
-  /** Each text run: where it starts in `text` and in the document. */
   runs: { start: number; length: number; pos: number }[];
 }
 
@@ -124,7 +105,6 @@ export const textMap = (doc: DocLike): TextMap => {
   return { text, runs };
 };
 
-/** Document position of a text offset; undefined when it falls between blocks. */
 export const posAt = (map: TextMap, offset: number) => {
   const run = map.runs.find((r) => offset >= r.start && offset <= r.start + r.length);
   return run ? run.pos + (offset - run.start) : undefined;

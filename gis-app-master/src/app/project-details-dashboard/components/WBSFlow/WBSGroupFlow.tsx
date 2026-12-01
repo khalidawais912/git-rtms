@@ -10,12 +10,9 @@ interface Props {
 }
 
 const WBSGroupFlow = ({ majorDeliverables }: Props) => {
-  // Generate unique IDs for nodes and edges
   const getNodeId = (prefix: string, id: string | number) => `${prefix}-${id}`;
 
-  // Transform data into nodes
   const nodes = [
-    // Major Deliverable Node
     {
       id: getNodeId("major", majorDeliverables.id),
       type: "default",
@@ -55,7 +52,6 @@ const WBSGroupFlow = ({ majorDeliverables }: Props) => {
       position: { x: 350 + majorDeliverables.group.length * 150, y: 50 },
       style: nodeStyle,
     },
-    // Group Nodes
     ...majorDeliverables.group.map((g, index) => ({
       id: getNodeId("group", g.id),
       type: "default",
@@ -121,7 +117,6 @@ const WBSGroupFlow = ({ majorDeliverables }: Props) => {
       position: { x: 400 + index * 350, y: 200 },
       style: groupNodeStyle,
     })),
-    // Attribute Nodes
     ...majorDeliverables.group.flatMap((g, groupIndex) =>
       g.attributes
         .filter(
@@ -250,27 +245,24 @@ const WBSGroupFlow = ({ majorDeliverables }: Props) => {
           },
           position: {
             x: 400 + groupIndex * 350,
-            y: 400 + attrIndex * 200, // Adjust the vertical spacing
+            y: 400 + attrIndex * 200,
           },
           style: groupNodeStyle,
         }))
     ),
   ];
 
-  // Transform data into edges
   const edges = [
-    // Edges from Major Deliverable to Groups
     ...majorDeliverables.group.map((g) => ({
       id: `edge-major-${g.id}`,
-      sourceHandle: "right", // Connect from right of the major node
-      targetHandle: "right", // Connect to left of the group node
+      sourceHandle: "right",
+      targetHandle: "right",
       source: getNodeId("major", majorDeliverables.id),
       target: getNodeId("group", g.id),
       animated: false,
       style: edgeStyle,
       type: "step",
     })),
-    // Edges from Groups to Attributes
     ...majorDeliverables.group.flatMap((g) =>
       g.attributes
         .filter(
@@ -279,8 +271,8 @@ const WBSGroupFlow = ({ majorDeliverables }: Props) => {
         )
         .map((attribute) => ({
           id: `edge-group-${attribute.attributeId}`,
-          sourceHandle: "right", // Connect from right of the major node
-          targetHandle: "right", // Connect to left of the group node
+          sourceHandle: "right",
+          targetHandle: "right",
           source: getNodeId("group", g.id),
           target: getNodeId("attribute", attribute.attributeId),
           animated: false,
@@ -298,7 +290,6 @@ const WBSGroupFlow = ({ majorDeliverables }: Props) => {
   );
 };
 
-// Styles for nodes and edges
 const nodeStyle = {
   borderRadius: "8px",
   background: "#2B2B38",

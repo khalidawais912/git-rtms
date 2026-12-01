@@ -6,17 +6,13 @@ interface Props {
   icon: IconName;
   value: ReactNode;
   label: string;
-  /** Card colour, e.g. "var(--violet)" */
   color: string;
   className?: string;
-  /** Red count in the corner */
   badge?: number;
   disabled?: boolean;
-  /** Render as a span (inside a link) instead of a button */
   as?: "button" | "span";
 }
 
-/** Small coloured card with icon, number and label (design: .mini) */
 const MiniCard = ({
   icon,
   value,

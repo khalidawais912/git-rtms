@@ -66,7 +66,7 @@ const Home = () => {
       }
     };
 
-    checkAndRedirect(); // ✅ Call it, don’t return it
+    checkAndRedirect();
   });
   useEffect(() => onRouterChange(), [router, onRouterChange]);
 

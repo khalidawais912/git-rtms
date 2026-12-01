@@ -19,7 +19,7 @@ interface Props {
 
 const GroupingForm = ({ id, options, dashboardType }: Props) => {
   const [selectedOptions, setSelectedOptions] = useState<Option[]>([]);
-  const modalId = `groupModal-${id}`; // Unique modal ID
+  const modalId = `groupModal-${id}`;
   const [refresh, setRefresh] = useState(false);
   const [show, setShow] = useState(false);
 
@@ -27,13 +27,12 @@ const GroupingForm = ({ id, options, dashboardType }: Props) => {
     ? EVALUATION_SUPER_GROUP_API
     : SUPER_GROUP_API;
 
-  // Fetch previously selected groups
   const fetchSelectedOptions = async () => {
     try {
       const response = await apiClient.get(
         `${SUPER_GROUP_API_Endpoint}/GetSuperGroupByProjectId?ProjectId=${id}`
       );
-      const data = response.data.data; // Assuming this returns an array of group objects
+      const data = response.data.data;
       if (data?.id) {
         const selectedOptions = {
           id: data.id,
@@ -61,7 +60,6 @@ const GroupingForm = ({ id, options, dashboardType }: Props) => {
   const handleSelectGroup = (
     newValue: SingleValue<{ value: string; label: string }>
   ) => {
-    // Map selected groups to the original format (GroupOption)
     if (newValue) {
       const selectedOptions = {
         id: Number(newValue.value),
@@ -75,7 +73,6 @@ const GroupingForm = ({ id, options, dashboardType }: Props) => {
 
 
 
-  // Handle form submission
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const optionId = selectedOptions
@@ -98,13 +95,11 @@ const GroupingForm = ({ id, options, dashboardType }: Props) => {
     }
   };
 
-  // Prepare options for react-select in {value, label} format
   const availableOptions: OptionType[] = options.map((group) => ({
     value: group.id.toString(),
     label: group.superGroupLabel,
   }));
 
-  // Prepare selected values for react-select in {value, label} format
   const selectedValues: OptionType[] = selectedOptions.map((group) => ({
     value: group.id.toString(),
     label: group.superGroupLabel,
@@ -150,9 +145,9 @@ const GroupingForm = ({ id, options, dashboardType }: Props) => {
                 >
                   <CustomSelect
                     id="groupSelect"
-                    options={availableOptions} // Correctly mapped options
-                    value={selectedValues} // Correctly mapped selected values
-                    onChangeSingle={handleSelectGroup} // Correct handler
+                    options={availableOptions}
+                    value={selectedValues}
+                    onChangeSingle={handleSelectGroup}
                     closeMenuOnSelect={true}
                     placeholder="Choose Super Group"
                   />

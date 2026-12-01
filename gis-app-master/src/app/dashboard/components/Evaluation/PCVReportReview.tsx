@@ -6,7 +6,6 @@ import useUserInfo from "@/hooks/useUserInfo";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-/** Same card as PC-IV Review: the user's PC-Vs, with a badge for the ones waiting for them. */
 const PCVReportReview = () => {
   const [data, setData] = useState<PcivInboxReport[]>();
   const { userId } = useUserInfo();

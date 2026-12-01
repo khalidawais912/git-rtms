@@ -10,8 +10,6 @@ import {
 import { useReportHistoryUsers } from "@/features/users";
 import DownloadWrapper from "../../components/DownloadWrapper";
 
-// The Secretary's view. Submitted and referred-back PC-IVs share a status, so the
-// newest history action (loaded via withLastAction) tells them apart.
 const TABS: PcivTabDefinition[] = [
   {
     id: 1,
@@ -37,7 +35,6 @@ const TABS: PcivTabDefinition[] = [
   },
 ];
 
-// The Secretary's earlier wording for the same server buttons
 const PANEL_LABELS: PcivPanelLabels = {
   buttons: { forward: "Submit to DGM&E", referBack: "Referback" },
   forwardTo: "Mark To",

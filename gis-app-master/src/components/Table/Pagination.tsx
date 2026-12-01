@@ -43,22 +43,18 @@ const Pagination = ({
     setCurrentPage(1);
   };
 
-  // Determine the data to display for the current page
   const indexOfLastRow = currentPage * rows;
   const indexOfFirstRow = indexOfLastRow - rows;
 
-  // for pagination buttons
   const totalPages = Math.ceil(
     (searchTerm || status ? filteredData : data).length / rows,
   );
-  // Handle previous page
   const handlePreviousPage = () => {
     if (currentPage > 1) {
       setCurrentPage(currentPage - 1);
     }
   };
 
-  // Handle next page
   const handleNextPage = () => {
     if (currentPage < totalPages) {
       setCurrentPage(currentPage + 1);
@@ -72,7 +68,7 @@ const Pagination = ({
 
   const renderPageNumbers = () => {
     const pageNumbers = [];
-    const maxPageNumbers = 5; // Maximum visible page numbers
+    const maxPageNumbers = 5;
     const startPage = Math.max(1, currentPage - Math.floor(maxPageNumbers / 2));
     const endPage = Math.min(totalPages, startPage + maxPageNumbers - 1);
 
@@ -85,7 +81,7 @@ const Pagination = ({
             style={{
               width: "27px",
               height: "27px",
-              padding: 0, // remove extra padding from btn-sm
+              padding: 0,
             }}
           >
             <HiOutlineDotsHorizontal />
@@ -107,7 +103,7 @@ const Pagination = ({
             style={{
               width: "27px",
               height: "27px",
-              padding: 0, // remove extra padding from btn-sm
+              padding: 0,
             }}
           >
             {i}
@@ -125,7 +121,7 @@ const Pagination = ({
             style={{
               width: "27px",
               height: "27px",
-              padding: 0, // remove extra padding from btn-sm
+              padding: 0,
             }}
           >
             <HiOutlineDotsHorizontal />
@@ -197,7 +193,7 @@ const Pagination = ({
                 style={{
                   width: "27px",
                   height: "27px",
-                  padding: 0, // remove extra padding from btn-sm
+                  padding: 0,
                 }}
               >
                 <Image
@@ -220,7 +216,7 @@ const Pagination = ({
                 style={{
                   width: "27px",
                   height: "27px",
-                  padding: 0, // remove extra padding from btn-sm
+                  padding: 0,
                 }}
               >
                 <Image
@@ -244,7 +240,7 @@ const Pagination = ({
                 style={{
                   width: "27px",
                   height: "27px",
-                  padding: 0, // remove extra padding from btn-sm
+                  padding: 0,
                 }}
               >
                 <Image
@@ -297,7 +293,6 @@ const Pagination = ({
 
 export default Pagination;
 
-// Custom Single Select Style
 export const paginationSelectStyles: StylesConfig<
   OptionType,
   false,
@@ -306,7 +301,7 @@ export const paginationSelectStyles: StylesConfig<
   control: (base) => ({
     ...base,
     "::-webkit-scrollbar": {
-      width: "8px", // Narrower scrollbar
+      width: "8px",
       height: "8px",
     },
     "::-webkit-scrollbar-track": {
@@ -329,7 +324,7 @@ export const paginationSelectStyles: StylesConfig<
   }),
   singleValue: (base) => ({
     ...base,
-    color: "#545861", // ✅ selected value text
+    color: "#545861",
     fontSize: "16px",
     fontWeight: 600,
     padding: 0,
@@ -347,13 +342,13 @@ export const paginationSelectStyles: StylesConfig<
     width: "21px",
     height: "21px",
     "&:hover": {
-      color: "#fff", // hover border color
+      color: "#fff",
     },
   }),
 
   indicatorSeparator: (base) => ({
     ...base,
-    display: "none", // remove vertical line if needed
+    display: "none",
   }),
   clearIndicator: (base) => ({
     ...base,
@@ -383,16 +378,15 @@ export const paginationSelectStyles: StylesConfig<
   option: (base, state) => ({
     ...base,
     backgroundColor: state.isSelected
-      ? "#C2E7E4" // selected background color
+      ? "#C2E7E4"
       : state.isFocused
-        ? "#E4EDEC" // hover background color
+        ? "#E4EDEC"
         : "white",
     color: "#333",
     fontSize: "14px",
     padding: "10px",
     borderRadius: 7,
   }),
-  // Styles for the dropdown menu list (this is where scrollbar lives)
   menuList: (base) => ({
     ...base,
     "::-webkit-scrollbar": {

@@ -46,15 +46,10 @@ interface Props {
 const ALL = 0;
 const ISSUED_TAB = -98;
 
-/** The same report on the list and in the drawer (Issued rows all have id 0). */
 const reportKey = (d: SubmittedReport) => `${d.visitId}-${d.projectId}-${d.reportType}`;
 
 const plural = (n: number) => `${n} ${n === 1 ? "report" : "reports"}`;
 
-/**
- * List of Reports (Report review on the dashboard), RTMES design: the old tabs with their counts,
- * one card per report and a Comment / View History button that opens the drawer on the right.
- */
 const List = ({
   dashbaordType,
   users,
@@ -77,11 +72,8 @@ const List = ({
   const [searchTerm, setSearchTerm] = useState("");
   const [filteredData, setFilteredData] = useState<SubmittedReport[] | undefined>();
 
-  /** The report open in the drawer. */
   const [open, setOpen] = useState<{ report: SubmittedReport; mode: ReportDrawerMode }>();
-  /** Open the first report waiting for this user's comment (on load, on a tab and after a comment). */
   const [openNext, setOpenNext] = useState(true);
-  /** Reports commented on here; skipped until the list has reloaded without them. */
   const done = useRef(new Set<string>());
 
   useEffect(() => {
@@ -185,7 +177,6 @@ const List = ({
   useEffect(() => {
     if (!tabs) return;
 
-    // A tab the user chose stays chosen
     if (hasManuallySelectedTab.current) {
       if (selectedTab === ALL) setFilteredData(data);
       else if (selectedTab !== ISSUED_TAB) {
@@ -195,7 +186,6 @@ const List = ({
       return;
     }
 
-    // Otherwise the first tab of this role with reports waiting
     const tabWithRecord = tabs.find(
       (tab) => tab.role === role && tab.count > 0 && [1, 8, 9, 2, 7, 11, 5].includes(tab.id),
     );
@@ -237,14 +227,12 @@ const List = ({
     });
   }, [inTab, searchTerm]);
 
-  /** "Comment" for a report waiting for this user in a step tab; "View History" otherwise. */
   const modeOf = useCallback(
     (d: SubmittedReport): ReportDrawerMode =>
       selectedTab !== ALL && !isIssuedTab && d.submittedTo === userId ? "act" : "history",
     [selectedTab, isIssuedTab, userId],
   );
 
-  // The first report waiting for this user's comment opens by itself
   useEffect(() => {
     if (!openNext || open || !userId || !filteredData || selectedTab === ALL || isIssuedTab || isLoading) return;
     setOpenNext(false);

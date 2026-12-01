@@ -14,22 +14,12 @@ import styles from "./Pcv.module.css";
 
 interface Props {
   pcvId: number;
-  /** GET .../buttons, loaded by the page so the form knows `canEdit` too. */
   view: PcvButtonsResponse;
-  /** Unsaved edits on the form: submitting would send the old text. */
   hasUnsavedChanges: boolean;
-  /** Reload the PC-V and its buttons (after an action, or when the step changed under us). */
   onDone: () => void;
   onSessionExpired: () => void;
 }
 
-/**
- * Workflow buttons for one PC-V. The server decides which buttons this user has;
- * this panel only renders them, as on PC-IV:
- * Department `submit` → Secretary `forward` / `referBack` → DG `forward` / `referBack`
- * → Director → Deputy Director → Assistant Director `complete` / `cancel` / `referBack`.
- * Submit and forward go to a person from GET .../forward-to; refer back and cancel need remarks.
- */
 const PcvWorkflowPanel = ({ pcvId, view, hasUnsavedChanges, onDone, onSessionExpired }: Props) => {
   const needsPerson = view.buttons.some((b) => PCV_NEEDS_PERSON.has(b));
   const [targets, setTargets] = useState<PcvPerson[]>();
@@ -88,7 +78,6 @@ const PcvWorkflowPanel = ({ pcvId, view, hasUnsavedChanges, onDone, onSessionExp
         return;
       }
       toast.error(err instanceof PcvApiError ? err.message : "Something went wrong.");
-      // 403 / 409: someone else acted or the step changed; show the current state
       if (err instanceof PcvApiError && (err.code === 403 || err.code === 409)) onDone();
     } finally {
       setBusy(null);
@@ -114,7 +103,6 @@ const PcvWorkflowPanel = ({ pcvId, view, hasUnsavedChanges, onDone, onSessionExp
   }
 
   const has = (b: PcvButton) => view.buttons.includes(b);
-  // Refer back is a checkbox, as on PC-IV: when on, it is the only button.
   const shown: PcvButton[] = isReferBack ? ["referBack"] : view.buttons.filter((b) => b !== "referBack");
   const personButton = shown.some((b) => PCV_NEEDS_PERSON.has(b));
 

@@ -79,41 +79,35 @@ const List = () => {
   const handleClose = () => setShow(false);
   const handleShow = () => setShow(true);
 
-  // State for search input
   const [searchTerm, setSearchTerm] = useState("");
 
-  // State for filtered data
   const [filteredTabs, setFilteredTabs] = useState<ReportTab[]>([]);
 
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
 
     const filtered = [...(tabs || [])].reverse().filter((item) =>
       [item.reportName]
-        .filter((field) => field) // Remove undefined fields
+        .filter((field) => field)
         .map((field) => field.toLowerCase())
         .some((field) => field.includes(e.target.value.toLowerCase())),
     );
     setFilteredTabs(filtered);
   };
 
-  // Update searchTerm and clear search if empty
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchTerm(e.target.value);
     handleSearch(e);
   };
 
   const exportToExcel = (data: ReportRun[], label: string | undefined) => {
-    // Prepare data for export
     if (!data || data.length === 0) {
       console.warn("No data provided for Excel export.");
-      // Optionally, show a user-friendly message instead of a console warn
-      toast.info("There is no data to export!"); // Or use a custom modal
+      toast.info("There is no data to export!");
       return;
     }
 
-    // 1. Collect all unique keys from all data items, preserving their first encountered order.
     const uniqueKeysInOrder: string[] = [];
-    const seenKeys = new Set<string>(); // To track which keys have already been added
+    const seenKeys = new Set<string>();
 
     data.forEach((item) => {
       for (const key in item) {
@@ -127,19 +121,14 @@ const List = () => {
       }
     });
 
-    // 2. Prepend "Sr. No." as the first header
     const headers: string[] = ["Sr. No.", ...uniqueKeysInOrder];
 
-    // 3. Prepare data for Excel dynamically based on collected headers
     const dataForExcel = data.map((item, index) => {
       const row: { [key: string]: string | number | null } = {};
 
       row["Sr. No."] = index + 1;
 
-      // Add values for all other dynamic headers
       headers.slice(1).forEach((header) => {
-        // Iterate over dynamic headers only (excluding "Sr. No.")
-        // Use null for undefined values to ensure Excel treats them as empty cells
         row[header] = item[header] !== undefined ? item[header] : null;
       });
 
@@ -147,15 +136,12 @@ const List = () => {
     });
 
 
-    // Create a worksheet from the data
     const worksheet = XLSX.utils.json_to_sheet(dataForExcel);
 
-    // Create a workbook
     const workbook = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(workbook, worksheet, "Visit Plans"); // Changed sheet name
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Visit Plans");
 
-    // Write the workbook to a file
-    XLSX.writeFile(workbook, `${label}.xlsx`); // Changed filename
+    XLSX.writeFile(workbook, `${label}.xlsx`);
   };
 
   const handleDelete = async (id: number) => {
@@ -338,7 +324,7 @@ const List = () => {
                             <Button
                               onClick={() => {
                                 handleDelete(tab.reportId);
-                                close(); // ✅ closes modal after delete
+                                close();
                               }}
                               className="btn shadow border-0 text-white px-4 fs-5"
                               style={{

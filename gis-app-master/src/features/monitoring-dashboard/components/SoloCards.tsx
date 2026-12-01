@@ -9,14 +9,12 @@ import ProjectsModal from "./ProjectsModal";
 interface Props {
   projects: ProjectsListState;
   role: string;
-  /** Department 0/1 (P&D) sees Department summary; other departments see PC-IV and DGME reports */
   isPnd: boolean;
   pcivReview?: ReviewCount;
 }
 
 const ROSE = "var(--cat-rose)";
 
-/** Independent cards beside the report workflow */
 const SoloCards = ({ projects, role, isPnd, pcivReview }: Props) => (
   <div className={styles.soloCol}>
     {isPnd && (
