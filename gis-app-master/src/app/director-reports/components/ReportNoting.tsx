@@ -315,7 +315,7 @@ const ReportNoting = ({
           ) : error ? (
             <AlertMessage variant="danger">{error}, Please Try Again!</AlertMessage>
           ) : descendingOrderReportsHistory && ascendingOrderReportsHistory ? (
-            <div className="row d-flex m-0">
+            <div className="row g-0 d-flex m-0">
               {viewPdf && (
                 <div className="col-lg-6 col-md-12 col-sm-12 mb-3">
                   <PdfIframe
