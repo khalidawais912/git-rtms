@@ -800,13 +800,10 @@
   top: 0;
   left: 0;
   bottom: 0;
-  right: calc(var(--ta-w) + clamp(40px, 6vw, 140px));
+  right: var(--ta-w);
   display: flex;
-  gap: 18px;
-}
-
-.drawerRoot[data-doc="open"] .panels {
-  right: calc(var(--ta-w) + 28px);
+  gap: 0;
+  box-shadow: 14px 0 36px rgba(10, 25, 45, 0.2);
 }
 
 .pdfPanel,
@@ -816,13 +813,12 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border-radius: 0 16px 16px 0;
+  border-radius: 0;
   background: var(--line-2);
-  box-shadow: 14px 0 36px rgba(10, 25, 45, 0.2);
 }
 
-.docPanel {
-  border-radius: 16px;
+.pdfPanel + .docPanel {
+  border-left: 1px solid var(--line);
 }
 
 .pdfHead {
@@ -999,7 +995,12 @@
   .docPanel {
     position: absolute;
     inset: 0;
+    z-index: 2;
     border-radius: 0;
+  }
+
+  .pdfPanel + .docPanel {
+    border-left: 0;
   }
 }
 

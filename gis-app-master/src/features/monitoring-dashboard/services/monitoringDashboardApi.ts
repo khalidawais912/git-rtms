@@ -70,12 +70,12 @@ export const fetchSubmittedReports = async (userId: number) => {
   const { data } = await apiClient.get(
     `${REPORTS_HISTORY_API}/GetSubmittedReports?submittedTo=${userId}`,
   );
-  return data.data.reports as SubmittedReport[];
+  return (data?.data?.reports ?? []) as SubmittedReport[];
 };
 
 export const fetchPcivSubmittedReports = async (userId: number) => {
   const { data } = await apiClient.get(`${PC_IV_WORKFLOW_API}/submitted-reports`, {
     params: { userId },
   });
-  return data.data.reports as SubmittedReport[];
+  return (data?.data?.reports ?? []) as SubmittedReport[];
 };
