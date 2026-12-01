@@ -6,6 +6,7 @@ import { Officer, ReportHistoryUser } from "@/features/users";
 import { useEffectEvent } from "@/hooks/useEffectEvent";
 import apiClient, { AxiosError } from "@/services/client";
 import {
+  DRONE_VIDEOS_API,
   MONITORING_PROJECTS_API,
   PROJECT_API,
   REPORTS_HISTORY_API,
@@ -38,9 +39,12 @@ import ReactMarkdown from "react-markdown";
 import { z } from "zod";
 import styles from "@/features/proformas/components/Proformas.module.css";
 import {
+  droneVideoFiles,
   fileKind,
+  isMonitoringReport,
   issuedFiles,
   issuedFromApi,
+  MONITORING_DRONE_CATEGORY,
   nextStatus,
   officerName,
   ProjectGroup,
@@ -143,9 +147,22 @@ const Section = ({
 };
 
 const FileView = ({ file }: { file: ReportFile }) => {
-  const url = fileUrl(file, backendFileUrl);
   const kind = fileKind(file.path);
+  const [streamUrl, setStreamUrl] = useState<string>();
   const [failed, setFailed] = useState(false);
+  const url = streamUrl ?? fileUrl(file, backendFileUrl);
+
+  useEffect(() => () => {
+    if (streamUrl) URL.revokeObjectURL(streamUrl);
+  }, [streamUrl]);
+
+  const onVideoError = () => {
+    if (!file.stream || streamUrl) return setFailed(true);
+    apiClient
+      .get<Blob>(file.stream, { responseType: "blob", skipAppLoader: true })
+      .then((res) => setStreamUrl(URL.createObjectURL(res.data)))
+      .catch(() => setFailed(true));
+  };
   if (kind === "pdf")
     return (
       <iframe
@@ -162,11 +179,11 @@ const FileView = ({ file }: { file: ReportFile }) => {
         <img src={url} alt={file.name} onError={() => setFailed(true)} />
       ) : kind === "video" && !failed ? (
         <video
-          key={file.id}
+          key={url}
           src={url}
           controls
           autoPlay
-          onError={() => setFailed(true)}
+          onError={onVideoError}
         />
       ) : (
         <div className={rr.other}>
@@ -265,18 +282,32 @@ const ReportDrawer = ({
       .then((files) => {
         if (live) setDocuments(files);
       });
-    apiClient
-      .get(`${PROJECT_API}/${report.projectId}`, {
-        params: { visitId: report.visitId },
-        skipAppLoader: true,
-      })
-      .then((res) => (res.data?.data?.groups ?? []) as ProjectGroup[])
-      .catch(() => [] as ProjectGroup[])
-      .then((groups) => {
-        if (!live) return;
-        const found = videoFiles(groups);
-        setVideos(found.length ? found : SAMPLE_VIDEOS);
-      });
+    const projectVideos = () =>
+      apiClient
+        .get(`${PROJECT_API}/${report.projectId}`, {
+          params: { visitId: report.visitId },
+          skipAppLoader: true,
+        })
+        .then((res) => (res.data?.data?.groups ?? []) as ProjectGroup[])
+        .catch(() => [] as ProjectGroup[])
+        .then((groups) => {
+          const found = videoFiles(groups);
+          return found.length ? found : SAMPLE_VIDEOS;
+        });
+    (isMonitoringReport(report.reportType)
+      ? apiClient
+          .get(DRONE_VIDEOS_API, {
+            params: { visitId: report.visitId, category: MONITORING_DRONE_CATEGORY },
+            skipAppLoader: true,
+          })
+          .then((res) => droneVideoFiles(res.data))
+          .catch((err: AxiosError) =>
+            err.response?.status === 403 ? ([] as ReportFile[]) : projectVideos(),
+          )
+      : projectVideos()
+    ).then((files) => {
+      if (live) setVideos(files);
+    });
     apiClient
       .get(`${MONITORING_PROJECTS_API}/${report.projectId}/issued-reports`, {
         skipAppLoader: true,
@@ -299,7 +330,7 @@ const ReportDrawer = ({
     return () => {
       live = false;
     };
-  }, [report.projectId, report.visitId, report.reportPath]);
+  }, [report.projectId, report.visitId, report.reportPath, report.reportType]);
 
   const onHistoryOrChoice = useEffectEvent(() => {
     if (!last) return;

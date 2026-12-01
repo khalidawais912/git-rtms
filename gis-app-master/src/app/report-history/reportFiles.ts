@@ -1,4 +1,5 @@
 import { APPROVED, REFERBACK, SUBMITTED } from "@/constants/statuses";
+import { DRONE_VIDEOS_API } from "@/services/endpoints";
 
 export interface ReportFile {
   id: string;
@@ -6,6 +7,7 @@ export interface ReportFile {
   path: string;
   note?: string;
   local?: boolean;
+  stream?: string;
 }
 
 export const fileUrl = (file: ReportFile, backendUrl: (path: string) => string) =>
@@ -188,7 +190,48 @@ export const visitDocuments = (body: unknown, visitId: number): ReportFile[] => 
     }));
 };
 
-const RANK = /^(assistant|deputy|additional|director|general|secretary|chief|managing|provincial|project)$/i;
+export const MONITORING_DRONE_CATEGORY = "m";
+
+export const isMonitoringReport = (reportType: number) => reportType === 1;
+
+interface DroneVideo {
+  id?: number;
+  url?: string | null;
+  filePath?: string | null;
+  originalFileName?: string | null;
+  fileSizeBytes?: number | null;
+  uploadedAt?: string | null;
+  uploadedByName?: string | null;
+}
+
+const fileSize = (bytes?: number | null) => {
+  if (!bytes || bytes <= 0) return "";
+  const mb = bytes / (1024 * 1024);
+  return mb >= 1 ? `${mb.toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
+};
+
+export const droneVideoFiles = (body: unknown): ReportFile[] => {
+  const data = (body as { data?: unknown } | null)?.data;
+  if (!Array.isArray(data)) return [];
+  return (data as DroneVideo[]).flatMap((v, i) => {
+    const path = (v.url || v.filePath)?.trim();
+    if (!path) return [];
+    return [
+      {
+        id: `drone-${v.id ?? i}`,
+        name: v.originalFileName?.trim() || fileName(path),
+        path,
+        note:
+          [v.uploadedAt && `Uploaded ${dateTime(v.uploadedAt)}`, v.uploadedByName?.trim(), fileSize(v.fileSizeBytes)]
+            .filter(Boolean)
+            .join(" · ") || fileName(path),
+        stream: v.id != null ? `${DRONE_VIDEOS_API}/${v.id}/content?category=${MONITORING_DRONE_CATEGORY}` : undefined,
+      },
+    ];
+  });
+};
+
+const RANK =/^(assistant|deputy|additional|director|general|secretary|chief|managing|provincial|project)$/i;
 
 export const shortDesignation = (designation?: string | null) => {
   const text = designation?.replace(/\(.*?\)/g, "").trim() ?? "";

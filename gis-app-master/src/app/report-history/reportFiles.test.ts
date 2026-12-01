@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { APPROVED, REFERBACK, SUBMITTED } from "@/constants/statuses";
-import { annexFiles, fileKind, issuedFiles, issuedFromApi, issuedName, nextStatus, officerName, shortDesignation, videoFiles, visitDocuments } from "./reportFiles";
+import { annexFiles, droneVideoFiles, fileKind, isMonitoringReport, issuedFiles, issuedFromApi, issuedName, nextStatus, officerName, shortDesignation, videoFiles, visitDocuments } from "./reportFiles";
 
 const groups = [
   { name: "Main", attributes: [{ label: "Photo", values: [{ id: 1, value: "x", verificatioContentPath: "/upload/a.jpg" }] }] },
@@ -147,5 +147,47 @@ describe("shortDesignation", () => {
     expect(officerName({ fullName: "Hassan Shafiq", designation: "Assistant Director (Environment)" })).toBe("Hassan Shafiq");
     expect(officerName({ fullName: "Director Evaluation", designation: "Director Evaluation (BS-19)" })).toBe("Director Evaluation");
     expect(officerName(undefined)).toBe("");
+  });
+});
+
+describe("droneVideoFiles", () => {
+  it("lists the uploaded drone videos with who uploaded them, and a stream path for the player", () => {
+    const body = {
+      data: [
+        {
+          id: 1,
+          url: "/upload/p/DroneVideos/a.mp4",
+          filePath: "/upload/p/DroneVideos/a.mp4",
+          originalFileName: "drone.mp4",
+          fileSizeBytes: 5 * 1024 * 1024,
+          uploadedAt: "2026-12-01T10:05:00",
+          uploadedByName: "Rana Umar Shafiq",
+        },
+        { id: 2, url: null, filePath: "/upload/p/DroneVideos/b.mov", fileSizeBytes: 2048 },
+        { id: 3, url: "", filePath: "" },
+      ],
+    };
+    const files = droneVideoFiles(body);
+    expect(files).toHaveLength(2);
+    expect(files[0]).toMatchObject({
+      id: "drone-1",
+      name: "drone.mp4",
+      path: "/upload/p/DroneVideos/a.mp4",
+      stream: "/api/drone-videos/1/content?category=m",
+    });
+    expect(files[0].note).toContain("Rana Umar Shafiq");
+    expect(files[0].note).toContain("5.0 MB");
+    expect(files[1]).toMatchObject({ name: "b.mov", path: "/upload/p/DroneVideos/b.mov", note: "2 KB" });
+    expect(fileKind(files[1].path)).toBe("video");
+  });
+
+  it("gives [] when the server sends no list", () => {
+    expect(droneVideoFiles({ data: null })).toEqual([]);
+    expect(droneVideoFiles(null)).toEqual([]);
+  });
+
+  it("asks for drone videos only on monitoring reports", () => {
+    expect(isMonitoringReport(1)).toBe(true);
+    expect(isMonitoringReport(2)).toBe(false);
   });
 });
