@@ -13,6 +13,7 @@
   /* Data colours: fixed meaning across the system */
   --good: #1a8150; --good-bg: #e2f3e9;
   --average: #c47f0a; --average-bg: #fcf1da;
+  --marginal: #d9690d; --marginal-bg: #fdeadb;
   --critical: #bf3530; --critical-bg: #fbe5e3;
   --info: #23609f; --info-bg: #e4edf8;
   --teal: #2c7c95; --teal-bg: #e3f0f4;
@@ -84,7 +85,8 @@
 .afClear { border: 0; background: transparent; color: var(--critical); font-weight: 700; font-size: 14px; padding: 6px 8px; border-radius: 8px; }
 
 /* ───────── Stat tiles ───────── */
-.tiles { --foot: 66px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+/* Seven tiles: the two with a split footer get a little more room */
+.tiles { --foot: 66px; display: grid; grid-template-columns: repeat(2, minmax(0, 1.25fr)) repeat(5, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
 /* Each tile sits in the modal's wrapper div; let it fill the grid cell */
 .tiles > * { display: flex; min-width: 0; }
 .tile {

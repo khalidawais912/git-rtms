@@ -32,8 +32,71 @@ interface Part {
   value?: number;
 }
 
+interface SplitProps {
+  tile: Tile;
+  parts: Part[];
+  /** Tile class besides .tile: the programme tile's own colours */
+  className?: string;
+  projects: ProjectsListState;
+  role: string;
+}
+
+/** A tile whose foot is split in two counts, each opening its own projects */
+const SplitTile = ({ tile, parts, className = "", projects, role }: SplitProps) => (
+  <div
+    className={`${styles.tile} ${className} ${styles.heroSplit}`}
+    style={tile.color ? ({ "--tc": tile.color } as CSSProperties) : undefined}
+  >
+    <ProjectsModal
+      config={tile.config}
+      projects={projects}
+      role={role}
+      allowOpen={tile.value !== 0}
+      buttonColumn={styles.heroMainCell}
+      trigger={
+        <button type="button" className={`${styles.click} ${styles.heroMain}`} aria-disabled={tile.value === 0 || undefined}>
+          <span className={styles.ti}>
+            <Icon name={tile.icon} />
+          </span>
+          <span className={`${styles.tv} ${styles.num}`}>{fmt(tile.value)}</span>
+          <span className={styles.tl}>{tile.title}</span>
+          {tile.note && <span className={styles.ts}>{tile.note}</span>}
+          <Icon name="arrow" className={styles.tgo} />
+        </button>
+      }
+    />
+    <div className={styles.heroFoot}>
+      {parts.map((p) => (
+        <ProjectsModal
+          key={p.config.modalId}
+          config={p.config}
+          projects={projects}
+          role={role}
+          allowOpen={!!p.value}
+          buttonColumn={styles.heroPartCell}
+          trigger={
+            <button
+              type="button"
+              className={`${styles.click} ${styles.heroPart}`}
+              title={p.title}
+              aria-disabled={!p.value || undefined}
+            >
+              <small>{p.label}</small>
+              <b className={styles.num}>{p.value === undefined ? "–" : fmt(p.value)}</b>
+              <span className={styles.heroChev}>
+                <Icon name="chevR" />
+              </span>
+            </button>
+          }
+        />
+      ))}
+    </div>
+  </div>
+);
+
 /**
- * Six key figures; each opens the projects behind it. The first (programme) tile also splits its
+ * Seven key figures; each opens the projects behind it. The four report tiles follow the MRI bands
+ * of 2026-11-30: Good > 75, Average > 50 to 75, Marginal > 25 to 50, Critical ≤ 25. The first (programme) tile also splits its
  * projects into "Cost ≥ 800M" and, of those, "+ Util. ≥ 20%".
  */
 const StatTiles = ({ data, program, projects, role }: Props) => {
@@ -77,15 +140,38 @@ const StatTiles = ({ data, program, projects, role }: Props) => {
     },
   ];
 
-  const tiles: Tile[] = [
+  const monitored: Tile = {
+    config: { modalId: "noOfProjects", status: "NoOfProject", label: "Projects", columns: "noOfProjects" },
+    value: data?.noofProject ?? 0,
+    title: "Projects monitored",
+    note: "",
+    icon: "folder",
+    color: "var(--info)",
+  };
+
+  // MainDashboard umbralla / single, with the lists the Project status panel already opens
+  const monitoredParts: Part[] = [
     {
-      config: { modalId: "noOfProjects", status: "NoOfProject", label: "Projects", columns: "noOfProjects" },
-      value: data?.noofProject ?? 0,
-      title: "Projects monitored",
-      note: "Being inspected now",
-      icon: "folder",
-      color: "var(--info)",
+      config: {
+        modalId: "MonitoredMultiple",
+        status: "umbralla",
+        label: "Punjab / Multiple District Projects",
+        columns: "cmAdp",
+        allowLink: false,
+      },
+      label: "Punjab / Multiple District",
+      title: "Projects spread over Punjab or more than one district (umbrella)",
+      value: data?.umbralla,
     },
+    {
+      config: { modalId: "MonitoredSingle", status: "single", label: "Single Site Projects", columns: "cmAdp", allowLink: false },
+      label: "Single site",
+      title: "Projects at one site",
+      value: data?.single,
+    },
+  ];
+
+  const tiles: Tile[] = [
     {
       config: { modalId: "noOfVisits", status: "BeingMonitored", label: "Visits", columns: "reports" },
       value: data?.monitoredProjects ?? 0,
@@ -98,7 +184,7 @@ const StatTiles = ({ data, program, projects, role }: Props) => {
       config: { modalId: "Good", status: "OnTrack", label: "Good Projects", columns: "reports" },
       value: data?.defineLimitProjects ?? 0,
       title: "Good reports",
-      note: "Work on track",
+      note: "Above 75 points",
       icon: "check",
       color: "var(--good)",
     },
@@ -106,15 +192,23 @@ const StatTiles = ({ data, program, projects, role }: Props) => {
       config: { modalId: "Average", status: "OffTrack", label: "Average Projects", columns: "reports" },
       value: data?.needConsidrationProjects ?? 0,
       title: "Average reports",
-      note: "Minor issues found",
+      note: "Above 50 – 75 points",
       icon: "clock",
       color: "var(--average)",
+    },
+    {
+      config: { modalId: "Marginal", status: "Marginal", label: "Marginal Projects", columns: "reports" },
+      value: data?.marginalProjects ?? 0,
+      title: "Marginal reports",
+      note: "Above 25 – 50 points",
+      icon: "alert",
+      color: "var(--marginal)",
     },
     {
       config: { modalId: "Critical", status: "Critical", label: "Critical Projects", columns: "reports" },
       value: data?.criticalProjects ?? 0,
       title: "Critical reports",
-      note: "Urgent action needed",
+      note: "25 points or less",
       icon: "ban",
       color: "var(--critical)",
     },
@@ -122,56 +216,8 @@ const StatTiles = ({ data, program, projects, role }: Props) => {
 
   return (
     <section className={styles.tiles} aria-label="Key figures">
-      <div className={`${styles.tile} ${styles.hero} ${styles.heroSplit}`}>
-        <ProjectsModal
-          config={hero.config}
-          projects={projects}
-          role={role}
-          allowOpen={hero.value !== 0}
-          buttonColumn={styles.heroMainCell}
-          trigger={
-            <button
-              type="button"
-              className={`${styles.click} ${styles.heroMain}`}
-              aria-disabled={hero.value === 0 || undefined}
-            >
-              <span className={styles.ti}>
-                <Icon name={hero.icon} />
-              </span>
-              <span className={`${styles.tv} ${styles.num}`}>{fmt(hero.value)}</span>
-              <span className={styles.tl}>{hero.title}</span>
-              <span className={styles.ts}>{hero.note}</span>
-              <Icon name="arrow" className={styles.tgo} />
-            </button>
-          }
-        />
-        <div className={styles.heroFoot}>
-          {parts.map((p) => (
-            <ProjectsModal
-              key={p.config.modalId}
-              config={p.config}
-              projects={projects}
-              role={role}
-              allowOpen={!!p.value}
-              buttonColumn={styles.heroPartCell}
-              trigger={
-                <button
-                  type="button"
-                  className={`${styles.click} ${styles.heroPart}`}
-                  title={p.title}
-                  aria-disabled={!p.value || undefined}
-                >
-                  <small>{p.label}</small>
-                  <b className={styles.num}>{p.value === undefined ? "–" : fmt(p.value)}</b>
-                  <span className={styles.heroChev}>
-                    <Icon name="chevR" />
-                  </span>
-                </button>
-              }
-            />
-          ))}
-        </div>
-      </div>
+      <SplitTile tile={hero} parts={parts} className={styles.hero} projects={projects} role={role} />
+      <SplitTile tile={monitored} parts={monitoredParts} projects={projects} role={role} />
 
       {tiles.map((t) => (
         <ProjectsModal
