@@ -17,8 +17,8 @@ export const PCIV_STATUS_NAME: Record<number, string> = {
   3: "Referred Back",
   4: "Approved by Secretary",
   5: "Approved by DG DGME",
-  6: "Completed",
-  7: "Marked to Evaluation",
+  6: "Marked for Evaluation",
+  7: "Marked for Evaluation",
   8: "Cancelled",
 };
 

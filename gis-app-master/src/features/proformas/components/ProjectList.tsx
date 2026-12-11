@@ -1,10 +1,10 @@
 "use client";
-import type { ProjectsList } from "@/app/dashboard/components/Evaluation/types";
 import Loader from "@/components/Loader/Loader";
 import { getPcvList, getPcvOverview } from "@/features/pcv";
 import apiClient, { AxiosError } from "@/services/client";
-import { EVALUATION_MAIN_DASHBOARD_API, GENERATE_REPORT_API } from "@/services/endpoints";
+import { GENERATE_REPORT_API } from "@/services/endpoints";
 import { backendFileUrl } from "@/utils";
+import { getSession } from "@/utils/session";
 import { exportDataToExcelDynamicColumn } from "@/utils/exportToExcel";
 import {
   ArrowLeft,
@@ -30,6 +30,7 @@ import { useRouter } from "next/navigation";
 import { ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "react-toastify";
 import { PROFORMA_TYPES, ProformaType, proformaErrorText } from "../adapters";
+import { getEvaluationList, getSecretaryList, isSecretaryRole } from "../pc4Lists";
 import {
   Column,
   ColumnKey,
@@ -44,6 +45,8 @@ import {
   ProjectRow,
   ProjectView,
   RowFilters,
+  SECRETARY_TOTAL_FILTER,
+  secretaryRow,
   sortRows,
   totalCost,
 } from "../projectRows";
@@ -64,11 +67,11 @@ const VIEW_ICON: Record<ProjectView, ReactNode> = {
 };
 
 const loadPc4 = async (view?: ProjectView) => {
-  const filter = view ? PROJECT_VIEWS[view].pc4Filter : "all";
-  const { data } = await apiClient.get<{ data: ProjectsList[] | null }>(
-    `${EVALUATION_MAIN_DASHBOARD_API}/GetProjectsListByStatus?filter=${filter}`,
-  );
-  return (data.data ?? []).map(pc4Row);
+  if (isSecretaryRole(getSession("role"))) {
+    const filter = view ? PROJECT_VIEWS[view].secretaryFilter : SECRETARY_TOTAL_FILTER;
+    return (await getSecretaryList(filter)).map(secretaryRow);
+  }
+  return (await getEvaluationList(view ? PROJECT_VIEWS[view].pc4Filter : "all")).map(pc4Row);
 };
 
 const loadPc5 = async (view?: ProjectView) => {
@@ -173,7 +176,8 @@ const ProjectList = ({ initialType, view }: Props) => {
 
   useEffect(() => {
     const evaluation = view && PROJECT_VIEWS[view].evaluation ? "&dashboardType=EVALUATION" : "";
-    router.replace(`/proformas/all?type=${type}${view ? `&view=${view}` : ""}${evaluation}`, { scroll: false });
+    const url = `/proformas/all?type=${type}${view ? `&view=${view}` : ""}${evaluation}`;
+    if (`${window.location.pathname}${window.location.search}` !== url) router.replace(url, { scroll: false });
   }, [type, view, router]);
 
   useEffect(() => {

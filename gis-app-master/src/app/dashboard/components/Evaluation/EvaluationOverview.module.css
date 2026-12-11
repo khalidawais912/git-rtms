@@ -5,6 +5,16 @@
   margin-bottom: 16px;
 }
 
+.against {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.one {
+  display: grid;
+}
+
 .four {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

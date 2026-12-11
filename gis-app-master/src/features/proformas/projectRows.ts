@@ -1,6 +1,8 @@
 import type { ProjectsList } from "@/app/dashboard/components/Evaluation/types";
 import { PCV_MAX_SUBMISSIONS, PCV_STATUS, PCV_STATUS_NAME, PcvListItem, PcvOverviewItem, pcvNameOf } from "@/features/pcv";
+import { PCIV_STATUS_NAME } from "@/features/pciv/constants";
 import { ProformaType } from "./adapters";
+import type { EvaluationListFilter, PcivSecretaryListItem, SecretaryListFilter } from "./pc4Lists";
 import { formatDate } from "./utils";
 
 export interface ProjectRow {
@@ -80,36 +82,93 @@ export const pc4Row = (p: ProjectsList): ProjectRow => ({
   year: "",
   fy: "",
   due: "",
-  status: text(p.status),
+  status: text(p.workflowStatusName) || text(p.status),
   pc4PdfId: p.pcIvmainId || undefined,
+});
+
+export const secretaryRow = (p: PcivSecretaryListItem): ProjectRow => ({
+  id: p.pcivId,
+  name: text(p.projectName),
+  nameNote: p.submissionDate ? `Submitted ${formatDate(p.submissionDate)}` : "",
+  gs: text(p.gsNo),
+  sector: "",
+  cost: undefined,
+  sponsor: text(p.sponsoringAgencyName),
+  exec: text(p.executingAgencyName),
+  city: "",
+  division: "",
+  district: text(p.districtName),
+  sne: p.isSne,
+  year: "",
+  fy: "",
+  due: "",
+  status: text(p.statusName) || PCIV_STATUS_NAME[p.status] || "",
+  pc4PdfId: p.pcivId,
 });
 
 export type ProjectView = "submittedToDgme" | "takeUp" | "submittedByDept" | "inProgress" | "assigned" | "referBack";
 
 export interface ProjectViewInfo {
   title: string;
-  pc4Filter: string;
+  pc4Filter: EvaluationListFilter;
+  secretaryFilter: SecretaryListFilter;
   pc5Statuses: number[];
   back: string;
   evaluation?: boolean;
 }
 
+export const SECRETARY_TOTAL_FILTER: SecretaryListFilter = "submitted";
+
 const SECRETARY = "/dashboard";
 const EVALUATION = "/dashboard?dashboardType=EVALUATION";
 
 export const PROJECT_VIEWS: Record<ProjectView, ProjectViewInfo> = {
-  submittedToDgme: { title: "Submitted To DGM&E", pc4Filter: "inprogress", pc5Statuses: [PCV_STATUS.APPROVED_BY_SECRETARY], back: SECRETARY },
-  takeUp: { title: "Take-up for Evaluation", pc4Filter: "inprogress", pc5Statuses: [PCV_STATUS.MARKED_TO_EVALUATION], back: SECRETARY },
-  submittedByDept: { title: "Submitted by Department", pc4Filter: "all", pc5Statuses: [PCV_STATUS.SUBMITTED], back: EVALUATION, evaluation: true },
+  submittedToDgme: {
+    title: "Submitted To DGM&E",
+    pc4Filter: "inprogress",
+    secretaryFilter: "withdgme",
+    pc5Statuses: [PCV_STATUS.APPROVED_BY_SECRETARY],
+    back: SECRETARY,
+  },
+  takeUp: {
+    title: "Take-up for Evaluation",
+    pc4Filter: "readyforevaluation",
+    secretaryFilter: "assigned",
+    pc5Statuses: [PCV_STATUS.MARKED_TO_EVALUATION],
+    back: SECRETARY,
+  },
+  submittedByDept: {
+    title: "Submitted by Department",
+    pc4Filter: "submitted",
+    secretaryFilter: "submitted",
+    pc5Statuses: [PCV_STATUS.SUBMITTED],
+    back: EVALUATION,
+    evaluation: true,
+  },
   inProgress: {
     title: "In Progress",
     pc4Filter: "inprogress",
+    secretaryFilter: "inprocess",
     pc5Statuses: [PCV_STATUS.APPROVED_BY_SECRETARY, PCV_STATUS.APPROVED_BY_DG],
     back: EVALUATION,
     evaluation: true,
   },
-  assigned: { title: "Assigned", pc4Filter: "inprogress", pc5Statuses: [PCV_STATUS.MARKED_TO_EVALUATION], back: EVALUATION, evaluation: true },
-  referBack: { title: "Refer Back", pc4Filter: "inprogress", pc5Statuses: [PCV_STATUS.REFERRED_BACK], back: EVALUATION, evaluation: true },
+  assigned: {
+    title: "Ready for Evaluation",
+    pc4Filter: "readyforevaluation",
+    secretaryFilter: "assigned",
+    pc5Statuses: [PCV_STATUS.MARKED_TO_EVALUATION],
+    back: EVALUATION,
+    evaluation: true,
+  },
+  referBack: {
+    title: "Refer Back",
+    pc4Filter: "referredback",
+    secretaryFilter: "referredback",
+    pc5Statuses: [PCV_STATUS.REFERRED_BACK],
+    back: EVALUATION,
+    evaluation: true,
+  },
 };
 
 export const isProjectView = (value: unknown): value is ProjectView =>

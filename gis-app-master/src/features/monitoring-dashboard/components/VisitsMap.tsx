@@ -1,4 +1,6 @@
 "use client";
+import LegendItem from "@/components/LegendItem/LegendItem";
+import { LegendItemProps, LegendTone } from "@/components/LegendItem/types";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -6,10 +8,16 @@ import { useEffect, useRef, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import { fetchDistrictProjects, isProjectMonitored } from "../services";
 import { DistrictList, DistrictProjects } from "../types";
-import { FINDING_COLOR } from "./DistrictTooltip";
 import Icon from "./Icon";
 import styles from "./MonitoringDashboard.module.css";
 import type { BaseLayer } from "./VisitsMapCanvas";
+
+const FINDING_LEGEND: Pick<LegendItemProps, "tone" | "label">[] = [
+  { tone: LegendTone.Good, label: "Good — above 75 points" },
+  { tone: LegendTone.Average, label: "Average — above 50 to 75" },
+  { tone: LegendTone.Marginal, label: "Marginal — above 25 to 50" },
+  { tone: LegendTone.Critical, label: "Critical — 25 points or less" },
+];
 
 const VisitsMapCanvas = dynamic(() => import("./VisitsMapCanvas"), {
   ssr: false,
@@ -130,10 +138,9 @@ const VisitsMap = ({ districts, selectedDistrictName, onSelectDistrict, onClearD
 
       <div className={styles.legend}>
         <h4>Report finding</h4>
-        <div><span className={styles.dotm} style={{ background: FINDING_COLOR.good }} />Good — above 75 points</div>
-        <div><span className={styles.dotm} style={{ background: FINDING_COLOR.average }} />Average — above 50 to 75</div>
-        <div><span className={styles.dotm} style={{ background: FINDING_COLOR.marginal }} />Marginal — above 25 to 50</div>
-        <div><span className={styles.dotm} style={{ background: FINDING_COLOR.critical }} />Critical — 25 points or less</div>
+        {FINDING_LEGEND.map((item) => (
+          <LegendItem key={item.tone} tone={item.tone} label={item.label} />
+        ))}
         <div className={styles.hint}>Point at a circle to see district details</div>
       </div>
     </div>

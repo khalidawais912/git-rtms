@@ -25,7 +25,10 @@ import EvaluationOutcomeMap from "./map/EvaluationOutcomeMap";
 import PCIVReportReview from "./PCIVReportReview";
 import PCVReportReview from "./PCVReportReview";
 import ProjectsTable from "./ProjectsTable/ProjectsTable";
+import { OUTCOME_CARDS } from "./outcomes";
 import { EvaluationMainDashboard, ProjectsList } from "./types";
+import { PcivApiError } from "@/features/pciv";
+import { EvaluationDashboardType, EvaluationListFilter, getEvaluationList, withDashboardType } from "@/features/proformas/pc4Lists";
 
 const SUBMITTED_COLUMNS = [
   "id",
@@ -48,6 +51,7 @@ interface Config {
   label: string;
   columns: string[];
   allowOpen?: boolean;
+  dashboardType?: EvaluationDashboardType;
 }
 
 interface Props {
@@ -64,6 +68,7 @@ const EvaluationOverview = ({ data, role, filters, onFiltersChange }: Props) => 
   const closeFilters = useCallback(() => setFiltersOpen(false), []);
   const [projects, setProjects] = useState<ProjectsList[]>();
   const [pcv, setPcv] = useState<PcvEvaluationCounts>({});
+  const [impact, setImpact] = useState<EvaluationMainDashboard>();
 
   useEffect(() => {
     let live = true;
@@ -73,13 +78,26 @@ const EvaluationOverview = ({ data, role, filters, onFiltersChange }: Props) => 
     };
   }, []);
 
-  const load = async (filter: string) => {
+  useEffect(() => {
+    let live = true;
+    apiClient
+      .post(
+        withDashboardType(`${EVALUATION_MAIN_DASHBOARD_API}/dashboard`, EvaluationDashboardType.Impact),
+        filters.length ? filters : undefined,
+      )
+      .then((response) => live && setImpact(response.data?.data ?? undefined))
+      .catch(() => live && setImpact(undefined));
+    return () => {
+      live = false;
+    };
+  }, [filters]);
+
+  const load = async (filter: string, dashboardType?: EvaluationDashboardType) => {
     setProjects([]);
     try {
-      const response = await apiClient.get(`${EVALUATION_MAIN_DASHBOARD_API}/GetProjectsListByStatus?filter=${filter}`);
-      setProjects(response.data.data);
+      setProjects(await getEvaluationList(filter as EvaluationListFilter, dashboardType));
     } catch (err) {
-      toast.error((err as AxiosError).message);
+      toast.error(err instanceof PcivApiError ? err.message : (err as AxiosError).message);
     }
   };
 
@@ -97,7 +115,7 @@ const EvaluationOverview = ({ data, role, filters, onFiltersChange }: Props) => 
         isFullscreen
         modalId={config.modalId}
         allowOpen={config.allowOpen ?? true}
-        onOpen={() => load(config.filter)}
+        onOpen={() => load(config.filter, config.dashboardType)}
         button={trigger}
         body={
           <div className="container-fluid border-0 p-0">
@@ -114,7 +132,7 @@ const EvaluationOverview = ({ data, role, filters, onFiltersChange }: Props) => 
 
   const mini = (config: Config, value: number | undefined, icon: IconName, label: string, color: string) => {
     const none = config.allowOpen === false;
-    return opens(config, <MiniCard icon={icon} value={fmt(value ?? 0)} label={label} color={color} disabled={none} />);
+    return opens(config, <MiniCard icon={icon} value={value === undefined ? "—" : fmt(value)} label={label} color={color} disabled={none} />);
   };
 
   const listHref = (view: ProjectView) => (type: string) => `/proformas/all?type=${type}&view=${view}&dashboardType=EVALUATION`;
@@ -137,10 +155,10 @@ const EvaluationOverview = ({ data, role, filters, onFiltersChange }: Props) => 
     },
     {
       key: "assigned",
-      label: "Assigned",
+      label: "Ready for Evaluation",
       icon: <UserRound size={22} />,
       color: "var(--pc5)",
-      counts: { pc4: data?.assignedToEvaluator, pc5: pcv.assigned },
+      counts: { pc4: data?.readyForEvaluation ?? data?.assignedToEvaluator, pc5: pcv.assigned },
       notes: { pc4: "To Evaluator", pc5: "To Impact Assessment" },
       href: listHref("assigned"),
     },
@@ -155,6 +173,20 @@ const EvaluationOverview = ({ data, role, filters, onFiltersChange }: Props) => 
   ];
 
   const visits = (data?.noOfVisitsMultipleSitesOrUmbrella ?? 0) + (data?.noOfVisitsSingle ?? 0);
+  const evaluatedProjects = data && (data.evaluatedProjects ?? visits);
+  const impactProjects =
+    impact && (impact.evaluatedProjects ?? (impact.noOfVisitsMultipleSitesOrUmbrella ?? 0) + (impact.noOfVisitsSingle ?? 0));
+
+  const outcomes = (source: EvaluationMainDashboard | undefined, prefix: string, dashboardType?: EvaluationDashboardType) =>
+    OUTCOME_CARDS.map((o) =>
+      mini(
+        { modalId: `${prefix}${o.outcome}`, filter: o.outcome, label: `${o.label} Projects`, columns: VISIT_COLUMNS, allowOpen: !!source?.[o.key], dashboardType },
+        source?.[o.key],
+        o.icon,
+        o.label,
+        o.color,
+      ),
+    );
   const lowerRole = role.toLowerCase();
   const reviews = lowerRole.includes("director") || lowerRole === "department head";
 
@@ -185,7 +217,13 @@ const EvaluationOverview = ({ data, role, filters, onFiltersChange }: Props) => 
           <div className={mon.panelH}>
             <h2>Projects Evaluated</h2>
             <span className={mon.phNote}>
-              <span className={mon.num}>{fmt(visits)}</span> visits
+              <span className={mon.num}>{evaluatedProjects === undefined ? "—" : fmt(evaluatedProjects)}</span> projects
+              {data?.evaluatedReports != null && (
+                <>
+                  {" · "}
+                  <span className={mon.num}>{fmt(data.evaluatedReports)}</span> reports
+                </>
+              )}
             </span>
           </div>
           <div className={mon.pair}>
@@ -208,44 +246,44 @@ const EvaluationOverview = ({ data, role, filters, onFiltersChange }: Props) => 
 
         <div className={mon.panel}>
           <div className={mon.panelH}>
-            <h2>Evaluation results</h2>
-            <span className={mon.phNote}>Outcome of evaluated projects, and reports still being written</span>
+            <h2>
+              Evaluation results <span className={styles.against}>(against submitted PC-IV)</span>
+            </h2>
+            <span className={mon.phNote}>Outcome of evaluated projects</span>
           </div>
-          <div className={styles.four}>
+          <div className={styles.four}>{outcomes(data, "")}</div>
+        </div>
+      </section>
+
+      <section className={styles.panels}>
+        <div className={mon.panel}>
+          <div className={mon.panelH}>
+            <h2>Project Impact Evaluated</h2>
+          </div>
+          <div className={styles.one}>
             {mini(
-              { modalId: "successful", filter: "successful", label: "Successful Projects", columns: VISIT_COLUMNS, allowOpen: data?.successful !== 0 },
-              data?.successful,
-              "check",
-              "Successful",
-              "var(--good)",
-            )}
-            {mini(
-              { modalId: "partial", filter: "partial", label: "Partial Success Projects", columns: VISIT_COLUMNS, allowOpen: data?.partiallySuccessful !== 0 },
-              data?.partiallySuccessful,
-              "gauge",
-              "Partial Success",
-              "var(--average)",
-            )}
-            {mini(
-              { modalId: "notsuccessful", filter: "notsuccessful", label: "Not Successful Projects", columns: VISIT_COLUMNS, allowOpen: data?.notSuccessful !== 0 },
-              data?.notSuccessful,
-              "ban",
-              "Not Successful",
-              "var(--critical)",
-            )}
-            {mini(
-              { modalId: "reportsInProgress", filter: "inprogress", label: "Reports In Progress", columns: SUBMITTED_COLUMNS },
-              data?.reportsInProgress,
-              "edit",
-              "Reports In Progress",
-              "var(--info)",
+              { modalId: "impactAll", filter: "evaluated", label: "Projects Impact Evaluated", columns: VISIT_COLUMNS, allowOpen: !!impactProjects, dashboardType: EvaluationDashboardType.Impact },
+              impactProjects,
+              "chart",
+              "No. of Projects Evaluated",
+              "var(--teal)",
             )}
           </div>
+        </div>
+
+        <div className={mon.panel}>
+          <div className={mon.panelH}>
+            <h2>
+              Impact Evaluation Report <span className={styles.against}>(against submitted PC-V)</span>
+            </h2>
+            <span className={mon.phNote}>Outcome of impact evaluated projects</span>
+          </div>
+          <div className={styles.four}>{outcomes(impact, "impact-", EvaluationDashboardType.Impact)}</div>
         </div>
       </section>
 
       <section className={`${mon.main2} ${mon.main2Full}`}>
-        {devMap && data ? <EvaluationOutcomeMap districts={data.districtList ?? []} /> : <div className={mon.map2} />}
+        {devMap && data ? <EvaluationOutcomeMap evaluation={data} impact={impact} /> : <div className={mon.map2} />}
       </section>
 
       <FiltersPanel

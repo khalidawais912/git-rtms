@@ -1,6 +1,13 @@
 
 export type PcivButton = "submit" | "forward" | "referBack" | "complete" | "cancel";
 
+export interface PcivButtonItem {
+  key: string | null;
+  label: string | null;
+  enabled: boolean;
+  disabledReason: string | null;
+}
+
 export interface PcivButtonsResponse {
   pcivId: number;
   status: number;
@@ -8,6 +15,7 @@ export interface PcivButtonsResponse {
   withUser: string | null;
   canEdit: boolean;
   buttons: PcivButton[];
+  actions?: PcivButtonItem[] | null;
   note: string | null;
 }
 
