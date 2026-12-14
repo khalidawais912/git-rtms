@@ -10,7 +10,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { PROFORMA_ADAPTERS, PROFORMA_TYPES, ProformaType, proformaErrorCode, proformaErrorText } from "../adapters";
 import { loadInbox } from "../inbox";
-import { formatDate, formatTime, plural, PROFORMA_TABS, ProformaListId, ProformaTabId, statusText, statusTone, tabsOf } from "../utils";
+import { count, formatDate, formatTime, PROFORMA_TABS, ProformaListId, ProformaTabId, statusText, statusTone, tabsOf } from "../utils";
 import ProformaDrawer, { DrawerMode } from "./ProformaDrawer";
 import styles from "./Proformas.module.css";
 import TypeSwitch from "./TypeSwitch";
@@ -121,8 +121,8 @@ const ProformaList = ({ initialType, list, initialTab }: Props) => {
         <Link href="/dashboard" className={styles.btn}>
           <ArrowLeft size={18} /> Back to Dashboard
         </Link>
-        <h1>List of Proformas</h1>
-        <span className={styles.count}>{plural(shown.length)}</span>
+        <h1>{adapter.label} Review</h1>
+        <span className={styles.count}>{count(shown.length, "report")}</span>
         <div className={styles.tools}>
           <label className={styles.search}>
             <Search size={18} />

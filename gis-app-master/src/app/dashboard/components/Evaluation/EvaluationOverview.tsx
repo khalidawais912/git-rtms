@@ -247,7 +247,7 @@ const EvaluationOverview = ({ data, role, filters, onFiltersChange }: Props) => 
         <div className={mon.panel}>
           <div className={mon.panelH}>
             <h2>
-              Evaluation results <span className={styles.against}>(against submitted PC-IV)</span>
+              Evaluation Reports <span className={styles.against}>(against submitted PC-IV)</span>
             </h2>
             <span className={mon.phNote}>Outcome of evaluated projects</span>
           </div>
@@ -274,7 +274,7 @@ const EvaluationOverview = ({ data, role, filters, onFiltersChange }: Props) => 
         <div className={mon.panel}>
           <div className={mon.panelH}>
             <h2>
-              Impact Evaluation Report <span className={styles.against}>(against submitted PC-V)</span>
+              Impact Evaluation Reports <span className={styles.against}>(against submitted PC-V)</span>
             </h2>
             <span className={mon.phNote}>Outcome of impact evaluated projects</span>
           </div>
