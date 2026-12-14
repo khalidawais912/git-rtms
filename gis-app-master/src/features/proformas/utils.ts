@@ -2,10 +2,13 @@ import {
   isPendingWithUser,
   isReferredBack,
   isSentByUser,
+  PCIV_ACTION,
+  PCIV_ACTION_LABEL,
   PCIV_STATUS,
   PCIV_STATUS_NAME,
   PcivInboxRow,
 } from "@/features/pciv";
+import { ActionTone } from "./types";
 
 export const formatDate = (value?: string | null) =>
   value
@@ -21,6 +24,7 @@ export const formatDateTime = (value?: string | null) =>
   value ? `${formatDate(value)} (${formatTime(value)})` : "–";
 
 export type ProformaTabId =
+  | "all"
   | "attached"
   | "dgme"
   | "referbackByDgme"
@@ -39,6 +43,7 @@ interface TabDefinition {
 }
 
 export const PROFORMA_TABS: TabDefinition[] = [
+  { id: "all", label: "All", match: () => true },
   {
     id: "attached",
     label: "Submitted by Attached Dept.",
@@ -100,9 +105,10 @@ const ROLE_TABS: Record<string, [ProformaTabId, string][]> = {
 const DEFAULT_TABS: ProformaTabId[] = ["inprogress", "sent", "completed", "cancelled"];
 
 export const tabsOf = (list: ProformaListId, role?: string): TabDefinition[] => {
-  if (!role || role === "administrative secretary") return LIST_TABS[list].map(tabById);
+  const all = tabById("all");
+  if (!role || role === "administrative secretary") return [all, ...LIST_TABS[list].map(tabById)];
   const named = ROLE_TABS[role];
-  return named ? named.map(([id, label]) => ({ ...tabById(id), label })) : DEFAULT_TABS.map(tabById);
+  return [all, ...(named ? named.map(([id, label]) => ({ ...tabById(id), label })) : DEFAULT_TABS.map(tabById))];
 };
 
 export const isProformaList = (value: unknown): value is ProformaListId => value === "main" || value === "referback";
@@ -127,6 +133,45 @@ export const statusTone = (status: number): "ok" | "wait" | "no" => {
 };
 
 export const plural = (n: number) => `${n} ${n === 1 ? "proforma" : "proformas"}`;
+
+export const count = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
+export const daysBetween = (from: string, to: Date) =>
+  Math.max(0, Math.floor((to.getTime() - new Date(from).getTime()) / 86400000));
+
+export const oldestFirst = <T extends { mark_date: string }>(steps: T[]) =>
+  [...steps].sort((a, b) => new Date(a.mark_date).getTime() - new Date(b.mark_date).getTime());
+
+const CLOSED = new Set<number>([PCIV_STATUS.COMPLETED, PCIV_STATUS.MARKED_TO_EVALUATION, PCIV_STATUS.CANCELLED]);
+
+export const historySummary = (
+  row: { status: number; submittedDate?: string | null },
+  history: { action: number | null; mark_date: string }[],
+  now = new Date(),
+) => {
+  const steps = oldestFirst(history);
+  const start = row.submittedDate || steps[0]?.mark_date;
+  const last = steps[steps.length - 1]?.mark_date;
+  const end = CLOSED.has(row.status) && last ? new Date(last) : now;
+  const referbacks = steps.filter((s) => s.action === PCIV_ACTION.REFER_BACK).length;
+  return [
+    start && `Submitted by the department on ${formatDate(start)}`,
+    start && `${count(daysBetween(start, end), "day")} in process`,
+    count(steps.length, "step"),
+    count(referbacks, "referback"),
+  ]
+    .filter(Boolean)
+    .join(" · ");
+};
+
+export const actionLabel = (action: number | null) =>
+  action === null ? "Marked" : (PCIV_ACTION_LABEL[action] ?? "Updated");
+
+export const actionTone = (action: number | null): ActionTone => {
+  if (action === PCIV_ACTION.REFER_BACK || action === PCIV_ACTION.CANCEL) return "rose";
+  if (action === PCIV_ACTION.APPROVE || action === PCIV_ACTION.COMPLETE || action === PCIV_ACTION.SEND_TO_EVALUATION) return "good";
+  return "plain";
+};
 
 export const documentLine = (doc: { name: string; path: string; fileType?: string; sizeBytes?: number; uploadedAt?: string }) => {
   const ext = doc.fileType || doc.path.split("?")[0].split(".").pop() || "";

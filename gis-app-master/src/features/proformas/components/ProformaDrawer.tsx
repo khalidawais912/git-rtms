@@ -19,6 +19,7 @@ import ReactMarkdown from "react-markdown";
 import { ProformaAdapter, ProformaDocument, proformaErrorCode, proformaErrorText } from "../adapters";
 import { formatDateTime } from "../utils";
 import DocumentsMenu from "./DocumentsMenu";
+import ProformaHistoryView from "./ProformaHistoryView";
 import styles from "./Proformas.module.css";
 
 const RemarksEditor = dynamic(() => import("@/components/RemarksEditor/RemarksEditor"), { ssr: false });
@@ -89,14 +90,14 @@ const ProformaDrawer = ({ adapter, row, mode, userId, users, onClose, onActed }:
     try {
       const [trail, buttons, docs] = await Promise.all([
         adapter.history(id),
-        mode === "act" ? adapter.buttons(id) : Promise.resolve(undefined),
+        mode === "act" ? adapter.buttons(id) : adapter.buttons(id).catch(() => undefined),
         adapter.documents(id).catch(() => [] as ProformaDocument[]),
       ]);
       setHistory(trail);
       setDocuments(docs);
       setView(buttons);
       const people =
-        buttons && buttons.buttons.some((b) => NEEDS_PERSON.has(b)) ? await adapter.forwardTargets(id) : [];
+        mode === "act" && buttons && buttons.buttons.some((b) => NEEDS_PERSON.has(b)) ? await adapter.forwardTargets(id) : [];
       setTargets(people);
       setToUserId(people.length === 1 ? people[0].userId : undefined);
     } catch (err) {
@@ -172,7 +173,7 @@ const ProformaDrawer = ({ adapter, row, mode, userId, users, onClose, onActed }:
   const shown: PcivButton[] = isReferBack ? ["referBack"] : buttons.filter((b) => b !== "referBack");
   const personNeeded = shown.some((b) => NEEDS_PERSON.has(b));
 
-  const kicker = `${mode === "act" ? "Take Action" : "Proforma History"} · ${adapter.label} · GS No. ${row.gsNo || "–"}`;
+  const kicker = `${mode === "act" ? "Take Action" : "Report History"} · ${adapter.label} · GS No. ${row.gsNo || "–"}`;
 
   return (
     <div className={styles.drawerRoot} data-type={adapter.type} data-doc={openDoc ? "open" : undefined}>
@@ -263,7 +264,19 @@ const ProformaDrawer = ({ adapter, row, mode, userId, users, onClose, onActed }:
         <div className={styles.drawerBody}>
           {loadError && <p className={styles.errorBox}>{loadError}</p>}
 
-          <Section icon={<Clock size={20} />} title="Proforma History List" defaultOpen={mode === "history"}>
+          {mode === "history" && (
+            <ProformaHistoryView
+              row={row}
+              view={view}
+              history={history}
+              userId={userId}
+              userName={userName}
+              onPdf={setPdfPath}
+            />
+          )}
+
+          {mode === "act" && (
+          <Section icon={<Clock size={20} />} title="Proforma History List" defaultOpen={false}>
             <div className={styles.history}>
               {!history ? (
                 <Loader />
@@ -306,6 +319,7 @@ const ProformaDrawer = ({ adapter, row, mode, userId, users, onClose, onActed }:
               )}
             </div>
           </Section>
+          )}
 
           {mode === "act" && (
             <Section icon={<Send size={20} />} title="Take Action" defaultOpen>

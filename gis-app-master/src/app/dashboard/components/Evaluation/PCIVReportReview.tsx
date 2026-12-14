@@ -48,7 +48,7 @@ const PCIVReportReview = () => {
   if (!userId) return null;
 
   return (
-    <Link href={`/pc-iv-report-history?${searchParams.toString()}`} target="_blank">
+    <Link href="/proformas?type=pc4" target="_blank">
       <MiniCard
         as="span"
         className={mon.solo}
