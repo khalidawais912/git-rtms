@@ -1,39 +1,71 @@
-import { DistrictList } from "../types";
+import { EvaluationOutcome, OUTCOME_COLOR, OUTCOME_LABEL } from "../outcomes";
+import { DistrictList, EvaluatedProjectMapItem, OutcomeKind } from "../types";
 import type { MapPin } from "./EvaluationLeafletCanvas";
 
-export type Outcome = "successful" | "partial" | "notSuccessful";
-
-export const OUTCOME_COLOR: Record<Outcome, string> = {
-  successful: "#1a8150",
-  partial: "#c47f0a",
-  notSuccessful: "#bf3530",
-};
-
-export const districtOutcome = (d: DistrictList): Outcome | undefined => {
-  if (d.notSuccessful > 0) return "notSuccessful";
-  if (d.partiallySuccessful > 0) return "partial";
-  if (d.successful > 0) return "successful";
+export const districtOutcome = (d: DistrictList): EvaluationOutcome | undefined => {
+  if (d.notSuccessful > 0) return EvaluationOutcome.NotSuccessful;
+  if ((d.marginallySuccessful ?? 0) > 0) return EvaluationOutcome.MarginallySuccessful;
+  if (d.partiallySuccessful > 0) return EvaluationOutcome.PartiallySuccessful;
+  if (d.successful > 0) return EvaluationOutcome.Successful;
   return undefined;
 };
 
-export const outcomePins = (districts: DistrictList[]): MapPin[] =>
+export const resultOutcome = (result?: string | null): EvaluationOutcome | undefined => {
+  const r = (result ?? "").toLowerCase();
+  if (r.includes("not")) return EvaluationOutcome.NotSuccessful;
+  if (r.includes("marginal")) return EvaluationOutcome.MarginallySuccessful;
+  if (r.includes("partial")) return EvaluationOutcome.PartiallySuccessful;
+  if (r.includes("success")) return EvaluationOutcome.Successful;
+  return undefined;
+};
+
+export const projectPins = (items: EvaluatedProjectMapItem[], kind: OutcomeKind = "evaluation"): MapPin[] =>
+  items.flatMap((p) => {
+    const lat = parseFloat(p.latitude ?? "");
+    const lng = parseFloat(p.longitude ?? "");
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) return [];
+    const outcome = resultOutcome(p.result);
+    const place = [p.districtName, p.divisionName && `${p.divisionName} Division`].filter(Boolean).join(" · ") || "Project";
+    return [
+      {
+        key: `${kind === "impact" ? "ip" : "p"}${p.evaluationProjectId}`,
+        lat,
+        lng,
+        color: outcome ? OUTCOME_COLOR[outcome] : p.colorHex || undefined,
+        shape: kind === "impact" ? "diamond" : "pin",
+        kicker: kind === "impact" ? `Impact evaluation · ${place}` : place,
+        name: p.projectName || p.gsNo || `Project ${p.evaluationProjectId}`,
+        facts: [
+          { label: "Result", value: p.result || (outcome ? OUTCOME_LABEL[outcome] : "–") },
+          { label: "Rating", value: Number.isFinite(p.rating) ? Math.round(p.rating * 10) / 10 : "–" },
+          { label: "Visits", value: p.visitCount },
+          { label: "Reports", value: p.submittedReports },
+        ],
+      },
+    ];
+  });
+
+export const outcomePins = (districts: DistrictList[], kind: OutcomeKind = "evaluation"): MapPin[] =>
   districts.flatMap((d) => {
     const outcome = districtOutcome(d);
     const lat = parseFloat(d.latitude);
     const lng = parseFloat(d.longitude);
     if (!outcome || !Number.isFinite(lat) || !Number.isFinite(lng)) return [];
+    const division = d.divisionName ? `${d.divisionName} Division` : "District";
     return [
       {
-        key: `d${d.id}`,
+        key: `${kind === "impact" ? "i" : "d"}${d.id}`,
         lat,
         lng,
         color: OUTCOME_COLOR[outcome],
-        kicker: d.divisionName ? `${d.divisionName} Division` : "District",
+        shape: kind === "impact" ? "diamond" : "pin",
+        kicker: kind === "impact" ? `Impact evaluation · ${division}` : division,
         name: d.districtName,
         facts: [
-          { label: "Successful", value: d.successful },
-          { label: "Partial", value: d.partiallySuccessful },
-          { label: "Not successful", value: d.notSuccessful },
+          { label: OUTCOME_LABEL[EvaluationOutcome.Successful], value: d.successful },
+          { label: OUTCOME_LABEL[EvaluationOutcome.PartiallySuccessful], value: d.partiallySuccessful },
+          { label: OUTCOME_LABEL[EvaluationOutcome.MarginallySuccessful], value: d.marginallySuccessful ?? 0 },
+          { label: OUTCOME_LABEL[EvaluationOutcome.NotSuccessful], value: d.notSuccessful },
         ],
       },
     ];

@@ -10,6 +10,7 @@ export interface MapPin {
   lat: number;
   lng: number;
   color?: string;
+  shape?: "pin" | "diamond";
   kicker: string;
   name: string;
   facts: { label: string; value: string | number }[];
@@ -34,6 +35,15 @@ const pinIcon = (color: string) =>
     iconAnchor: [14, 38],
     tooltipAnchor: [0, -34],
     html: `<svg width="28" height="38" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 1C5.9 1 1 5.8 1 11.8 1 20 12 31 12 31s11-11 11-19.2C23 5.8 18.1 1 12 1z" fill="${color}" stroke="#fff" stroke-width="2"/><circle cx="12" cy="11.6" r="4.2" fill="#fff"/></svg>`,
+  });
+
+const diamondIcon = (color: string) =>
+  L.divIcon({
+    className: styles.pin,
+    iconSize: [24, 24],
+    iconAnchor: [-2, 20],
+    tooltipAnchor: [14, -20],
+    html: `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5 22.5 12 12 22.5 1.5 12z" fill="${color}" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="3.4" fill="#fff"/></svg>`,
   });
 
 const ViewController = () => {
@@ -88,7 +98,7 @@ const EvaluationLeafletCanvas = ({ pins, baseLayer = "map", className = styles.m
       <ZoomControl position="bottomright" />
       <ViewController />
       {pins.map((pin) => (
-        <Marker key={pin.key} position={[pin.lat, pin.lng]} icon={pinIcon(pin.color ?? PIN_COLOR)} riseOnHover>
+        <Marker key={pin.key} position={[pin.lat, pin.lng]} icon={(pin.shape === "diamond" ? diamondIcon : pinIcon)(pin.color ?? PIN_COLOR)} riseOnHover>
           <Tooltip className={styles.tip} direction="top" opacity={1}>
             <div className={styles.tipHead}>
               <small>{pin.kicker}</small>

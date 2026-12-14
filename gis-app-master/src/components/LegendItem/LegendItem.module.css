@@ -1,0 +1,36 @@
+.item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 6px;
+}
+
+.dot {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2);
+}
+
+.dot[data-shape="diamond"] {
+  border-radius: 3px;
+  transform: rotate(45deg) scale(0.85);
+}
+
+.dot[data-tone="good"] {
+  background: #1a8150;
+}
+
+.dot[data-tone="average"] {
+  background: #c47f0a;
+}
+
+.dot[data-tone="marginal"] {
+  background: #d9690d;
+}
+
+.dot[data-tone="critical"] {
+  background: #bf3530;
+}

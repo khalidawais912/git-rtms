@@ -98,6 +98,36 @@
   color: #26557a;
 }
 
+.legends {
+  position: absolute;
+  z-index: 500;
+  left: 16px;
+  bottom: 16px;
+  right: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.fullscreen {
+  composes: sqBtn pushRight from "../../../../../features/monitoring-dashboard/components/MonitoringDashboard.module.css";
+}
+
+.box {
+  composes: legend from "../../../../../features/monitoring-dashboard/components/MonitoringDashboard.module.css";
+}
+
+.legends .box {
+  position: static;
+  pointer-events: auto;
+}
+
+.hint {
+  composes: hint from "../../../../../features/monitoring-dashboard/components/MonitoringDashboard.module.css";
+}
+
 .pin svg {
   display: block;
   filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.28));

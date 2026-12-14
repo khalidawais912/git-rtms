@@ -56,10 +56,10 @@ const PcivActionPanel = ({
   onClose,
   labels,
 }: Props) => {
-  const buttonLabel = (button: PcivButton) =>
-    labels?.buttons?.[button] ?? PCIV_BUTTON_LABEL[button];
-
   const [view, setView] = useState<PcivButtonsResponse>();
+  const actionOf = (button: PcivButton) => view?.actions?.find((a) => a.key === button);
+  const buttonLabel = (button: PcivButton) =>
+    labels?.buttons?.[button] ?? actionOf(button)?.label ?? PCIV_BUTTON_LABEL[button];
   const [targets, setTargets] = useState<PcivPerson[]>([]);
   const [isLoading, setLoading] = useState(false);
   const [loadError, setLoadError] = useState("");
@@ -240,13 +240,15 @@ const PcivActionPanel = ({
 
         <div className="row d-flex justify-content-end m-0 gap-2">
           {actionButtons.map((button) => {
-            const enabled = !isBusy && (button !== "forward" || !!toUserId);
+            const action = actionOf(button);
+            const enabled = !isBusy && action?.enabled !== false && (button !== "forward" || !!toUserId);
             return (
               <div key={button} className="col-auto">
                 <Button
                   type="button"
                   disabled={!enabled}
                   onClick={() => press(button)}
+                  title={action?.enabled === false ? action.disabledReason ?? undefined : undefined}
                   className="btn rounded-pill fs18px fw-normal px-3"
                   style={buttonStyle(enabled)}
                 >

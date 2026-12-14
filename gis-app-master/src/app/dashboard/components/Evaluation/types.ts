@@ -1,3 +1,4 @@
+import { LegendShape } from "@/components/LegendItem/types";
 import { Dispatch, SetStateAction } from "react";
 
 export interface DistrictList {
@@ -11,7 +12,48 @@ export interface DistrictList {
   notVisitedPCIvs: number;
   successful: number;
   partiallySuccessful: number;
+  marginallySuccessful?: number;
   notSuccessful: number;
+}
+
+export interface EvaluatedProjectMapItem {
+  evaluationProjectId: number;
+  pcivId: number | null;
+  pcvId: number | null;
+  submissionNo: number | null;
+  projectName: string | null;
+  gsNo: string | null;
+  isSne: boolean;
+  districtId: number | null;
+  districtName: string | null;
+  divisionName: string | null;
+  latitude: string | null;
+  longitude: string | null;
+  locationSource: string | null;
+  rating: number;
+  band: number;
+  result: string | null;
+  colorHex: string | null;
+  submittedReports: number;
+  visitCount: number;
+}
+
+export type OutcomeKind = "evaluation" | "impact";
+
+export interface OutcomeSource {
+  districtList?: DistrictList[] | null;
+  evaluatedProjectsMap?: EvaluatedProjectMapItem[] | null;
+}
+
+export interface OutcomeLegendProps {
+  title: string;
+  hint: string;
+  shape: LegendShape;
+}
+
+export interface EvaluationOutcomeMapProps {
+  evaluation?: OutcomeSource;
+  impact?: OutcomeSource;
 }
 
 export interface EvaluationMainDashboard {
@@ -20,7 +62,11 @@ export interface EvaluationMainDashboard {
   nonSNEs: number;
   pCivInProgress: number;
   assignedToEvaluator: number;
+  readyForEvaluation?: number | null;
   refferBackPcIV: number;
+  evaluatedProjects?: number | null;
+  evaluatedReports?: number | null;
+  evaluatedProjectsMap?: EvaluatedProjectMapItem[] | null;
   noOfVisitsMultipleSitesOrUmbrella: number;
   noOfVisitsMultipleSitesOrUmbrellaTotalSNEs: number;
   noOfVisitsMultipleSitesOrUmbrellaTotalNonSNEs: number;
@@ -29,8 +75,9 @@ export interface EvaluationMainDashboard {
   noOfVisitsSingleTotalNonSNEs: number;
   successful: number;
   partiallySuccessful: number;
+  marginallySuccessful?: number;
   notSuccessful: number;
-  reportsInProgress: number;
+  reportsInProgress?: number | null;
   utilization80OrAbove: number;
   projectsList: [
     {
@@ -70,6 +117,8 @@ export interface ProjectsList {
   isPCIVSubmitted: true;
   pcivSubmittedDate: string;
   status: string;
+  workflowStatusName?: string | null;
+  result?: string | null;
   visitCount: number;
   maxMRIValue: number;
   avgMRIValue: number;

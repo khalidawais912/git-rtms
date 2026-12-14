@@ -19,6 +19,7 @@ import SecretaryTiles from "@/features/proformas/components/SecretaryTiles";
 import { getPcvOverviewCounts, PcvTileCounts } from "@/features/pcv";
 import { loadTileRowCounts } from "@/features/proformas/inbox";
 import useUserInfo from "@/hooks/useUserInfo";
+import { getSecretaryList, isSecretaryRole } from "@/features/proformas/pc4Lists";
 
 const DashboardEvaluation = () => {
   const [data, setData] = useState<EvaluationMainDashboard>();
@@ -27,8 +28,20 @@ const DashboardEvaluation = () => {
   const [filters, setFilters] = useState<FilterData[]>([]);
   const [pcv, setPcv] = useState<PcvTileCounts>({});
   const [rowCounts, setRowCounts] = useState<Awaited<ReturnType<typeof loadTileRowCounts>>>({});
+  const [withDgme, setWithDgme] = useState<number>();
   const { userId } = useUserInfo();
-  const isSecretary = role.toLowerCase() === "administrative secretary";
+  const isSecretary = isSecretaryRole(role);
+
+  useEffect(() => {
+    if (!isSecretary) return;
+    let live = true;
+    getSecretaryList("withdgme")
+      .then((rows) => live && setWithDgme(rows.length))
+      .catch(() => live && setWithDgme(undefined));
+    return () => {
+      live = false;
+    };
+  }, [isSecretary]);
 
   useEffect(() => {
     if (!isSecretary) return;
@@ -70,15 +83,21 @@ const DashboardEvaluation = () => {
   useEffect(() => onMount(), [onMount]);
 
   const load = useCallback(async (filterData: FilterData[]) => {
-    const secretary = getSession("role")?.toLowerCase() === "administrative secretary";
+    const secretary = isSecretaryRole(getSession("role"));
     try {
       const response = await apiClient.post(
         `${secretary ? EVALUATION_MAIN_DASHBOARD : EVALUATION_MAIN_DASHBOARD_API}/dashboard`,
         filterData.length ? filterData : undefined,
       );
-      setData(response.data.data);
+      const body = response.data;
+      if (body?.responseCode && body.responseCode !== 200) {
+        toast.error(body.responseMessage || "The dashboard could not be loaded.");
+        return;
+      }
+      setData(body?.data);
     } catch (err) {
-      toast.error((err as AxiosError).message);
+      const response = (err as AxiosError<{ responseMessage?: string }>).response;
+      toast.error(response?.data?.responseMessage || (err as AxiosError).message);
     }
   }, []);
 
@@ -99,8 +118,8 @@ const DashboardEvaluation = () => {
                 counts={{
                   totalPc4: data?.totalSubmittedPCIvs,
                   totalPc5: pcv.total,
-                  submittedToDgme: { pc4: data?.pCivInProgress, pc5: pcv.submittedToDgme },
-                  takeUp: { pc4: data?.pCivInProgress, pc5: pcv.takeUp },
+                  submittedToDgme: { pc4: withDgme, pc5: pcv.submittedToDgme },
+                  takeUp: { pc4: data?.readyForEvaluation ?? data?.assignedToEvaluator, pc5: pcv.takeUp },
                   referback: { pc4: rowCounts.pc4?.referback, pc5: rowCounts.pc5?.referback },
                   attached: { pc4: rowCounts.pc4?.attached, pc5: rowCounts.pc5?.attached },
                 }}
