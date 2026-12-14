@@ -47,8 +47,14 @@ export interface PcivSecretaryListItem {
   status: number;
   statusName: string | null;
   isSne: boolean;
+  sectorId?: number | null;
+  sectorName?: string | null;
+  cost?: number | null;
+  city?: string | null;
   districtId: number | null;
   districtName: string | null;
+  divisionId?: number | null;
+  divisionName?: string | null;
   latitude: string | null;
   longitude: string | null;
   submissionDate: string | null;
