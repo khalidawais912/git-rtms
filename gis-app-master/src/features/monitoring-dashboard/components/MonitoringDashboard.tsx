@@ -20,6 +20,7 @@ import ReportWorkflowPanel from "./ReportWorkflowPanel";
 import SoloCards from "./SoloCards";
 import StatTiles from "./StatTiles";
 import VisitsMap from "./VisitsMap";
+import { liveStreamingHref } from "@/features/live-streaming/link";
 
 const MonitoringDashboard = () => {
   const dash = useMonitoringDashboard();
@@ -43,6 +44,7 @@ const MonitoringDashboard = () => {
       selectedDistrictName={districtFilter}
       onSelectDistrict={dash.selectDistrict}
       onClearDistrict={dash.clearDistrict}
+      liveHref={liveStreamingHref(program, otherFilters)}
     />
   );
 
