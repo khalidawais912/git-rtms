@@ -18,7 +18,7 @@ const FinancialProgress = ({ project }: ProjectViewProps) => {
   const capitalShare = ratio(capitalCost ?? 0, split);
 
   return (
-    <Panel icon={<ChartColumn size={22} />} title="Financial Progress" subtitle="Rs million · bars on the PC-I cost scale">
+    <Panel icon={<ChartColumn size={20} />} title="Financial Progress" subtitle="Rs million · bars on the PC-I cost scale">
       <Meter label="PC-I cost" value={money(pcICost)} percent={pcICost ? 100 : 0} tone="cost" />
       <Meter
         label="Allocation"

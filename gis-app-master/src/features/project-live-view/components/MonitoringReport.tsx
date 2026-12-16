@@ -6,7 +6,7 @@ import Panel from "./Panel";
 import styles from "./ProjectLiveView.module.css";
 
 const MonitoringReport = ({ project }: ProjectViewProps) => (
-  <Panel icon={<FileText size={22} />} title="Monitoring report">
+  <Panel icon={<FileText size={20} />} title="Monitoring report">
     <dl className={styles.reportGrid}>
       <div className={styles.wide}>
         <dt>Sponsoring Ministry / Agency</dt>

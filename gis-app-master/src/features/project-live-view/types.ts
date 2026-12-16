@@ -100,6 +100,12 @@ export interface MeterProps {
   note?: ReactNode;
 }
 
+export interface GaugeZone {
+  tone: LegendTone;
+  from: number;
+  to: number;
+}
+
 export interface GaugeProps {
   score: number;
   tone: LegendTone;

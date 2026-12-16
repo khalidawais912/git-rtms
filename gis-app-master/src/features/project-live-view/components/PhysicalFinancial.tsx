@@ -14,7 +14,7 @@ const PhysicalFinancial = ({ project }: ProjectViewProps) => {
   const vsFinance = achieved !== undefined && financial !== undefined ? achieved - financial : undefined;
 
   return (
-    <Panel icon={<Scale size={22} />} title="Physical & Financial Progress" subtitle="Against the plan and the PC-I cost">
+    <Panel icon={<Scale size={20} />} title="Physical & Financial Progress" subtitle="Against the plan and the PC-I cost">
       <Meter
         label="Physical progress"
         value={`${fixed(achieved)}%`}

@@ -8,7 +8,7 @@ import styles from "./ProjectLiveView.module.css";
 const ProjectHeader = ({ project, dark, onTheme, fullscreen, onFullscreen }: ProjectHeaderProps) => (
   <header className={styles.header} data-tone={project.tone}>
     <Link href="/projects-live-view" className={styles.back}>
-      <ArrowLeft size={20} aria-hidden="true" /> Back to Live Streaming
+      <ArrowLeft size={18} aria-hidden="true" /> Back to Live Streaming
     </Link>
     <div className={styles.identity}>
       <div className={styles.chips}>
@@ -33,10 +33,10 @@ const ProjectHeader = ({ project, dark, onTheme, fullscreen, onFullscreen }: Pro
     </div>
     <div className={styles.actions}>
       <button type="button" className={styles.iconBtn} onClick={onTheme} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}>
-        {dark ? <Sun size={20} /> : <Moon size={20} />}
+        {dark ? <Sun size={18} /> : <Moon size={18} />}
       </button>
       <button type="button" className={styles.iconBtn} onClick={onFullscreen} aria-label={fullscreen ? "Exit full screen" : "Full screen"}>
-        {fullscreen ? <Minimize2 size={20} /> : <Maximize2 size={20} />}
+        {fullscreen ? <Minimize2 size={18} /> : <Maximize2 size={18} />}
       </button>
     </div>
   </header>

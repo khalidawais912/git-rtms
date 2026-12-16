@@ -38,16 +38,16 @@ const VideoPanel = ({ project }: ProjectViewProps) => {
   const tabs = (
     <div className={styles.tabs} role="group" aria-label="Video source">
       <button type="button" aria-pressed={source === VideoSource.Drone} onClick={() => setSource(VideoSource.Drone)}>
-        <Drone size={18} aria-hidden="true" /> Drone
+        <Drone size={16} aria-hidden="true" /> Drone
       </button>
       <button type="button" aria-pressed={source === VideoSource.Live} onClick={() => setSource(VideoSource.Live)}>
-        <Video size={18} aria-hidden="true" /> Live
+        <Video size={16} aria-hidden="true" /> Live
       </button>
     </div>
   );
 
   return (
-    <Panel icon={<Drone size={22} />} title="Drone Videos & Live Stream" aside={tabs}>
+    <Panel icon={<Drone size={20} />} title="Drone Videos & Live Stream" aside={tabs}>
       {source === VideoSource.Live ? (
         <div className={styles.liveEmpty}>
           <Video size={36} aria-hidden="true" />

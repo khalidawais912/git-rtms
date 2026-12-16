@@ -21,7 +21,7 @@ const ProgressChart = ({ project }: ProjectViewProps) => {
 
   if (points.length === 0 || values.length === 0) {
     return (
-      <Panel icon={<ChartLine size={22} />} title="Project Analysis" subtitle="Progress since the start, in %">
+      <Panel icon={<ChartLine size={20} />} title="Project Analysis" subtitle="Progress since the start, in %">
         <p className={styles.empty}>No progress has been reported yet.</p>
       </Panel>
     );
@@ -39,7 +39,7 @@ const ProgressChart = ({ project }: ProjectViewProps) => {
   const last = points[points.length - 1];
 
   return (
-    <Panel icon={<ChartLine size={22} />} title="Project Analysis" subtitle="Progress since the start, in %">
+    <Panel icon={<ChartLine size={20} />} title="Project Analysis" subtitle="Progress since the start, in %">
       <ul className={styles.legend}>
         {TREND_LINES.map((l) => (
           <li key={l.key} data-line={l.key}>

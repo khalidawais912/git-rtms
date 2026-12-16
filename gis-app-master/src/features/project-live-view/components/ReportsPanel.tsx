@@ -6,7 +6,7 @@ import styles from "./ProjectLiveView.module.css";
 
 const ReportsPanel = ({ project }: ProjectViewProps) => (
   <Panel
-    icon={<Files size={22} />}
+    icon={<Files size={20} />}
     title="Reports"
     subtitle="Project report files"
     aside={<span className={styles.count}>{project.reports.length}</span>}

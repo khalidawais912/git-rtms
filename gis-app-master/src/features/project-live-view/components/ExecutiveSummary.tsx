@@ -10,7 +10,7 @@ const ExecutiveSummary = ({ project }: ProjectViewProps) => {
   const over = project.costOverrun !== undefined && project.costOverrun > 0;
 
   return (
-    <Panel icon={<ClipboardList size={22} />} title="Executive Summary">
+    <Panel icon={<ClipboardList size={20} />} title="Executive Summary">
       <ul className={styles.summary}>
         <li data-alert={count > 0}>
           <span className={styles.summaryIcon}>

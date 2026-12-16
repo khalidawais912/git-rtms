@@ -31,7 +31,7 @@ const ProjectLiveView = ({ id, visitId }: ProjectLiveViewProps) => {
         <div className={styles.failed}>
           <p>This project could not be loaded. Please try again.</p>
           <Link href="/projects-live-view" className={styles.back}>
-            <ArrowLeft size={20} aria-hidden="true" /> Back to Live Streaming
+            <ArrowLeft size={18} aria-hidden="true" /> Back to Live Streaming
           </Link>
         </div>
       ) : !project ? (

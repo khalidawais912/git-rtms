@@ -14,7 +14,7 @@ const WorkInProgress = ({ project }: ProjectViewProps) => {
   const photos = all ? project.photos : project.photos.slice(0, PHOTO_LIMIT);
 
   return (
-    <Panel icon={<Eye size={22} />} title="Work in Progress" subtitle="Site photos from the visit">
+    <Panel icon={<Eye size={20} />} title="Work in Progress" subtitle="Site photos from the visit">
       {photos.length === 0 ? (
         <p className={styles.empty}>No site photos were uploaded for this visit.</p>
       ) : (

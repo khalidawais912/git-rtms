@@ -27,7 +27,7 @@ const Index = ({ title, value, okText, badText, hint }: IndexCardProps) => {
 const MriStatus = ({ project }: ProjectViewProps) => {
   const section = LIVE_SECTIONS.find((s) => s.tone === project.tone);
   return (
-    <Panel icon={<GaugeIcon size={22} />} title="MRI Status" subtitle="Monitoring report score out of 100">
+    <Panel icon={<GaugeIcon size={20} />} title="MRI Status" subtitle="Monitoring report score out of 100">
       {project.score !== undefined && project.tone ? (
         <div className={styles.mri} data-tone={project.tone}>
           <Gauge score={project.score} tone={project.tone} />

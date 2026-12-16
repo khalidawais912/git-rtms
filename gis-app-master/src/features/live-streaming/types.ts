@@ -59,12 +59,6 @@ export interface LiveToolbarProps {
   counts: Record<LegendTone, number>;
 }
 
-export interface LiveStreamingFlag {
-  enabled: boolean;
-  roles: string[];
-  users: string[];
-}
-
 export interface LiveQuery {
   program: Program;
   filters: FilterData[];
