@@ -4,7 +4,7 @@ import { LegendTone } from "@/components/LegendItem/types";
 import { ArrowLeft, LayoutGrid, Maximize2, Minimize2, Moon, Sun, Video } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
-import { LIVE_PER_SECTION, LIVE_SECTIONS } from "../constants";
+import { LIVE_PER_ROW, LIVE_SECTIONS } from "../constants";
 import { LiveTheme } from "../enums";
 import { useFullscreen, useLiveReports, useLiveTheme } from "../hooks";
 import { DEFAULT_LIVE_QUERY } from "../link";
@@ -22,7 +22,7 @@ const LiveStreaming = ({ query = DEFAULT_LIVE_QUERY }: LiveStreamingProps) => {
   const fullscreen = useFullscreen(pageRef);
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState<LiveFilter>("all");
-  const [expanded, setExpanded] = useState<Partial<Record<LegendTone, boolean>>>({});
+  const [visible, setVisible] = useState<Partial<Record<LegendTone, number>>>({});
 
   const matching = useMemo(() => {
     const out = emptyReports();
@@ -49,7 +49,7 @@ const LiveStreaming = ({ query = DEFAULT_LIVE_QUERY }: LiveStreamingProps) => {
         </span>
         <div className={styles.heading}>
           <h1>Live Streaming</h1>
-          <p>Drone videos of the latest issued reports, up to {LIVE_PER_SECTION} per status · {PROGRAM_LABEL[query.program]}
+          <p>Drone videos of the latest issued reports · {PROGRAM_LABEL[query.program]}
             {query.filters.length > 0 && ` · ${query.filters.length} filter${query.filters.length === 1 ? "" : "s"} applied`}
           </p>
         </div>
@@ -90,8 +90,9 @@ const LiveStreaming = ({ query = DEFAULT_LIVE_QUERY }: LiveStreamingProps) => {
             key={section.tone}
             section={section}
             reports={matching[section.tone]}
-            expanded={!!expanded[section.tone]}
-            onToggle={() => setExpanded((now) => ({ ...now, [section.tone]: !now[section.tone] }))}
+            visible={visible[section.tone] ?? LIVE_PER_ROW}
+            onMore={() => setVisible((now) => ({ ...now, [section.tone]: (now[section.tone] ?? LIVE_PER_ROW) + LIVE_PER_ROW }))}
+            onLess={() => setVisible((now) => ({ ...now, [section.tone]: LIVE_PER_ROW }))}
           />
         ))
       )}

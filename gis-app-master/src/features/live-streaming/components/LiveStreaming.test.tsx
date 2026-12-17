@@ -31,10 +31,11 @@ describe("LiveStreaming", () => {
     fetchLiveReports.mockResolvedValue(data());
   });
 
-  it("shows one section per status with counts, up to 8 cards each, and no list view", async () => {
+  it("shows one row of 3 cards per status, with counts, and no list view", async () => {
     render(<LiveStreaming />);
     const good = await screen.findByRole("region", { name: "Good" });
-    expect(within(good).getAllByRole("article")).toHaveLength(8);
+    expect(within(good).getAllByRole("article")).toHaveLength(3);
+    expect(within(good).getByText("3 of 10")).toBeTruthy();
     expect(screen.getByRole("region", { name: "Average" }).textContent).toContain("No average reports found.");
     expect(screen.getByRole("button", { name: /Marginal\s*1/ })).toBeTruthy();
     expect(screen.getByRole("button", { name: /Good\s*10/ })).toBeTruthy();
@@ -42,8 +43,17 @@ describe("LiveStreaming", () => {
     expect(fetchLiveReports).toHaveBeenCalledWith({ program: "cmInitiative", filters: [] });
     expect(screen.queryByText("List")).toBeNull();
 
-    fireEvent.click(within(good).getByRole("button", { name: /View all Good reports/ }));
+    const more = () => within(good).getByRole("button", { name: "Show more Good reports" });
+    fireEvent.click(more());
+    expect(within(good).getAllByRole("article")).toHaveLength(6);
+    fireEvent.click(more());
+    fireEvent.click(more());
     expect(within(good).getAllByRole("article")).toHaveLength(10);
+    expect(within(good).queryByRole("button", { name: "Show more Good reports" })).toBeNull();
+
+    fireEvent.click(within(good).getByRole("button", { name: /Show less/ }));
+    expect(within(good).getAllByRole("article")).toHaveLength(3);
+    expect(within(screen.getByRole("region", { name: "Marginal" })).queryByRole("button", { name: /Show more|Show less/ })).toBeNull();
   });
 
   it("filters by status and by search text", async () => {

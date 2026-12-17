@@ -47,8 +47,9 @@ export interface StreamCardProps {
 export interface StatusSectionProps {
   section: LiveSectionConfig;
   reports: LiveReport[];
-  expanded: boolean;
-  onToggle: () => void;
+  visible: number;
+  onMore: () => void;
+  onLess: () => void;
 }
 
 export interface LiveToolbarProps {

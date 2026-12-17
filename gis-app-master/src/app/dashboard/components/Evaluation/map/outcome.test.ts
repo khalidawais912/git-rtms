@@ -48,7 +48,17 @@ describe("evaluation map pins", () => {
     const pins = projectPins([project({}), project({ evaluationProjectId: 2, latitude: null })]);
     expect(pins).toHaveLength(1);
     expect(pins[0]).toMatchObject({ key: "p1", name: "Road", color: OUTCOME_COLOR[EvaluationOutcome.PartiallySuccessful], shape: "pin" });
-    expect(pins[0].facts).toContainEqual({ label: "Rating", value: 61.3 });
+    expect(pins[0].facts).toEqual([
+      { label: "Evaluator visits", value: 2 },
+      { label: "Rating", value: 61.3 },
+    ]);
+    expect(pins[0]).toMatchObject({
+      kicker: "Lahore District",
+      status: { label: "Partially Successful", outcome: EvaluationOutcome.PartiallySuccessful },
+      report: { title: "Evaluation Report", hint: "Against submitted PC-IV" },
+    });
+    expect(projectPins([project({ projectType: "Single" })])[0].facts[1]).toEqual({ label: "Project type", value: "Single" });
+    expect(projectPins([project({})], "impact")[0].report).toEqual({ title: "Impact Evaluation", hint: "Against submitted PC-V" });
     expect(projectPins([project({ result: "Not Successful" })], "impact")[0]).toMatchObject({ key: "ip1", shape: "diamond", color: OUTCOME_COLOR[EvaluationOutcome.NotSuccessful] });
   });
 

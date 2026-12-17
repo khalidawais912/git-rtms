@@ -1,7 +1,7 @@
 import { LegendTone } from "@/components/LegendItem/types";
 import { LiveSectionConfig } from "./types";
 
-export const LIVE_PER_SECTION = 8;
+export const LIVE_PER_ROW = 3;
 
 export const LIVE_THEME_KEY = "rtmes.liveStreaming.theme";
 

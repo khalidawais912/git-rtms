@@ -1,12 +1,13 @@
-import { ChevronRight } from "lucide-react";
-import { LIVE_PER_SECTION } from "../constants";
+import { ChevronUp, Ellipsis } from "lucide-react";
+import { LIVE_PER_ROW } from "../constants";
 import { StatusSectionProps } from "../types";
 import styles from "./LiveStreaming.module.css";
 import StreamCard from "./StreamCard";
 import ToneIcon from "./ToneIcon";
 
-const StatusSection = ({ section, reports, expanded, onToggle }: StatusSectionProps) => {
-  const shown = expanded ? reports : reports.slice(0, LIVE_PER_SECTION);
+const StatusSection = ({ section, reports, visible, onMore, onLess }: StatusSectionProps) => {
+  const shown = reports.slice(0, visible);
+  const left = reports.length - shown.length;
   const headingId = `live-${section.tone}`;
 
   return (
@@ -19,11 +20,10 @@ const StatusSection = ({ section, reports, expanded, onToggle }: StatusSectionPr
           <h2 id={headingId}>{section.title}</h2>
           <p>{section.range}</p>
         </div>
-        {reports.length > LIVE_PER_SECTION && (
-          <button type="button" className={styles.viewAll} onClick={onToggle}>
-            {expanded ? `Show latest ${LIVE_PER_SECTION}` : `View all ${section.title} reports`}
-            <ChevronRight size={18} aria-hidden="true" />
-          </button>
+        {reports.length > 0 && (
+          <span className={styles.shownCount}>
+            {shown.length} of {reports.length}
+          </span>
         )}
       </header>
 
@@ -34,6 +34,24 @@ const StatusSection = ({ section, reports, expanded, onToggle }: StatusSectionPr
           {shown.map((report) => (
             <StreamCard key={`${report.id}-${report.visitId}-${report.gsNo}`} report={report} />
           ))}
+        </div>
+      )}
+
+      {(left > 0 || shown.length > LIVE_PER_ROW) && (
+        <div className={styles.moreRow}>
+          {left > 0 && (
+            <button type="button" className={styles.more} onClick={onMore} aria-label={`Show more ${section.title} reports`}>
+              <Ellipsis size={18} aria-hidden="true" />
+              More
+              <small>{left} more</small>
+            </button>
+          )}
+          {shown.length > LIVE_PER_ROW && (
+            <button type="button" className={styles.less} onClick={onLess}>
+              <ChevronUp size={18} aria-hidden="true" />
+              Show less
+            </button>
+          )}
         </div>
       )}
     </section>
