@@ -1,6 +1,7 @@
 import { LegendTone } from "@/components/LegendItem/types";
 import { Attributes, DetailedAnalysis, Groups, SingleProjectDashboard } from "@/app/projects-live-view/types";
 import { ReactNode } from "react";
+import { PanelSize } from "./enums";
 
 export type SourceValue = Attributes["values"][number];
 
@@ -51,6 +52,10 @@ export interface ProjectView {
   score?: number;
   plannedStart?: string;
   plannedEnd?: string;
+  actualStart?: string;
+  reHired?: string;
+  reDelayDays?: number;
+  coordinates?: [number, number];
   officer: string;
   reportNumber?: number;
   visitDate?: string;
@@ -88,8 +93,17 @@ export interface PanelProps {
   icon: ReactNode;
   title: string;
   subtitle?: string;
+  detail?: string;
+  size?: PanelSize;
   aside?: ReactNode;
   children: ReactNode;
+}
+
+export interface ProgressBarProps {
+  value?: number;
+  marker?: number;
+  tone: string;
+  label: string;
 }
 
 export interface MeterProps {
@@ -98,17 +112,6 @@ export interface MeterProps {
   percent: number;
   tone: string;
   note?: ReactNode;
-}
-
-export interface GaugeZone {
-  tone: LegendTone;
-  from: number;
-  to: number;
-}
-
-export interface GaugeProps {
-  score: number;
-  tone: LegendTone;
 }
 
 export interface ProjectHeaderProps {
@@ -125,10 +128,21 @@ export interface VideoThumbProps {
   onSelect: () => void;
 }
 
-export interface IndexCardProps {
-  title: string;
+export interface LocationMapProps {
+  position: [number, number];
+  label: string;
+}
+
+export interface IndexRowProps {
+  rule: string;
+  name: string;
   value?: number;
   okText: string;
   badText: string;
-  hint: string;
+}
+
+export interface ProgressRowProps {
+  label: string;
+  value?: number;
+  tone: string;
 }

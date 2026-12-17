@@ -100,6 +100,16 @@ const photoCaption = (attr: SourceAttribute, value: SourceValue, group: SourceGr
   return label || text(group.name);
 };
 
+const DAY_MS = 86400000;
+
+export const parseCoordinates = (value: unknown): [number, number] | undefined => {
+  const nums = text(value).match(/-?\d+(?:\.\d+)?/g)?.map(Number) ?? [];
+  if (nums.length < 2) return undefined;
+  const [lat, lng] = nums;
+  if (Math.abs(lat) > 90 || Math.abs(lng) > 180 || (lat === 0 && lng === 0)) return undefined;
+  return [lat, lng];
+};
+
 const fileName = (path: string) => decodeURIComponent(path.split(/[\\/]/).pop() ?? path);
 
 export const buildProjectView = (data: SourceProject, visitId: number): ProjectView => {
@@ -135,6 +145,11 @@ export const buildProjectView = (data: SourceProject, visitId: number): ProjectV
   const tone = toneFromRemark(current?.mriRemark) ?? (score !== undefined ? toneFromScore(score) : undefined);
 
   const plannedStart = toIsoDay(p((l) => l === "planned start date"));
+  const actualStart = toIsoDay(p((l) => l === "actual start date"));
+  const reHiredText = text(p((l) => l === "re hired date" || l.includes("appointment date")));
+  const reHired = toIsoDay(reHiredText);
+  const reDelayDays =
+    reHired && actualStart ? Math.round((timeOf(reHired) - timeOf(actualStart)) / DAY_MS) : undefined;
   const trend: TrendPoint[] = upToNow.map((d) => ({
     date: toIsoDay(d.visitDate) ?? "",
     planned: num(d.actualPlannedProject),
@@ -181,6 +196,10 @@ export const buildProjectView = (data: SourceProject, visitId: number): ProjectV
     score,
     plannedStart,
     plannedEnd: toIsoDay(p((l) => l === "planned end date")),
+    actualStart,
+    reHired: reHired ?? (reHiredText && !/^[-–]$/.test(reHiredText) ? reHiredText : undefined),
+    reDelayDays,
+    coordinates: parseCoordinates(data.locationCoordinates),
     officer: text(current?.officerName),
     reportNumber: current ? issued.indexOf(current) + 1 : undefined,
     visitDate: toIsoDay(current?.visitDate) ?? toIsoDay(attrValue(main, (l) => l === "visit date", visitId)),

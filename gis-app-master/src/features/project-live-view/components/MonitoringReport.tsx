@@ -6,7 +6,7 @@ import Panel from "./Panel";
 import styles from "./ProjectLiveView.module.css";
 
 const MonitoringReport = ({ project }: ProjectViewProps) => (
-  <Panel icon={<FileText size={20} />} title="Monitoring report">
+  <Panel icon={<FileText size={18} />} title="Monitoring report">
     <dl className={styles.reportGrid}>
       <div className={styles.wide}>
         <dt>Sponsoring Ministry / Agency</dt>
@@ -28,8 +28,8 @@ const MonitoringReport = ({ project }: ProjectViewProps) => (
         </dd>
       </div>
       <div>
-        <dt>Monitoring Report</dt>
-        <dd>{project.reportNumber ? ordinal(project.reportNumber) : "–"}</dd>
+        <dt>Monitoring Reports</dt>
+        <dd>{project.reportNumber ? `${ordinal(project.reportNumber)} Monitoring Report` : "–"}</dd>
       </div>
       <div>
         <dt>Visit Date</dt>

@@ -3,6 +3,7 @@ import { ArrowRight, Eye, MapPin, Pause, Play } from "lucide-react";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { LIVE_TONE_TITLE } from "../constants";
+import { useAutoplayInView } from "../hooks";
 import { StreamCardProps } from "../types";
 import { formatCost, formatDay, formatDuration, initials } from "../utils";
 import styles from "./LiveStreaming.module.css";
@@ -12,6 +13,7 @@ const StreamCard = ({ report }: StreamCardProps) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [duration, setDuration] = useState("");
   const [playing, setPlaying] = useState(false);
+  useAutoplayInView(videoRef);
 
   const togglePlay = () => {
     const video = videoRef.current;
@@ -28,6 +30,7 @@ const StreamCard = ({ report }: StreamCardProps) => {
           className={styles.video}
           src={report.video}
           preload="metadata"
+          autoPlay
           muted
           loop
           playsInline
@@ -59,14 +62,18 @@ const StreamCard = ({ report }: StreamCardProps) => {
             <b>GS NO.</b>
             <span>{report.gsNo || "–"}</span>
           </span>
-          <span className={styles.department}>{report.department}</span>
+          <span className={styles.department} title={report.department}>
+            {report.department}
+          </span>
         </div>
 
-        <h3 className={styles.title}>{report.projectName}</h3>
+        <h3 className={styles.title} title={report.projectName}>
+          {report.projectName}
+        </h3>
         {report.location && (
           <p className={styles.location}>
             <MapPin size={17} aria-hidden="true" />
-            {report.location}
+            <span>{report.location}</span>
           </p>
         )}
 

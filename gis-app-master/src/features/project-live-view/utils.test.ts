@@ -1,7 +1,7 @@
 import { LegendTone } from "@/components/LegendItem/types";
 import { describe, expect, it } from "vitest";
 import { PROJECT_FIXTURE } from "./fixture.test-data";
-import { buildProjectView, num, ordinal, ratio, toIsoDay, toneFromScore } from "./utils";
+import { buildProjectView, num, ordinal, parseCoordinates, ratio, toIsoDay, toneFromScore } from "./utils";
 
 describe("helpers", () => {
   it("reads numbers with commas, report dates and ordinals", () => {
@@ -81,5 +81,19 @@ describe("buildProjectView", () => {
     const empty = buildProjectView({ id: 1, name: "", groups: [] } as never, 5);
     expect(empty).toMatchObject({ name: "Untitled project", gsNo: "", tone: undefined, score: undefined, trend: [], videos: [], photos: [], reports: [] });
     expect(empty.reportNumber).toBeUndefined();
+  });
+});
+
+describe("parseCoordinates", () => {
+  it("reads a latitude and longitude pair", () => {
+    expect(parseCoordinates("31.5656822, 74.3141829")).toEqual([31.5656822, 74.3141829]);
+    expect(parseCoordinates("lat: 33.65 long: 73.08")).toEqual([33.65, 73.08]);
+  });
+
+  it("ignores missing or impossible values", () => {
+    expect(parseCoordinates(null)).toBeUndefined();
+    expect(parseCoordinates("0,0")).toBeUndefined();
+    expect(parseCoordinates("120, 74")).toBeUndefined();
+    expect(parseCoordinates("Lahore")).toBeUndefined();
   });
 });

@@ -5,10 +5,10 @@ import { fixed } from "../utils";
 import Panel from "./Panel";
 import styles from "./ProjectLiveView.module.css";
 
-const W = 640;
-const H = 280;
-const LEFT = 44;
-const RIGHT = 72;
+const W = 420;
+const H = 230;
+const LEFT = 40;
+const RIGHT = 56;
 const TOP = 16;
 const BOTTOM = 34;
 
@@ -21,7 +21,7 @@ const ProgressChart = ({ project }: ProjectViewProps) => {
 
   if (points.length === 0 || values.length === 0) {
     return (
-      <Panel icon={<ChartLine size={20} />} title="Project Analysis" subtitle="Progress since the start, in %">
+      <Panel icon={<ChartLine size={18} />} title="Project Analysis">
         <p className={styles.empty}>No progress has been reported yet.</p>
       </Panel>
     );
@@ -39,7 +39,7 @@ const ProgressChart = ({ project }: ProjectViewProps) => {
   const last = points[points.length - 1];
 
   return (
-    <Panel icon={<ChartLine size={20} />} title="Project Analysis" subtitle="Progress since the start, in %">
+    <Panel icon={<ChartLine size={18} />} title="Project Analysis">
       <ul className={styles.legend}>
         {TREND_LINES.map((l) => (
           <li key={l.key} data-line={l.key}>
@@ -61,7 +61,7 @@ const ProgressChart = ({ project }: ProjectViewProps) => {
           <g key={l.key} data-line={l.key}>
             <polyline points={line(l.key)} className={styles.series} data-dashed={l.dashed} />
             {points.map((p, i) =>
-              p[l.key] === undefined ? null : <circle key={`${l.key}-${p.date}`} cx={x(i)} cy={y(p[l.key]!)} r={3.5} className={styles.dot} />,
+              p[l.key] === undefined ? null : <circle key={`${l.key}-${p.date}`} cx={x(i)} cy={y(p[l.key]!)} r={2.5} className={styles.dot} />,
             )}
             {last[l.key] !== undefined && (
               <text x={x(points.length - 1) + 8} y={y(last[l.key]!) + 4} className={styles.endLabel}>

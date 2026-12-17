@@ -20,12 +20,13 @@ describe("ProjectLiveView", () => {
     expect(fetchProjectDashboard).toHaveBeenCalledWith(7, 20);
     expect(screen.getByRole("link", { name: /Back to Live Streaming/ }).getAttribute("href")).toBe("/projects-live-view");
 
-    expect(within(panel("MRI Status")).getByRole("img", { name: "MRI score 92 out of 100" })).toBeTruthy();
-    expect(within(panel("MRI Status")).getByText("On schedule")).toBeTruthy();
-    expect(within(panel("MRI Status")).getByText("No cost overrun")).toBeTruthy();
+    const mri = panel("MRI Status");
+    expect(within(mri).getByText("92")).toBeTruthy();
+    expect(within(mri).getByText("On Schedule")).toBeTruthy();
+    expect(within(mri).getByText(/^SPI=/)).toBeTruthy();
 
     const report = panel("Monitoring report");
-    expect(within(report).getByText("2nd")).toBeTruthy();
+    expect(within(report).getByText("2nd Monitoring Report")).toBeTruthy();
     expect(within(report).getByText("Muhammad Kashif")).toBeTruthy();
     expect(within(report).getByText("28 Nov 2026")).toBeTruthy();
 
@@ -34,10 +35,21 @@ describe("ProjectLiveView", () => {
     expect(within(summary).getByText("None")).toBeTruthy();
     expect(within(summary).getByText(/Rs 1,011.70 M over/)).toBeTruthy();
 
-    expect(within(panel("Physical & Financial Progress")).getByText(/6.0 points/)).toBeTruthy();
-    expect(within(panel("Financial Progress")).getByText("Capital 73.8%")).toBeTruthy();
+    expect(within(panel("Physical & Financial Progress")).getByText("Planned Physical Progress")).toBeTruthy();
+    expect(within(panel("Financial Progress")).getByText("Capital Cost 73.8%")).toBeTruthy();
+    expect(within(panel("Financial Progress")).getByText("Allocation of Total Cost of PC-I")).toBeTruthy();
     expect(within(panel("Reports")).getAllByRole("link")).toHaveLength(2);
     expect(within(panel("Work in Progress")).getAllByRole("img")).toHaveLength(3);
+  });
+
+  it("opens a panel in a larger view and closes it again", async () => {
+    render(<ProjectLiveView id={7} visitId={20} />);
+    const summary = await screen.findByRole("region", { name: "Executive Summary" });
+    expect(summary.dataset.expanded).toBe("false");
+    fireEvent.click(within(summary).getByRole("button", { name: "Expand Executive Summary" }));
+    expect(summary.dataset.expanded).toBe("true");
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(summary.dataset.expanded).toBe("false");
   });
 
   it("switches between drone and live, and between the visit videos", async () => {
@@ -46,7 +58,7 @@ describe("ProjectLiveView", () => {
     expect(within(videos).getByText("Drone video · 24 Nov 2026")).toBeTruthy();
     fireEvent.click(within(videos).getByRole("button", { name: /01 Jun 2025/ }));
     expect(within(videos).getByText("Drone video · 01 Jun 2025")).toBeTruthy();
-    fireEvent.click(within(videos).getByRole("button", { name: /Live/ }));
+    fireEvent.click(within(videos).getByRole("button", { name: "Live" }));
     expect(within(videos).getByText(/No live stream/)).toBeTruthy();
   });
 

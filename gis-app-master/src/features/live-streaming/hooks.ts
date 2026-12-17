@@ -71,3 +71,19 @@ export const useFullscreen = (ref: RefObject<HTMLElement>) => {
 
   return { active, toggle };
 };
+
+export const useAutoplayInView = (ref: RefObject<HTMLVideoElement>) => {
+  useEffect(() => {
+    const video = ref.current;
+    if (!video || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) void video.play()?.catch(() => undefined);
+        else video.pause();
+      },
+      { threshold: 0.4 },
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, [ref]);
+};
