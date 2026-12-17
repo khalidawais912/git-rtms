@@ -29,9 +29,10 @@ interface Props {
   selectedDistrictName?: string;
   onSelectDistrict: (districtName: string) => void;
   onClearDistrict: () => void;
+  liveHref: string;
 }
 
-const VisitsMap = ({ districts, selectedDistrictName, onSelectDistrict, onClearDistrict }: Props) => {
+const VisitsMap = ({ districts, selectedDistrictName, onSelectDistrict, onClearDistrict, liveHref }: Props) => {
   const router = useRouter();
   const cardRef = useRef<HTMLDivElement>(null);
   const [baseLayer, setBaseLayer] = useState<BaseLayer>("map");
@@ -115,7 +116,7 @@ const VisitsMap = ({ districts, selectedDistrictName, onSelectDistrict, onClearD
             </button>
           ))}
         </div>
-        <Link href="/projects-live-view" target="_blank" className={styles.liveBtn}>
+        <Link href={liveHref} target="_blank" className={styles.liveBtn}>
           <span className={styles.liveDot} />
           Live Streaming
         </Link>

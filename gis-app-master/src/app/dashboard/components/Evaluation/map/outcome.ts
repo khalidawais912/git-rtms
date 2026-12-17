@@ -25,21 +25,26 @@ export const projectPins = (items: EvaluatedProjectMapItem[], kind: OutcomeKind 
     const lng = parseFloat(p.longitude ?? "");
     if (!Number.isFinite(lat) || !Number.isFinite(lng)) return [];
     const outcome = resultOutcome(p.result);
-    const place = [p.districtName, p.divisionName && `${p.divisionName} Division`].filter(Boolean).join(" · ") || "Project";
+    const impact = kind === "impact";
+    const type = (p.projectType ?? "").trim();
     return [
       {
-        key: `${kind === "impact" ? "ip" : "p"}${p.evaluationProjectId}`,
+        key: `${impact ? "ip" : "p"}${p.evaluationProjectId}`,
         lat,
         lng,
         color: outcome ? OUTCOME_COLOR[outcome] : p.colorHex || undefined,
-        shape: kind === "impact" ? "diamond" : "pin",
-        kicker: kind === "impact" ? `Impact evaluation · ${place}` : place,
+        shape: impact ? "diamond" : "pin",
+        kicker: p.districtName ? `${p.districtName} District` : p.divisionName ? `${p.divisionName} Division` : "Project",
         name: p.projectName || p.gsNo || `Project ${p.evaluationProjectId}`,
+        status: outcome ? { label: OUTCOME_LABEL[outcome], outcome } : undefined,
+        report: impact
+          ? { title: "Impact Evaluation", hint: "Against submitted PC-V" }
+          : { title: "Evaluation Report", hint: "Against submitted PC-IV" },
         facts: [
-          { label: "Result", value: p.result || (outcome ? OUTCOME_LABEL[outcome] : "–") },
-          { label: "Rating", value: Number.isFinite(p.rating) ? Math.round(p.rating * 10) / 10 : "–" },
-          { label: "Visits", value: p.visitCount },
-          { label: "Reports", value: p.submittedReports },
+          { label: "Evaluator visits", value: p.visitCount ?? 0 },
+          type
+            ? { label: "Project type", value: type }
+            : { label: "Rating", value: Number.isFinite(p.rating) ? Math.round(p.rating * 10) / 10 : "–" },
         ],
       },
     ];
@@ -61,6 +66,7 @@ export const outcomePins = (districts: DistrictList[], kind: OutcomeKind = "eval
         shape: kind === "impact" ? "diamond" : "pin",
         kicker: kind === "impact" ? `Impact evaluation · ${division}` : division,
         name: d.districtName,
+        status: { label: OUTCOME_LABEL[outcome], outcome },
         facts: [
           { label: OUTCOME_LABEL[EvaluationOutcome.Successful], value: d.successful },
           { label: OUTCOME_LABEL[EvaluationOutcome.PartiallySuccessful], value: d.partiallySuccessful },

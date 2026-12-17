@@ -1,8 +1,10 @@
 "use client";
+import { FileSearch } from "lucide-react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { Fragment, useEffect, useMemo } from "react";
 import { MapContainer, Marker, TileLayer, Tooltip, useMap, ZoomControl } from "react-leaflet";
+import { EvaluationOutcome } from "../outcomes";
 import styles from "./EvaluationLeafletMap.module.css";
 
 export interface MapPin {
@@ -13,6 +15,8 @@ export interface MapPin {
   shape?: "pin" | "diamond";
   kicker: string;
   name: string;
+  status?: { label: string; outcome: EvaluationOutcome };
+  report?: { title: string; hint: string };
   facts: { label: string; value: string | number }[];
 }
 
@@ -101,17 +105,39 @@ const EvaluationLeafletCanvas = ({ pins, baseLayer = "map", className = styles.m
         <Marker key={pin.key} position={[pin.lat, pin.lng]} icon={(pin.shape === "diamond" ? diamondIcon : pinIcon)(pin.color ?? PIN_COLOR)} riseOnHover>
           <Tooltip className={styles.tip} direction="top" opacity={1}>
             <div className={styles.tipHead}>
-              <small>{pin.kicker}</small>
+              <div className={styles.tipTop}>
+                <small>{pin.kicker}</small>
+                {pin.status && (
+                  <span className={styles.tipStatus} data-outcome={pin.status.outcome}>
+                    {pin.status.label}
+                  </span>
+                )}
+              </div>
               <h4>{pin.name}</h4>
             </div>
-            {pin.facts.length > 0 && (
+            {(pin.report || pin.facts.length > 0) && (
               <div className={styles.tipBody}>
-                {pin.facts.map((f) => (
-                  <div key={f.label}>
-                    <b>{f.value}</b>
-                    {f.label}
+                {pin.report && (
+                  <div className={styles.tipReport}>
+                    <span className={styles.tipReportIcon}>
+                      <FileSearch size={16} aria-hidden="true" />
+                    </span>
+                    <div>
+                      <b>{pin.report.title}</b>
+                      <small>{pin.report.hint}</small>
+                    </div>
                   </div>
-                ))}
+                )}
+                {pin.facts.length > 0 && (
+                  <div className={styles.tipFacts}>
+                    {pin.facts.map((f) => (
+                      <div key={f.label}>
+                        <b>{f.value}</b>
+                        <small>{f.label}</small>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
           </Tooltip>

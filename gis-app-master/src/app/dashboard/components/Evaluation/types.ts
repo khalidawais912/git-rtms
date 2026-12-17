@@ -36,6 +36,7 @@ export interface EvaluatedProjectMapItem {
   colorHex: string | null;
   submittedReports: number;
   visitCount: number;
+  projectType?: string | null;
 }
 
 export type OutcomeKind = "evaluation" | "impact";

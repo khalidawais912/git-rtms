@@ -1,7 +1,11 @@
-import ProjectsLiveView from "./components/ProjectsLiveView";
+import { LiveSearchParams, LiveStreaming, readLiveQuery } from "@/features/live-streaming";
 
-const ProjectsLiveViewPage = () => {
-  return <ProjectsLiveView />;
-};
+interface Props {
+  searchParams: Promise<LiveSearchParams>;
+}
+
+const ProjectsLiveViewPage = async ({ searchParams }: Props) => (
+  <LiveStreaming query={readLiveQuery(await searchParams)} />
+);
 
 export default ProjectsLiveViewPage;
