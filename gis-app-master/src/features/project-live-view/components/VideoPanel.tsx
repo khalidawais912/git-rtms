@@ -22,6 +22,7 @@ const VideoThumb = ({ video, active, onSelect }: VideoThumbProps) => {
         playsInline
         onLoadedMetadata={(e) => setDuration(formatDuration(e.currentTarget.duration))}
       />
+      {active && <span className={styles.playing}>Playing</span>}
       <span className={styles.thumbDate}>{video.date ? formatDay(video.date) : video.caption}</span>
       {duration && <span className={styles.thumbTime}>{duration}</span>}
     </button>
@@ -38,16 +39,16 @@ const VideoPanel = ({ project }: ProjectViewProps) => {
   const tabs = (
     <div className={styles.tabs} role="group" aria-label="Video source">
       <button type="button" aria-pressed={source === VideoSource.Drone} onClick={() => setSource(VideoSource.Drone)}>
-        <Drone size={16} aria-hidden="true" /> Drone
+        <Drone size={15} aria-hidden="true" /> Drone
       </button>
       <button type="button" aria-pressed={source === VideoSource.Live} onClick={() => setSource(VideoSource.Live)}>
-        <Video size={16} aria-hidden="true" /> Live
+        <Video size={15} aria-hidden="true" /> Live
       </button>
     </div>
   );
 
   return (
-    <Panel icon={<Drone size={20} />} title="Drone Videos & Live Stream" aside={tabs}>
+    <Panel icon={<Drone size={18} />} title="Drone Videos & Live Stream" aside={tabs}>
       {source === VideoSource.Live ? (
         <div className={styles.liveEmpty}>
           <Video size={36} aria-hidden="true" />
@@ -56,9 +57,9 @@ const VideoPanel = ({ project }: ProjectViewProps) => {
       ) : (
         <>
           <div className={styles.player}>
-            <video key={current.path} src={srcOf(current)} controls playsInline preload="metadata" />
+            <video key={current.path} src={srcOf(current)} controls autoPlay muted loop playsInline preload="metadata" />
             <span className={styles.playerTag}>
-              <Drone size={16} aria-hidden="true" />
+              <Drone size={14} aria-hidden="true" />
               {sample ? "Sample video · no drone video uploaded" : `Drone video${current.date ? ` · ${formatDay(current.date)}` : ""}`}
             </span>
           </div>

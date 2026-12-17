@@ -1,43 +1,55 @@
-import { Scale } from "lucide-react";
-import { ProjectViewProps } from "../types";
-import { fixed } from "../utils";
-import Meter from "./Meter";
+import { ArrowLeftRight } from "lucide-react";
+import { ProgressRowProps, ProjectViewProps } from "../types";
+import { PanelSize } from "../enums";
 import Panel from "./Panel";
+import ProgressBar from "./ProgressBar";
 import styles from "./ProjectLiveView.module.css";
 
-const gapText = (gap: number, ahead: string, behind: string) =>
-  Math.abs(gap) < 0.05 ? "on par with" : gap > 0 ? ahead : behind;
+const percent = (value?: number) => (value === undefined ? "–" : `${value.toFixed(2)}%`);
+
+const ProgressRow = ({ label, value, tone }: ProgressRowProps) => (
+  <li data-row={tone}>
+    <span>{label}</span>
+    <b>{percent(value)}</b>
+  </li>
+);
 
 const PhysicalFinancial = ({ project }: ProjectViewProps) => {
   const { achievedPhysical: achieved, plannedPhysical: planned, financialProgress: financial } = project;
-  const vsPlan = achieved !== undefined && planned !== undefined ? achieved - planned : undefined;
-  const vsFinance = achieved !== undefined && financial !== undefined ? achieved - financial : undefined;
+  const lag = achieved !== undefined && planned !== undefined ? planned - achieved : undefined;
+  const lead = achieved !== undefined && financial !== undefined ? achieved - financial : undefined;
 
   return (
-    <Panel icon={<Scale size={20} />} title="Physical & Financial Progress" subtitle="Against the plan and the PC-I cost">
-      <Meter
-        label="Physical progress"
-        value={`${fixed(achieved)}%`}
-        percent={achieved ?? 0}
-        tone="achieved"
-        note={
-          <span className={styles.splitNote}>
-            <span>Achieved {fixed(achieved)}%</span>
-            <span>Planned {fixed(planned)}%</span>
-          </span>
-        }
-      />
-      {vsPlan !== undefined && (
-        <p className={styles.callout} data-good={vsPlan >= 0}>
-          <b>{fixed(Math.abs(vsPlan))} points</b> {gapText(vsPlan, "ahead of", "behind")} the planned progress
-        </p>
-      )}
-      <Meter label="Financial progress of the PC-I cost" value={`${fixed(financial)}%`} percent={financial ?? 0} tone="financial" />
-      {vsFinance !== undefined && (
-        <p className={styles.callout}>
-          Physical progress is <b>{fixed(Math.abs(vsFinance))} points {gapText(vsFinance, "ahead of", "behind")}</b> financial progress
-        </p>
-      )}
+    <Panel icon={<ArrowLeftRight size={18} />} title="Physical & Financial Progress" size={PanelSize.Small}>
+      <h3 className={styles.groupTitle}>Physical Progress</h3>
+      <div className={styles.extraBlock}>
+        <ProgressBar value={achieved} marker={planned} tone="achieved" label={`Actual physical progress ${achieved ?? 0}% against the planned ${planned ?? 0}%`} />
+      </div>
+      <ul className={styles.rows}>
+        <ProgressRow label="Planned Physical Progress" value={planned} tone="planned" />
+        <ProgressRow label="Actual Physical Progress" value={achieved} tone="achieved" />
+        <ProgressRow
+          label={lag !== undefined && lag < 0 ? "Lead in Physical Progress" : "Lag in Physical Progress"}
+          value={lag === undefined ? undefined : Math.abs(lag)}
+          tone="lag"
+        />
+      </ul>
+      <h3 className={styles.groupTitle}>Financial Progress</h3>
+      <div className={styles.extraBlock}>
+        <ProgressBar value={financial} tone="financial" label={`Actual financial progress ${financial ?? 0}%`} />
+      </div>
+      <ul className={styles.rows}>
+        <ProgressRow label="Actual Financial Progress" value={financial} tone="financial" />
+        <ProgressRow
+          label="Actual Physical Progress vs Actual Financial Progress"
+          value={lead === undefined ? undefined : Math.abs(lead)}
+          tone="lead"
+        />
+      </ul>
+      <ul className={styles.rowLegend}>
+        <li data-row="lag">Behind in Planned Physical Progress V/S Achieved Physical Progress</li>
+        <li data-row="lead">Lead in Achieved Physical Progress V/S Achieved Financial Progress</li>
+      </ul>
     </Panel>
   );
 };

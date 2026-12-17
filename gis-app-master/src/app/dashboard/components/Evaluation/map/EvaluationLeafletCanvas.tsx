@@ -70,6 +70,84 @@ const ViewController = () => {
   return null;
 };
 
+const TIP_WIDTH = 300;
+const TIP_HEIGHT = 250;
+
+const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);
+
+const placeTooltip = (map: L.Map, marker: L.Marker) => {
+  const tooltip = marker.getTooltip();
+  if (!tooltip) return;
+  const point = map.latLngToContainerPoint(marker.getLatLng());
+  const size = map.getSize();
+  const half = TIP_WIDTH / 2 + 12;
+  const anchorY = point.y - 34;
+  const sideOffset = clamp(anchorY, TIP_HEIGHT / 2 + 8, Math.max(TIP_HEIGHT / 2 + 8, size.y - TIP_HEIGHT / 2 - 8)) - anchorY;
+  let direction: L.Direction = anchorY < TIP_HEIGHT + 12 ? "bottom" : "top";
+  let offset: L.PointExpression = direction === "bottom" ? [0, 40] : [0, 0];
+  if (point.x < half) {
+    direction = "right";
+    offset = [16, sideOffset];
+  } else if (point.x > size.x - half) {
+    direction = "left";
+    offset = [-16, sideOffset];
+  }
+  tooltip.options.direction = direction;
+  tooltip.options.offset = offset;
+  tooltip.update();
+};
+
+const PinMarker = ({ pin }: { pin: MapPin }) => {
+  const map = useMap();
+  return (
+    <Marker
+      position={[pin.lat, pin.lng]}
+      icon={(pin.shape === "diamond" ? diamondIcon : pinIcon)(pin.color ?? PIN_COLOR)}
+      riseOnHover
+      eventHandlers={{ tooltipopen: (e) => placeTooltip(map, e.target as L.Marker) }}
+    >
+      <Tooltip className={styles.tip} direction="top" opacity={1}>
+        <div className={styles.tipHead}>
+          <div className={styles.tipTop}>
+            <small>{pin.kicker}</small>
+            {pin.status && (
+              <span className={styles.tipStatus} data-outcome={pin.status.outcome}>
+                {pin.status.label}
+              </span>
+            )}
+          </div>
+          <h4>{pin.name}</h4>
+        </div>
+        {(pin.report || pin.facts.length > 0) && (
+          <div className={styles.tipBody}>
+            {pin.report && (
+              <div className={styles.tipReport}>
+                <span className={styles.tipReportIcon}>
+                  <FileSearch size={16} aria-hidden="true" />
+                </span>
+                <div>
+                  <b>{pin.report.title}</b>
+                  <small>{pin.report.hint}</small>
+                </div>
+              </div>
+            )}
+            {pin.facts.length > 0 && (
+              <div className={styles.tipFacts}>
+                {pin.facts.map((f) => (
+                  <div key={f.label}>
+                    <b>{f.value}</b>
+                    <small>{f.label}</small>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+      </Tooltip>
+    </Marker>
+  );
+};
+
 interface Props {
   pins: MapPin[];
   baseLayer?: BaseLayer;
@@ -102,46 +180,7 @@ const EvaluationLeafletCanvas = ({ pins, baseLayer = "map", className = styles.m
       <ZoomControl position="bottomright" />
       <ViewController />
       {pins.map((pin) => (
-        <Marker key={pin.key} position={[pin.lat, pin.lng]} icon={(pin.shape === "diamond" ? diamondIcon : pinIcon)(pin.color ?? PIN_COLOR)} riseOnHover>
-          <Tooltip className={styles.tip} direction="top" opacity={1}>
-            <div className={styles.tipHead}>
-              <div className={styles.tipTop}>
-                <small>{pin.kicker}</small>
-                {pin.status && (
-                  <span className={styles.tipStatus} data-outcome={pin.status.outcome}>
-                    {pin.status.label}
-                  </span>
-                )}
-              </div>
-              <h4>{pin.name}</h4>
-            </div>
-            {(pin.report || pin.facts.length > 0) && (
-              <div className={styles.tipBody}>
-                {pin.report && (
-                  <div className={styles.tipReport}>
-                    <span className={styles.tipReportIcon}>
-                      <FileSearch size={16} aria-hidden="true" />
-                    </span>
-                    <div>
-                      <b>{pin.report.title}</b>
-                      <small>{pin.report.hint}</small>
-                    </div>
-                  </div>
-                )}
-                {pin.facts.length > 0 && (
-                  <div className={styles.tipFacts}>
-                    {pin.facts.map((f) => (
-                      <div key={f.label}>
-                        <b>{f.value}</b>
-                        <small>{f.label}</small>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
-          </Tooltip>
-        </Marker>
+        <PinMarker key={pin.key} pin={pin} />
       ))}
     </MapContainer>
   );
