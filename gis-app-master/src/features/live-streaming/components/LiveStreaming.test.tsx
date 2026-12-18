@@ -77,10 +77,10 @@ describe("LiveStreaming", () => {
     const { container } = render(<LiveStreaming />);
     await screen.findByRole("region", { name: "Good" });
     const page = container.firstElementChild as HTMLElement;
-    expect(page.dataset.theme).toBe("dark");
-    fireEvent.click(screen.getByRole("button", { name: "Switch to light mode" }));
     expect(page.dataset.theme).toBe("light");
-    expect(localStorage.getItem("rtmes.liveStreaming.theme")).toBe("light");
+    fireEvent.click(screen.getByRole("button", { name: "Switch to dark mode" }));
+    expect(page.dataset.theme).toBe("dark");
+    expect(localStorage.getItem("rtmes.liveStreaming.theme")).toBe("dark");
   });
 
   it("loads with the program and filters it was opened with", async () => {

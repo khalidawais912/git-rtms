@@ -1,46 +1,60 @@
-import ToneIcon from "@/features/live-streaming/components/ToneIcon";
-import { LIVE_SECTIONS } from "@/features/live-streaming/constants";
-import { Gauge } from "lucide-react";
-import { IndexRowProps, ProjectViewProps } from "../types";
-import Panel from "./Panel";
+import { LIVE_TONE_TITLE } from "@/features/live-streaming/constants";
+import { ProjectViewProps } from "../types";
+import Card from "./Card";
 import styles from "./ProjectLiveView.module.css";
 
-const IndexRow = ({ rule, name, value, okText, badText }: IndexRowProps) => {
-  const ok = value !== undefined && value >= 1;
-  return (
-    <div className={styles.index} data-ok={value === undefined ? undefined : ok}>
-      <div>
-        <small>{rule}</small>
-        <b>
-          {name}= {value === undefined ? "–" : value.toFixed(2)}
-        </b>
-      </div>
-      {value !== undefined && <span className={styles.indexState}>{ok ? okText : badText}</span>}
-    </div>
-  );
-};
+const spiRule = (v?: number) =>
+  v === undefined ? "SPI" : v > 1 ? "No Time Overrun SPI > 1" : v < 1 ? "Time Overrun SPI < 1" : "On Time SPI == 1";
+
+const cpiRule = (v?: number) =>
+  v === undefined ? "CPI" : v > 1 ? "No Cost Overrun CPI > 1" : v < 1 ? "Cost Overrun CPI < 1" : "On Cost CPI == 1";
 
 const MriStatus = ({ project }: ProjectViewProps) => {
-  const section = LIVE_SECTIONS.find((s) => s.tone === project.tone);
+  const { spi, cpi } = project;
   return (
-    <Panel icon={<Gauge size={18} />} title="MRI Status">
-      <div className={styles.mri} data-tone={project.tone}>
-        <p className={styles.score} title={section?.range}>
-          <b>{project.score === undefined ? "–" : Math.round(project.score)}</b>
-          <span>/ 100</span>
-        </p>
-        {project.tone && (
-          <span className={styles.toneChip}>
-            <ToneIcon tone={project.tone} size={15} />
-            {section?.title}
-          </span>
-        )}
-      </div>
-      <div className={styles.indexes}>
-        <IndexRow rule="Time Overrun SPI < 1" name="SPI" value={project.spi} okText="On Schedule" badText="Time Overrun" />
-        <IndexRow rule="No Cost Overrun CPI > 1" name="CPI" value={project.cpi} okText="Ahead" badText="Cost Overrun" />
-      </div>
-    </Panel>
+    <Card
+      name="MRI Status and Earned Value Analysis"
+      title="MRI Status"
+      className={`${styles.fit} ${styles.mri}`}
+      popupWidth="30rem"
+      head={(big) => (
+        <div className={styles.mriBox}>
+          <h2 className={styles.center}>{big ? "MRI Status" : <button type="button">MRI Status</button>}</h2>
+          <div className={styles.line}>
+            <b>{project.score === undefined ? "–" : Math.round(project.score)}</b>
+            {project.tone && (
+              <span className={styles.pill} data-tone={project.tone}>
+                {LIVE_TONE_TITLE[project.tone]}
+              </span>
+            )}
+          </div>
+        </div>
+      )}
+    >
+      {() => (
+        <div className={styles.mriBox}>
+          <h2 className={styles.center}>Earned Value Analysis</h2>
+          <p>{spiRule(spi)}</p>
+          <div className={styles.line}>
+            <b>SPI= {spi ?? "–"}</b>
+            {spi !== undefined && (
+              <span className={styles.pill} data-state={spi >= 0.9 ? "on" : "no"}>
+                {spi >= 0.9 ? "On Schedule" : "Behind Schedule"}
+              </span>
+            )}
+          </div>
+          <p>{cpiRule(cpi)}</p>
+          <div className={styles.line}>
+            <b>CPI= {cpi ?? "–"}</b>
+            {cpi !== undefined && (
+              <span className={styles.pill} data-state={cpi >= 1 ? "ahead" : "no"}>
+                {cpi >= 1 ? "Ahead" : "Over Budget"}
+              </span>
+            )}
+          </div>
+        </div>
+      )}
+    </Card>
   );
 };
 

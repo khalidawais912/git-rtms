@@ -1,6 +1,6 @@
-import MiniCard from "@/features/monitoring-dashboard/components/MiniCard";
-import mon from "@/features/monitoring-dashboard/components/MonitoringDashboard.module.css";
-import Link from "next/link";
+import ReviewTile from "@/components/ReviewTile/ReviewTile";
+import { ReviewTone } from "@/components/ReviewTile/enums";
+import { FileSearch } from "lucide-react";
 import { useState, useEffect } from "react";
 import apiClient from "@/services/client";
 import { PC_IV_WORKFLOW_API } from "@/services/endpoints";
@@ -48,21 +48,18 @@ const PCIVReportReview = () => {
   if (!userId) return null;
 
   return (
-    <Link href="/proformas?type=pc4" target="_blank">
-      <MiniCard
-        as="span"
-        className={mon.solo}
-        icon="review"
-        value={
-          dashboardType
-            ? 0
-            : data?.filter((d) => d.submittedTo === userId || d.submittedFrom === userId).length || 0
-        }
-        label="PC-IV Review"
-        color="var(--violet)"
-        badge={dashboardType ? 0 : data?.filter((d) => d.submittedTo === userId && d.isFocalPerson === true).length}
-      />
-    </Link>
+    <ReviewTile
+      href="/proformas?type=pc4"
+      icon={<FileSearch />}
+      tone={ReviewTone.Blue}
+      label="PC-IV Review"
+      value={
+        dashboardType
+          ? 0
+          : data?.filter((d) => d.submittedTo === userId || d.submittedFrom === userId).length || 0
+      }
+      badge={dashboardType ? 0 : data?.filter((d) => d.submittedTo === userId && d.isFocalPerson === true).length}
+    />
   );
 };
 

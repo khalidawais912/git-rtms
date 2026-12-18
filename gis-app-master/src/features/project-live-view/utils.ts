@@ -1,4 +1,5 @@
 import { LegendTone } from "@/components/LegendItem/types";
+import { DISTRICT_COORDINATES } from "./constants";
 import {
   MediaItem,
   ProjectView,
@@ -230,3 +231,12 @@ export const fixed = (value?: number, digits = 1) =>
   value === undefined ? "–" : value.toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits });
 
 export const clampPercent = (value?: number) => Math.max(0, Math.min(100, value ?? 0));
+
+export const coordinatesFor = (project: { coordinates?: [number, number]; location: string }) => {
+  if (project.coordinates) return project.coordinates;
+  const where = project.location.toLowerCase();
+  const key = Object.keys(DISTRICT_COORDINATES)
+    .sort((a, b) => b.length - a.length)
+    .find((k) => where.includes(k.toLowerCase()));
+  return key ? DISTRICT_COORDINATES[key] : undefined;
+};

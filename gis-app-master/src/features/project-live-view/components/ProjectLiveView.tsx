@@ -1,73 +1,98 @@
 "use client";
 import Loader from "@/components/Loader/Loader";
-import { LiveTheme } from "@/features/live-streaming/enums";
-import { useFullscreen, useLiveTheme } from "@/features/live-streaming/hooks";
+import { LIVE_SAMPLE_VIDEOS } from "@/features/live-streaming/constants";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useProjectView } from "../hooks";
 import { ProjectLiveViewProps } from "../types";
+import DroneStrip from "./DroneStrip";
 import ExecutiveSummary from "./ExecutiveSummary";
 import FinancialProgress from "./FinancialProgress";
-import MonitoringReport from "./MonitoringReport";
-import MriStatus from "./MriStatus";
-import PhysicalFinancial from "./PhysicalFinancial";
-import ProgressChart from "./ProgressChart";
-import ProjectHeader from "./ProjectHeader";
-import styles from "./ProjectLiveView.module.css";
 import LocationPanel from "./LocationPanel";
+import MriStatus from "./MriStatus";
+import PcIAnalysis from "./PcIAnalysis";
+import PhysicalFinancial from "./PhysicalFinancial";
+import ProjectAnalysis from "./ProjectAnalysis";
+import styles from "./ProjectLiveView.module.css";
 import ReportsPanel from "./ReportsPanel";
-import VideoPanel from "./VideoPanel";
+import VideoCard from "./VideoCard";
 import WorkInProgress from "./WorkInProgress";
 
-const ProjectLiveView = ({ id, visitId }: ProjectLiveViewProps) => {
-  const pageRef = useRef<HTMLDivElement>(null);
-  const { project, error } = useProjectView(id, visitId);
-  const { theme, toggle } = useLiveTheme();
-  const fullscreen = useFullscreen(pageRef);
+const useFillWindow = () => {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const fit = () => {
+      el.style.setProperty("--top", `${Math.ceil(el.getBoundingClientRect().top + window.scrollY)}px`);
+      el.dataset.fill = String(window.innerWidth >= 1200 && window.innerHeight >= 600);
+      el.dataset.short = String(window.innerHeight < 800);
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  });
+  return ref;
+};
 
-  return (
-    <div ref={pageRef} className={styles.page} data-theme={theme}>
-      {error ? (
+const ProjectLiveView = ({ id, visitId }: ProjectLiveViewProps) => {
+  const pageRef = useFillWindow();
+  const { project, error } = useProjectView(id, visitId);
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    if (project) document.title = `RTMES · ${project.name}`;
+  }, [project]);
+
+  if (error) {
+    return (
+      <div className={styles.page}>
         <div className={styles.failed}>
           <p>This project could not be loaded. Please try again.</p>
           <Link href="/projects-live-view" className={styles.back}>
-            <ArrowLeft size={18} aria-hidden="true" /> Back to Live Streaming
+            <ArrowLeft size={16} /> Back to Live Streaming
           </Link>
         </div>
-      ) : !project ? (
+      </div>
+    );
+  }
+
+  if (!project) {
+    return (
+      <div className={styles.page}>
         <Loader />
-      ) : (
-        <>
-          <ProjectHeader
-            project={project}
-            dark={theme === LiveTheme.Dark}
-            onTheme={toggle}
-            fullscreen={fullscreen.active}
-            onFullscreen={fullscreen.toggle}
-          />
-          <div className={styles.layout}>
-            <div className={styles.column}>
-              <ExecutiveSummary project={project} />
-              <ProgressChart project={project} />
-              <WorkInProgress project={project} />
-            </div>
-            <div className={styles.column}>
-              <VideoPanel project={project} />
-              <MonitoringReport project={project} />
-            </div>
-            <div className={styles.column}>
-              <MriStatus project={project} />
-              <PhysicalFinancial project={project} />
-            </div>
-            <div className={styles.column}>
-              <FinancialProgress project={project} />
-              <ReportsPanel project={project} />
-              <LocationPanel project={project} />
-            </div>
-          </div>
-        </>
-      )}
+      </div>
+    );
+  }
+
+  const sample = project.videos.length === 0;
+  const videos = sample ? [{ path: LIVE_SAMPLE_VIDEOS[0], caption: "Sample video" }] : project.videos;
+  const video = videos[Math.min(index, videos.length - 1)];
+
+  return (
+    <div ref={pageRef} className={styles.page}>
+      <div className={styles.grid}>
+        <div className={styles.column}>
+          <ExecutiveSummary project={project} />
+          <ProjectAnalysis project={project} />
+          <WorkInProgress project={project} />
+        </div>
+        <div className={styles.column}>
+          <VideoCard project={project} video={video} sample={sample} />
+          <DroneStrip project={project} videos={sample ? [] : videos} index={index} onSelect={setIndex} />
+        </div>
+        <div className={styles.column}>
+          <FinancialProgress project={project} />
+          <PhysicalFinancial project={project} />
+          <MriStatus project={project} />
+        </div>
+        <div className={styles.column}>
+          <ReportsPanel project={project} />
+          <LocationPanel project={project} />
+          <PcIAnalysis project={project} />
+        </div>
+      </div>
     </div>
   );
 };

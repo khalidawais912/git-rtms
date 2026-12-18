@@ -1,78 +1,109 @@
-import { formatCost } from "@/features/live-streaming/utils";
-import { ChartColumn } from "lucide-react";
-import { ProjectViewProps } from "../types";
-import { fixed, ratio } from "../utils";
-import { PanelSize } from "../enums";
-import Meter from "./Meter";
-import Panel from "./Panel";
+"use client";
+import type { ApexOptions } from "apexcharts";
+import { ArrowUpRight } from "lucide-react";
+import dynamic from "next/dynamic";
+import { FINANCE_COLORS } from "../constants";
+import { ChartProps, ProjectViewProps } from "../types";
+import Card from "./Card";
+import KeyChip from "./KeyChip";
 import styles from "./ProjectLiveView.module.css";
 
-const money = (v?: number) => (
-  <>
-    {formatCost(v)} {v !== undefined && <small>Rs M</small>}
-  </>
-);
+const ApexChart = dynamic(() => import("react-apexcharts"), { ssr: false });
 
-const share = (part?: number, whole?: number, text = "") => {
-  const r = ratio(part, whole);
-  return r === undefined ? undefined : (
-    <>
-      <b>{fixed(r)}%</b> {text}
-    </>
+const FONT = '"Plus Jakarta Sans", Inter, sans-serif';
+
+const percentOf = (part?: number, whole?: number) =>
+  part !== undefined && whole ? Math.round((part / whole) * 100) : undefined;
+
+const Chart = ({ project, big }: ChartProps) => {
+  const { pcICost, allocation, releases, utilization } = project;
+  const total = pcICost ?? 0;
+  const values = [total, allocation ?? 0, releases ?? 0, utilization ?? 0].map((v) => Math.round(v * 10) / 10);
+  const shares = [undefined, percentOf(allocation, pcICost), percentOf(releases, allocation), percentOf(utilization, releases)];
+  const size = big ? 15 : 11;
+  const step = 10 ** Math.floor(Math.log10(Math.max(total, 1) / 2));
+  const max = Math.max(1, 2 * step * Math.ceil(Math.max(total, ...values) / 2 / step));
+  const text = { colors: "#fff", fontSize: `${size}px`, fontFamily: FONT, fontWeight: 600 };
+  const options: ApexOptions = {
+    chart: { type: "bar", toolbar: { show: false }, background: "transparent" },
+    plotOptions: {
+      bar: {
+        distributed: true,
+        horizontal: true,
+        borderRadius: big ? 10 : 0,
+        borderRadiusApplication: "end",
+        barHeight: big ? "40%" : "22%",
+        dataLabels: { position: "bottom" },
+      },
+    },
+    colors: FINANCE_COLORS,
+    xaxis: {
+      categories: ["Total Cost", "Allocation", "Releases", "Utilization"],
+      tickAmount: 2,
+      min: 0,
+      max,
+      labels: { style: text, formatter: (x) => `${Math.round(Number(x))}` },
+      axisBorder: { color: "#fff" },
+      axisTicks: { color: "#fff" },
+    },
+    yaxis: { labels: { style: text } },
+    dataLabels: {
+      enabled: true,
+      textAnchor: "start",
+      offsetX: 6,
+      offsetY: big ? -22 : -14,
+      formatter: (v, s) => {
+        const i = s.dataPointIndex;
+        return ` ${v}M${shares[i] !== undefined ? `, ${shares[i]}%${"*".repeat(i)}` : ""}`;
+      },
+      style: { fontSize: `${size}px`, fontFamily: FONT, fontWeight: 700, colors: ["#fff"] },
+      dropShadow: { enabled: false },
+    },
+    legend: { show: false },
+    grid: { show: false, padding: { top: -size, right: size * 2 } },
+    fill: {
+      type: "gradient",
+      gradient: { shade: "light", type: "horizontal", shadeIntensity: 0.25, gradientToColors: FINANCE_COLORS, opacityFrom: 1, opacityTo: 1 },
+    },
+    tooltip: { theme: "dark" },
+    theme: { mode: "dark" },
+  };
+  return total === 0 ? (
+    <p className={styles.empty}>No financial figures yet.</p>
+  ) : (
+    <div className={styles.chart}>
+      <ApexChart type="bar" options={options} series={[{ name: "Financial Analysis", data: values }]} height="100%" width="100%" />
+    </div>
   );
 };
 
-const FinancialProgress = ({ project }: ProjectViewProps) => {
-  const { pcICost, allocation, releases, utilization, capitalCost, revenueCost } = project;
-  const split = (capitalCost ?? 0) + (revenueCost ?? 0);
-  const capitalShare = ratio(capitalCost ?? 0, split);
-
-  return (
-    <Panel icon={<ChartColumn size={18} />} title="Financial Progress" detail="Rs million · bars on the PC-I cost scale" size={PanelSize.Medium}>
-      <Meter label="Total Cost" value={money(pcICost)} percent={pcICost ? 100 : 0} tone="cost" />
-      <Meter
-        label="Allocation"
-        value={money(allocation)}
-        percent={ratio(allocation, pcICost) ?? 0}
-        tone="allocation"
-        note={share(allocation, pcICost, "Allocation of Total Cost of PC-I")}
-      />
-      <Meter
-        label="Releases"
-        value={money(releases)}
-        percent={ratio(releases, pcICost) ?? 0}
-        tone="releases"
-        note={share(releases, allocation, "Releases of CY Allocation")}
-      />
-      <Meter
-        label="Utilization"
-        value={money(utilization)}
-        percent={ratio(utilization, pcICost) ?? 0}
-        tone="utilization"
-        note={share(utilization, releases, "Utilization of CY Releases")}
-      />
-      {split > 0 && capitalShare !== undefined && (
-        <div className={styles.split}>
-          <h3 className={styles.groupTitle}>
-            PC-I Analysis <small>Split of the PC-I cost</small>
-          </h3>
-          <div className={styles.splitBar} role="img" aria-label={`Capital ${fixed(capitalShare)}%, revenue ${fixed(100 - capitalShare)}%`}>
-            <progress max={100} value={capitalShare} aria-hidden="true" />
-          </div>
-          <div className={styles.splitLegend}>
-            <div data-part="capital">
-              <span>Capital Cost {fixed(capitalShare)}%</span>
-              <b>{money(capitalCost)}</b>
-            </div>
-            <div data-part="revenue">
-              <span>Revenue Cost {fixed(100 - capitalShare)}%</span>
-              <b>{money(revenueCost)}</b>
-            </div>
-          </div>
+const FinancialProgress = ({ project }: ProjectViewProps) => (
+  <Card
+    name="Financial Progress"
+    title="Financial Progress"
+    className={styles.grow}
+    popupWidth="72rem"
+    popupScale={1.2}
+    head={(big) => (
+      <div className={`${styles.cardHead} ${styles.wrap}`}>
+        <h2>{big ? "Financial Progress" : <button type="button">Financial Progress</button>}</h2>
+        <h2 className={styles.detail}>
+          <ArrowUpRight size={18} aria-hidden="true" /> Detail Analysis
+        </h2>
+      </div>
+    )}
+  >
+    {(big) => (
+      <>
+        <Chart project={project} big={big} />
+        <div className={`${styles.keys} ${styles.keysTop}`}>
+          <KeyChip>* % Allocation of Total Cost of PC-I</KeyChip>
+          <KeyChip>** % Releases of CY Allocation</KeyChip>
+          <KeyChip>*** % Utilization of CY Releases</KeyChip>
         </div>
-      )}
-    </Panel>
-  );
-};
+      </>
+    )}
+  </Card>
+);
 
 export default FinancialProgress;

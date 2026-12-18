@@ -1,30 +1,40 @@
-import { formatDay } from "@/features/live-streaming/utils";
 import { backendFileUrl } from "@/utils";
-import { Eye } from "lucide-react";
 import Image from "next/image";
+import { PHOTO_PREVIEW } from "../constants";
+import { PopupMotion } from "../enums";
 import { ProjectViewProps } from "../types";
-import { PanelSize } from "../enums";
-import Panel from "./Panel";
+import Card from "./Card";
+import { ListGridIcons } from "./KeyChip";
 import styles from "./ProjectLiveView.module.css";
 
 const WorkInProgress = ({ project }: ProjectViewProps) => (
-  <Panel icon={<Eye size={18} />} title="Work in Progress" detail="Site photos from the visit" size={PanelSize.Wide}>
-    {project.photos.length === 0 ? (
-      <p className={styles.empty}>No site photos were uploaded for this visit.</p>
-    ) : (
-      <div className={styles.photos}>
-        {project.photos.map((p) => (
-          <a key={p.path} href={backendFileUrl(p.path)} target="_blank" rel="noreferrer" className={styles.photo} title={p.caption}>
-            <Image src={backendFileUrl(p.path)} alt={p.caption} fill sizes="(max-width: 640px) 100vw, 50vw" />
-            <span>
-              <em>{p.caption}</em>
-              {p.date && <small>{formatDay(p.date)}</small>}
-            </span>
-          </a>
-        ))}
+  <Card
+    name="Work in Progress"
+    title="Work in Progress"
+    className={styles.growMore}
+    popupMotion={PopupMotion.Slide}
+    head={(big) => (
+      <div className={styles.cardHead}>
+        <h2>{big ? "Work in Progress" : <button type="button">Work in Progress</button>}</h2>
+        <ListGridIcons />
       </div>
     )}
-  </Panel>
+  >
+    {(big) =>
+      project.photos.length === 0 ? (
+        <p className={styles.empty}>No site photos were uploaded for this visit.</p>
+      ) : (
+        <div className={`${styles.photos} ${big ? styles.scroll : ""}`}>
+          {(big ? project.photos : project.photos.slice(0, PHOTO_PREVIEW)).map((p) => (
+            <figure key={p.path}>
+              <Image src={backendFileUrl(p.path)} alt={p.caption} fill sizes={big ? "50vw" : "15vw"} />
+              <figcaption>{p.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      )
+    }
+  </Card>
 );
 
 export default WorkInProgress;

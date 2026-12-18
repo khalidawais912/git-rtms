@@ -35,7 +35,7 @@ export const useLiveReports = (query: LiveQuery) => {
 };
 
 export const useLiveTheme = () => {
-  const [theme, setTheme] = useState(LiveTheme.Dark);
+  const [theme, setTheme] = useState(LiveTheme.Light);
 
   useEffect(() => {
     safely(() => {

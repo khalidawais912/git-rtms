@@ -3,9 +3,12 @@ export enum VideoSource {
   Live = "live",
 }
 
-export enum PanelSize {
-  Small = "sm",
-  Medium = "md",
-  Large = "lg",
-  Wide = "xl",
+export enum PopupMotion {
+  Slide = "slide",
+  Zoom = "zoom",
+}
+
+export enum ProgressTone {
+  Blue = "blue",
+  Amber = "amber",
 }

@@ -1,9 +1,9 @@
 import { isPendingWithUser, PcivInboxReport } from "@/features/pciv";
 import { getPcvInbox } from "@/features/pcv";
-import MiniCard from "@/features/monitoring-dashboard/components/MiniCard";
-import mon from "@/features/monitoring-dashboard/components/MonitoringDashboard.module.css";
+import ReviewTile from "@/components/ReviewTile/ReviewTile";
+import { ReviewTone } from "@/components/ReviewTile/enums";
 import useUserInfo from "@/hooks/useUserInfo";
-import Link from "next/link";
+import { FileSearch } from "lucide-react";
 import { useEffect, useState } from "react";
 
 const PCVReportReview = () => {
@@ -24,17 +24,14 @@ const PCVReportReview = () => {
   if (!userId) return null;
 
   return (
-    <Link href="/proformas?type=pc5" target="_blank">
-      <MiniCard
-        as="span"
-        className={mon.solo}
-        icon="review"
-        value={data?.length ?? 0}
-        label="PC-V Review"
-        color="var(--teal)"
-        badge={data?.filter((d) => isPendingWithUser(d, userId)).length ?? 0}
-      />
-    </Link>
+    <ReviewTile
+      href="/proformas?type=pc5"
+      icon={<FileSearch />}
+      tone={ReviewTone.Teal}
+      label="PC-V Review"
+      value={data?.length ?? 0}
+      badge={data?.filter((d) => isPendingWithUser(d, userId)).length ?? 0}
+    />
   );
 };
 

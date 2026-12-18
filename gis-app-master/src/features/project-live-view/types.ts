@@ -1,7 +1,7 @@
 import { LegendTone } from "@/components/LegendItem/types";
 import { Attributes, DetailedAnalysis, Groups, SingleProjectDashboard } from "@/app/projects-live-view/types";
 import { ReactNode } from "react";
-import { PanelSize } from "./enums";
+import { PopupMotion, ProgressTone } from "./enums";
 
 export type SourceValue = Attributes["values"][number];
 
@@ -89,42 +89,38 @@ export interface ProjectViewProps {
   project: ProjectView;
 }
 
-export interface PanelProps {
-  icon: ReactNode;
+export interface CardProps {
+  name: string;
   title: string;
-  subtitle?: string;
-  detail?: string;
-  size?: PanelSize;
-  aside?: ReactNode;
-  children: ReactNode;
+  className?: string;
+  popupWidth?: string;
+  popupScale?: number;
+  popupMotion?: PopupMotion;
+  head?: (big: boolean) => ReactNode;
+  centerTitle?: boolean;
+  children: (big: boolean) => ReactNode;
 }
 
-export interface ProgressBarProps {
-  value?: number;
-  marker?: number;
-  tone: string;
-  label: string;
-}
-
-export interface MeterProps {
-  label: ReactNode;
-  value: ReactNode;
-  percent: number;
-  tone: string;
-  note?: ReactNode;
-}
-
-export interface ProjectHeaderProps {
+export interface ChartProps {
   project: ProjectView;
-  dark: boolean;
-  onTheme: () => void;
-  fullscreen: boolean;
-  onFullscreen: () => void;
+  big: boolean;
+}
+
+export interface VideoCardProps {
+  project: ProjectView;
+  video: MediaItem;
+  sample: boolean;
+}
+
+export interface DroneStripProps {
+  project: ProjectView;
+  videos: MediaItem[];
+  index: number;
+  onSelect: (index: number) => void;
 }
 
 export interface VideoThumbProps {
   video: MediaItem;
-  active: boolean;
   onSelect: () => void;
 }
 
@@ -133,16 +129,18 @@ export interface LocationMapProps {
   label: string;
 }
 
-export interface IndexRowProps {
-  rule: string;
-  name: string;
-  value?: number;
-  okText: string;
-  badText: string;
+export interface KeyChipProps {
+  color?: string;
+  children: ReactNode;
 }
 
 export interface ProgressRowProps {
   label: string;
   value?: number;
-  tone: string;
+  tone: ProgressTone;
+}
+
+export interface FactProps {
+  label: string;
+  value: string;
 }
