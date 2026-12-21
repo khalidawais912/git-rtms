@@ -61,6 +61,7 @@ export const ECM_ROLE_BY_NAME: Record<string, EcmRole> = {
 export const MOM_ACCEPT = ".pdf,.docx";
 export const DECISION_ACCEPT = "image/*,.pdf,.doc,.docx";
 export const ECM_MAX_FILE_MB = 20;
+export const SEARCH_DELAY_MS = 350;
 
 export const ECM_PATHS = {
   hub: "/ecms",

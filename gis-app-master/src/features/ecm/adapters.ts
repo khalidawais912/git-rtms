@@ -125,6 +125,7 @@ export const toMeeting = (o: RawRecord): EcmMeeting => {
     deferred: deferred ?? decisions.filter((d) => d === EcmDecision.Deferred).length,
     hasMom: flag(pick(o, "hasMom")) || !!filePath(pick(o, "mom")),
     createdBy: optional(pick(o, "createdByName")),
+    projectNames: projectRows.flatMap((p) => [text(pick(p, "projectName", "name")), text(pick(p, "gsNo"))]).filter(Boolean),
   };
 };
 

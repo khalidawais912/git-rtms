@@ -4,8 +4,8 @@ import apiClient, { AxiosError } from "@/services/client";
 import { METHODOLOGY_API } from "@/services/endpoints";
 import { BaseResponse } from "@/services/types";
 import { toButtons, toDetail, toList, toPdfPath, toPerson, toSteps } from "./adapters";
-import { ACTION_PATH } from "./constants";
-import { MethodologyAction, MethodologyTab } from "./enums";
+import { ACTION_PATH, HOLDER_LOOKUP_LIMIT } from "./constants";
+import { MethodologyAction, MethodologyStatus, MethodologyTab } from "./enums";
 import { MethodologyPerson, MethodologyPressBody, RawRecord } from "./types";
 
 export class MethodologyApiError extends Error {
@@ -40,14 +40,19 @@ export const methodologyErrorText = (err: unknown) =>
 
 export const methodologyErrorCode = (err: unknown) => (err instanceof MethodologyApiError ? err.code : undefined);
 
-export const getMethodologies = async (tab: MethodologyTab, search = "") =>
-  toList(
+export const getMethodologies = async (tab: MethodologyTab, search = "") => {
+  const list = toList(
     await request(
       apiClient.get(METHODOLOGY_API, {
         params: { filter: tab === MethodologyTab.All ? undefined : tab, search: search.trim() || undefined },
       }),
     ),
   );
+  const missing = list.rows.filter((r) => r.holder?.userId === undefined && r.status !== MethodologyStatus.Issued).slice(0, HOLDER_LOOKUP_LIMIT);
+  const holders = await Promise.all(missing.map((r) => getMethodology(r.id).then((d) => d.holder).catch(() => undefined)));
+  const byId = new Map(missing.map((r, i) => [r.id, holders[i]]));
+  return { ...list, rows: list.rows.map((r) => (byId.get(r.id) ? { ...r, holder: byId.get(r.id) } : r)) };
+};
 
 export const getMethodologySummary = async () => toList({ counts: await request(apiClient.get(`${METHODOLOGY_API}/summary`)) }).counts;
 

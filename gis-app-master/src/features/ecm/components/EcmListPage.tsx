@@ -4,7 +4,7 @@ import { CalendarDays, ChevronRight, FolderOpen, Plus, Search } from "lucide-rea
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ECM_KIND, ECM_LISTS, ECM_PATHS, ECM_STATUS_LABEL, ECM_STATUSES } from "../constants";
+import { ECM_KIND, ECM_LISTS, ECM_PATHS, ECM_STATUS_LABEL, ECM_STATUSES, SEARCH_DELAY_MS } from "../constants";
 import { EcmDialogMode, EcmKind, EcmRole, EcmStatus } from "../enums";
 import { ecmErrorText, getEcmEligible, getEcmMeetings } from "../services";
 import { EcmList, EcmListPageProps, EcmStatusFilter } from "../types";
@@ -27,7 +27,8 @@ const EcmListPage = ({ initialList }: EcmListPageProps) => {
   const [error, setError] = useState("");
   const [waiting, setWaiting] = useState<number>();
   const [search, setSearch] = useState("");
-  const [status, setStatus] = useState<EcmStatusFilter>(EcmStatus.InProgress);
+  const [query, setQuery] = useState("");
+  const [status, setStatus] = useState<EcmStatusFilter>("all");
   const [creating, setCreating] = useState(false);
   const [open, setOpen] = useState<number>();
 
@@ -35,7 +36,7 @@ const EcmListPage = ({ initialList }: EcmListPageProps) => {
     if (!role) return;
     setError("");
     try {
-      const [pre, ecm] = await Promise.all([getEcmMeetings(EcmKind.Pre, role), getEcmMeetings(EcmKind.Ecm, role)]);
+      const [pre, ecm] = await Promise.all([getEcmMeetings(EcmKind.Pre, role, query), getEcmMeetings(EcmKind.Ecm, role, query)]);
       setLists({ [EcmKind.Pre]: pre, [EcmKind.Ecm]: ecm });
     } catch (err) {
       setLists({});
@@ -46,11 +47,16 @@ const EcmListPage = ({ initialList }: EcmListPageProps) => {
         .then((p) => setWaiting(p.length))
         .catch(() => setWaiting(undefined));
     }
-  }, [role, config.kind]);
+  }, [role, config.kind, query]);
 
   useEffect(() => {
     load();
   }, [load]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setQuery(search.trim()), SEARCH_DELAY_MS);
+    return () => clearTimeout(timer);
+  }, [search]);
 
   useEffect(() => {
     router.replace(ECM_PATHS.list(list), { scroll: false });
@@ -58,12 +64,13 @@ const EcmListPage = ({ initialList }: EcmListPageProps) => {
 
   const current = lists[config.kind];
   const found = useMemo(() => {
-    const words = search.toLowerCase().trim().split(/\s+/).filter(Boolean);
-    return (current?.rows ?? []).filter((m) => words.every((w) => [m.name, m.number].join(" ").toLowerCase().includes(w)));
-  }, [current, search]);
+    if (role !== EcmRole.Ad) return current?.rows ?? [];
+    const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+    return (current?.rows ?? []).filter((m) => words.every((w) => [m.name, m.number, ...m.projectNames].join(" ").toLowerCase().includes(w)));
+  }, [current, query, role]);
   const shown = status === "all" ? found : found.filter((m) => m.status === status);
   const count = (s: EcmStatusFilter) => {
-    if (!search.trim() && current?.counts) return current.counts[s];
+    if (current?.counts) return current.counts[s];
     return s === "all" ? found.length : found.filter((m) => m.status === s).length;
   };
   const inProgress = (kind: EcmKind) => (lists[kind]?.rows ?? []).filter((m) => m.status === EcmStatus.InProgress).length;
@@ -103,7 +110,7 @@ const EcmListPage = ({ initialList }: EcmListPageProps) => {
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder={`Search by ${k.word} name or number`}
+            placeholder={`Search by ${k.word} name, number, project or GS No.`}
             aria-label={`Search the ${k.plural}`}
           />
         </label>
