@@ -4,7 +4,7 @@ import { exportDataToExcelNew } from "@/utils/exportToExcel";
 import { ChartColumn, Download, Table2 } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ECM_PATHS } from "../constants";
+import { DASHBOARD_PATH, ECM_PATHS } from "../constants";
 import { useEcmRole } from "../hooks";
 import { ecmErrorText, getEcmSummary } from "../services";
 import { EcmSummaryRow } from "../types";
@@ -60,7 +60,7 @@ const EcmSummary = () => {
         title="ECM Summary"
         subtitle="Every Cleared ECM with its projects, decisions, SNE, recommended posts and yearly recurring cost."
         back={{ href: ECM_PATHS.hub, label: "Back to ECMs" }}
-        crumbs={[{ href: "/dashboard", label: "Evaluation" }, { href: ECM_PATHS.hub, label: "ECMs" }, { label: "ECM Summary" }]}
+        crumbs={[{ href: DASHBOARD_PATH, label: "Evaluation" }, { href: ECM_PATHS.hub, label: "ECMs" }, { label: "ECM Summary" }]}
         actions={
           <>
             <Link href={ECM_PATHS.master} className={styles.btn}>

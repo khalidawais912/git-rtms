@@ -2,7 +2,7 @@
 import { CalendarDays, ChartColumn, ChevronRight, Table2, Users } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ECM_PATHS } from "../constants";
+import { DASHBOARD_PATH, ECM_PATHS } from "../constants";
 import { EcmKind, EcmListId, EcmRole } from "../enums";
 import { useEcmRole } from "../hooks";
 import { getEcmEligible, getEcmMeetings } from "../services";
@@ -41,8 +41,8 @@ const EcmHub = () => {
         icon={<Users size={30} />}
         title="ECMs"
         subtitle="The upcoming Pre ECMs and ECMs with their projects, and the summary of every ECM."
-        back={{ href: "/dashboard", label: "Back to Dashboard" }}
-        crumbs={[{ href: "/dashboard", label: "Evaluation" }, { label: "ECMs" }]}
+        back={{ href: DASHBOARD_PATH, label: "Back to Dashboard" }}
+        crumbs={[{ href: DASHBOARD_PATH, label: "Evaluation" }, { label: "ECMs" }]}
         actions={
           <>
             <Link href={ECM_PATHS.preMaster} className={styles.btn}>

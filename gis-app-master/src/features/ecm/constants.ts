@@ -63,6 +63,8 @@ export const DECISION_ACCEPT = "image/*,.pdf,.doc,.docx";
 export const ECM_MAX_FILE_MB = 20;
 export const SEARCH_DELAY_MS = 350;
 
+export const DASHBOARD_PATH = "/dashboard";
+
 export const ECM_PATHS = {
   hub: "/ecms",
   list: (id: EcmListId) => `/ecms/list?list=${id}`,

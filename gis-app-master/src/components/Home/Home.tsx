@@ -5,6 +5,9 @@ import { useEffect } from "react";
 import { getSession, getRights } from "@/utils/session";
 import Loader from "@/components/Loader/Loader";
 import { useEffectEvent } from "@/hooks/useEffectEvent";
+import { ECM_PATHS } from "@/features/ecm/constants";
+import { EcmRole } from "@/features/ecm/enums";
+import { ecmRole } from "@/features/ecm/utils";
 
 const Home = () => {
   const router = useRouter();
@@ -61,6 +64,8 @@ const Home = () => {
           router.push(
             `/${rights[0]}${currentParams ? `?${currentParams}` : ""}`,
           );
+      } else if (ecmRole(role) === EcmRole.Ad) {
+        router.push(ECM_PATHS.hub);
       } else {
         router.push("/not-authorized");
       }
