@@ -4,7 +4,7 @@ import { CalendarDays, ChevronRight, FolderOpen, Plus, Search } from "lucide-rea
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ECM_KIND, ECM_LISTS, ECM_PATHS, ECM_STATUS_LABEL, ECM_STATUSES, SEARCH_DELAY_MS } from "../constants";
+import { DASHBOARD_PATH, ECM_KIND, ECM_LISTS, ECM_PATHS, ECM_STATUSES, ECM_STATUS_LABEL, SEARCH_DELAY_MS } from "../constants";
 import { EcmDialogMode, EcmKind, EcmRole, EcmStatus } from "../enums";
 import { ecmErrorText, getEcmEligible, getEcmMeetings } from "../services";
 import { EcmList, EcmListPageProps, EcmStatusFilter } from "../types";
@@ -93,7 +93,7 @@ const EcmListPage = ({ initialList }: EcmListPageProps) => {
         title={config.title}
         subtitle={subtitle}
         back={{ href: ECM_PATHS.hub, label: "Back to ECMs" }}
-        crumbs={[{ href: "/dashboard", label: "Evaluation" }, { href: ECM_PATHS.hub, label: "ECMs" }, { label: config.title }]}
+        crumbs={[{ href: DASHBOARD_PATH, label: "Evaluation" }, { href: ECM_PATHS.hub, label: "ECMs" }, { label: config.title }]}
         actions={
           dd && (
             <button type="button" className={`${styles.btn} ${styles.btnPrimary}`} onClick={() => setCreating(true)}>

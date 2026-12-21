@@ -2,7 +2,7 @@
 import { formatDay } from "@/features/live-streaming/utils";
 import { FolderOpen, Plus, Table2 } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
-import { ECM_KIND, ECM_PATHS } from "../constants";
+import { DASHBOARD_PATH, ECM_KIND, ECM_PATHS } from "../constants";
 import { EcmDialogMode, EcmRole } from "../enums";
 import { useEcmRole } from "../hooks";
 import { ecmErrorText, getEcmMeetings } from "../services";
@@ -47,7 +47,7 @@ const MasterTable = ({ kind }: EcmMasterTableProps) => {
         title={`${k.word} Master Table`}
         subtitle={`Every ${k.word} with its number, status and date.${dd ? ` Add a new ${k.word} with the button on the right.` : ""}`}
         back={{ href: ECM_PATHS.hub, label: "Back to ECMs" }}
-        crumbs={[{ href: "/dashboard", label: "Evaluation" }, { href: ECM_PATHS.hub, label: "ECMs" }, { label: `${k.word} Master Table` }]}
+        crumbs={[{ href: DASHBOARD_PATH, label: "Evaluation" }, { href: ECM_PATHS.hub, label: "ECMs" }, { label: `${k.word} Master Table` }]}
         actions={
           dd && (
             <button type="button" className={`${styles.btn} ${styles.btnPrimary}`} onClick={() => setAdding(true)}>
