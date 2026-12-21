@@ -3,30 +3,37 @@ import { CalendarDays, ChartColumn, ChevronRight, Table2, Users } from "lucide-r
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ECM_PATHS } from "../constants";
-import { EcmKind, EcmListId } from "../enums";
-import { getEcmMeetings, getEcmWaitingProjects } from "../services";
+import { EcmKind, EcmListId, EcmRole } from "../enums";
+import { useEcmRole } from "../hooks";
+import { getEcmEligible, getEcmMeetings } from "../services";
+import { EcmList, EcmProject } from "../types";
+import { plural } from "../utils";
 import styles from "./Ecm.module.css";
 import PageHead from "./PageHead";
 
-const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+const NO_LIST: EcmList = { rows: [] };
+const NO_PROJECTS: EcmProject[] = [];
 
 const EcmHub = () => {
+  const role = useEcmRole();
   const [counts, setCounts] = useState({ pre: 0, ecm: 0, preWaiting: 0, ecmWaiting: 0 });
 
   useEffect(() => {
+    if (!role) return;
     let live = true;
+    const dd = role === EcmRole.Dd;
     Promise.all([
-      getEcmMeetings(EcmKind.Pre),
-      getEcmMeetings(EcmKind.Ecm),
-      getEcmWaitingProjects(EcmKind.Pre),
-      getEcmWaitingProjects(EcmKind.Ecm),
+      getEcmMeetings(EcmKind.Pre, role).catch(() => NO_LIST),
+      getEcmMeetings(EcmKind.Ecm, role).catch(() => NO_LIST),
+      dd ? getEcmEligible(EcmKind.Pre).catch(() => NO_PROJECTS) : NO_PROJECTS,
+      dd ? getEcmEligible(EcmKind.Ecm).catch(() => NO_PROJECTS) : NO_PROJECTS,
     ]).then(([pre, ecm, preWaiting, ecmWaiting]) => {
-      if (live) setCounts({ pre: pre.length, ecm: ecm.length, preWaiting: preWaiting.length, ecmWaiting: ecmWaiting.length });
+      if (live) setCounts({ pre: pre.rows.length, ecm: ecm.rows.length, preWaiting: preWaiting.length, ecmWaiting: ecmWaiting.length });
     });
     return () => {
       live = false;
     };
-  }, []);
+  }, [role]);
 
   return (
     <div className={styles.page}>
@@ -61,7 +68,7 @@ const EcmHub = () => {
             <span>Pre ECMs</span>
           </span>
           <h2>Upcoming Pre ECM</h2>
-          <p>{plural(counts.preWaiting, "project")} waiting to be added</p>
+          <p>{role === EcmRole.Dd ? `${plural(counts.preWaiting, "project")} waiting to be added` : "Open to see the meetings and projects"}</p>
         </Link>
         <Link href={ECM_PATHS.list(EcmListId.Upcoming)} className={styles.bigTile} data-shade="dark">
           <span className={styles.tileIcon}>
@@ -75,7 +82,7 @@ const EcmHub = () => {
             <span>ECMs</span>
           </span>
           <h2>Upcoming ECM</h2>
-          <p>{plural(counts.ecmWaiting, "project")} waiting to be added</p>
+          <p>{role === EcmRole.Dd ? `${plural(counts.ecmWaiting, "project")} waiting to be added` : "Open to see the meetings and projects"}</p>
         </Link>
       </div>
 

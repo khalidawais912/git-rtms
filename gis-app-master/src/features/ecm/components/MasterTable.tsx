@@ -1,41 +1,59 @@
 "use client";
 import { formatDay } from "@/features/live-streaming/utils";
-import { Plus, Table2 } from "lucide-react";
+import { FolderOpen, Plus, Table2 } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { ECM_KIND, ECM_PATHS } from "../constants";
-import { EcmDialogMode } from "../enums";
-import { getEcmMeetings } from "../services";
+import { EcmDialogMode, EcmRole } from "../enums";
+import { useEcmRole } from "../hooks";
+import { ecmErrorText, getEcmMeetings } from "../services";
 import { EcmMasterTableProps, EcmMeeting } from "../types";
 import styles from "./Ecm.module.css";
+import MeetingDetail from "./MeetingDetail";
 import MeetingDialog from "./MeetingDialog";
 import PageHead from "./PageHead";
 import StatusPill from "./StatusPill";
 
 const MasterTable = ({ kind }: EcmMasterTableProps) => {
   const k = ECM_KIND[kind];
+  const role = useEcmRole();
   const [rows, setRows] = useState<EcmMeeting[]>();
+  const [error, setError] = useState("");
   const [adding, setAdding] = useState(false);
+  const [open, setOpen] = useState<number>();
 
-  const load = useCallback(() => getEcmMeetings(kind).then(setRows), [kind]);
+  const load = useCallback(() => {
+    if (!role) return;
+    setError("");
+    getEcmMeetings(kind, role)
+      .then((l) => setRows(l.rows))
+      .catch((err) => {
+        setRows([]);
+        setError(ecmErrorText(err));
+      });
+  }, [kind, role]);
 
   useEffect(() => {
     load();
   }, [load]);
 
   const close = useCallback(() => setAdding(false), []);
+  const closeDetail = useCallback(() => setOpen(undefined), []);
+  const dd = role === EcmRole.Dd;
 
   return (
     <div className={styles.page}>
       <PageHead
         icon={<Table2 size={30} />}
         title={`${k.word} Master Table`}
-        subtitle={`Every ${k.word} with its number, status and date. Add a new ${k.word} with the button on the right.`}
+        subtitle={`Every ${k.word} with its number, status and date.${dd ? ` Add a new ${k.word} with the button on the right.` : ""}`}
         back={{ href: ECM_PATHS.hub, label: "Back to ECMs" }}
         crumbs={[{ href: "/dashboard", label: "Evaluation" }, { href: ECM_PATHS.hub, label: "ECMs" }, { label: `${k.word} Master Table` }]}
         actions={
-          <button type="button" className={`${styles.btn} ${styles.btnPrimary}`} onClick={() => setAdding(true)}>
-            <Plus size={18} /> Add {k.word}
-          </button>
+          dd && (
+            <button type="button" className={`${styles.btn} ${styles.btnPrimary}`} onClick={() => setAdding(true)}>
+              <Plus size={18} /> Add {k.word}
+            </button>
+          )
         }
       />
 
@@ -53,14 +71,16 @@ const MasterTable = ({ kind }: EcmMasterTableProps) => {
                 <th>{k.word} Number</th>
                 <th>{k.word} Status</th>
                 <th>{k.word} Date</th>
+                <th>Projects</th>
+                <th>Actions</th>
               </tr>
             </thead>
             <tbody>
-              {!rows || rows.length === 0 ? (
+              {error || !rows || rows.length === 0 ? (
                 <tr className={styles.emptyRow}>
-                  <td colSpan={5}>
-                    <b>No {k.word} yet</b>
-                    Add the first one with Add {k.word}. It starts In Progress; its number cannot be used twice.
+                  <td colSpan={7}>
+                    <b>{error || (rows ? `No ${k.word} yet` : "Loading…")}</b>
+                    {!error && rows && dd && `Add the first one with Add ${k.word}. It starts In Progress; its number cannot be used twice.`}
                   </td>
                 </tr>
               ) : (
@@ -74,9 +94,15 @@ const MasterTable = ({ kind }: EcmMasterTableProps) => {
                       <span className={styles.number}>{m.number}</span>
                     </td>
                     <td>
-                      <StatusPill status={m.status} />
+                      <StatusPill status={m.status} label={m.statusLabel} />
                     </td>
                     <td>{formatDay(m.date)}</td>
+                    <td>{m.projects}</td>
+                    <td>
+                      <button type="button" className={`${styles.btn} ${styles.btnSoft}`} onClick={() => setOpen(m.id)} aria-label={`Open ${m.name}`}>
+                        <FolderOpen size={16} /> Open
+                      </button>
+                    </td>
                   </tr>
                 ))
               )}
@@ -89,7 +115,7 @@ const MasterTable = ({ kind }: EcmMasterTableProps) => {
         <MeetingDialog
           kind={kind}
           mode={EcmDialogMode.Create}
-          withProjects={false}
+          withProjects
           onClose={close}
           onSaved={() => {
             close();
@@ -97,6 +123,7 @@ const MasterTable = ({ kind }: EcmMasterTableProps) => {
           }}
         />
       )}
+      {open !== undefined && role && <MeetingDetail kind={kind} id={open} role={role} onClose={closeDetail} onChanged={load} />}
     </div>
   );
 };

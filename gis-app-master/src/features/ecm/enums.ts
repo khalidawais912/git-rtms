@@ -4,10 +4,28 @@ export enum EcmKind {
 }
 
 export enum EcmStatus {
-  InProgress = "progress",
-  Rescheduled = "rescheduled",
-  Cancel = "cancel",
-  Cleared = "cleared",
+  InProgress = 1,
+  Rescheduled = 2,
+  Cancelled = 3,
+  Cleared = 4,
+}
+
+export enum EcmDecision {
+  Pending = 0,
+  Cleared = 1,
+  Deferred = 2,
+}
+
+export enum SneType {
+  Posts = 1,
+  Cost = 2,
+  Both = 3,
+}
+
+export enum EcmRole {
+  Dd = "dd",
+  Ad = "ad",
+  Viewer = "viewer",
 }
 
 export enum EcmListId {

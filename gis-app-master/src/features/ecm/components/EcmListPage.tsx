@@ -1,40 +1,52 @@
 "use client";
 import { formatDay } from "@/features/live-streaming/utils";
-import { CalendarDays, ChevronRight, Pencil, Plus, Search } from "lucide-react";
+import { CalendarDays, ChevronRight, FolderOpen, Plus, Search } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ECM_KIND, ECM_LISTS, ECM_PATHS, ECM_STATUS_LABEL, ECM_STATUSES } from "../constants";
-import { EcmDialogMode, EcmKind, EcmStatus } from "../enums";
-import { getEcmMeetings, getEcmWaitingProjects } from "../services";
-import { EcmListPageProps, EcmMeeting, EcmStatusFilter } from "../types";
+import { EcmDialogMode, EcmKind, EcmRole, EcmStatus } from "../enums";
+import { ecmErrorText, getEcmEligible, getEcmMeetings } from "../services";
+import { EcmList, EcmListPageProps, EcmStatusFilter } from "../types";
+import { useEcmRole } from "../hooks";
+import { plural } from "../utils";
 import styles from "./Ecm.module.css";
+import MeetingDetail from "./MeetingDetail";
 import MeetingDialog from "./MeetingDialog";
 import PageHead from "./PageHead";
 import StatusPill from "./StatusPill";
 
-const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
-
 const EcmListPage = ({ initialList }: EcmListPageProps) => {
   const router = useRouter();
+  const role = useEcmRole();
+  const dd = role === EcmRole.Dd;
   const [list, setList] = useState(initialList);
   const config = ECM_LISTS.find((l) => l.id === list) ?? ECM_LISTS[0];
   const k = ECM_KIND[config.kind];
-  const [meetings, setMeetings] = useState<Partial<Record<EcmKind, EcmMeeting[]>>>({});
-  const [waiting, setWaiting] = useState(0);
+  const [lists, setLists] = useState<Partial<Record<EcmKind, EcmList>>>({});
+  const [error, setError] = useState("");
+  const [waiting, setWaiting] = useState<number>();
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState<EcmStatusFilter>(EcmStatus.InProgress);
-  const [dialog, setDialog] = useState<{ mode: EcmDialogMode; meeting?: EcmMeeting }>();
+  const [creating, setCreating] = useState(false);
+  const [open, setOpen] = useState<number>();
 
   const load = useCallback(async () => {
-    const [pre, ecm, wait] = await Promise.all([
-      getEcmMeetings(EcmKind.Pre),
-      getEcmMeetings(EcmKind.Ecm),
-      getEcmWaitingProjects(config.kind),
-    ]);
-    setMeetings({ [EcmKind.Pre]: pre, [EcmKind.Ecm]: ecm });
-    setWaiting(wait.length);
-  }, [config.kind]);
+    if (!role) return;
+    setError("");
+    try {
+      const [pre, ecm] = await Promise.all([getEcmMeetings(EcmKind.Pre, role), getEcmMeetings(EcmKind.Ecm, role)]);
+      setLists({ [EcmKind.Pre]: pre, [EcmKind.Ecm]: ecm });
+    } catch (err) {
+      setLists({});
+      setError(ecmErrorText(err));
+    }
+    if (role === EcmRole.Dd) {
+      getEcmEligible(config.kind)
+        .then((p) => setWaiting(p.length))
+        .catch(() => setWaiting(undefined));
+    }
+  }, [role, config.kind]);
 
   useEffect(() => {
     load();
@@ -44,29 +56,43 @@ const EcmListPage = ({ initialList }: EcmListPageProps) => {
     router.replace(ECM_PATHS.list(list), { scroll: false });
   }, [list, router]);
 
-  const rows = meetings[config.kind];
+  const current = lists[config.kind];
   const found = useMemo(() => {
     const words = search.toLowerCase().trim().split(/\s+/).filter(Boolean);
-    return (rows ?? []).filter((m) => words.every((w) => [m.name, m.number].join(" ").toLowerCase().includes(w)));
-  }, [rows, search]);
+    return (current?.rows ?? []).filter((m) => words.every((w) => [m.name, m.number].join(" ").toLowerCase().includes(w)));
+  }, [current, search]);
   const shown = status === "all" ? found : found.filter((m) => m.status === status);
-  const count = (s: EcmStatusFilter) => (s === "all" ? found.length : found.filter((m) => m.status === s).length);
-  const inProgress = (kind: EcmKind) => (meetings[kind] ?? []).filter((m) => m.status === EcmStatus.InProgress).length;
+  const count = (s: EcmStatusFilter) => {
+    if (!search.trim() && current?.counts) return current.counts[s];
+    return s === "all" ? found.length : found.filter((m) => m.status === s).length;
+  };
+  const inProgress = (kind: EcmKind) => (lists[kind]?.rows ?? []).filter((m) => m.status === EcmStatus.InProgress).length;
 
-  const closeDialog = useCallback(() => setDialog(undefined), []);
+  const closeCreate = useCallback(() => setCreating(false), []);
+  const closeDetail = useCallback(() => setOpen(undefined), []);
+
+  const subtitle = dd
+    ? waiting === undefined
+      ? `Create ${config.kind === EcmKind.Pre ? "a" : "an"} ${k.word} and add its projects.`
+      : `${plural(waiting, "project")} ready for ${config.kind === EcmKind.Pre ? "a" : "an"} ${k.word}. Add them in Create ${k.word}, or open ${config.kind === EcmKind.Pre ? "a" : "an"} ${k.word} and Edit it.`
+    : role === EcmRole.Ad
+      ? `The ${k.plural} with your projects. Open one to record the decision.`
+      : `Every ${k.word} with its projects and decisions.`;
 
   return (
     <div className={styles.page}>
       <PageHead
         icon={<CalendarDays size={30} />}
         title={config.title}
-        subtitle={`${plural(waiting, "project")} ready for ${config.kind === EcmKind.Pre ? "a" : "an"} ${k.word}. Add them in Create ${k.word}, or to ${config.kind === EcmKind.Pre ? "a" : "an"} ${k.word} with Edit.`}
+        subtitle={subtitle}
         back={{ href: ECM_PATHS.hub, label: "Back to ECMs" }}
         crumbs={[{ href: "/dashboard", label: "Evaluation" }, { href: ECM_PATHS.hub, label: "ECMs" }, { label: config.title }]}
         actions={
-          <button type="button" className={`${styles.btn} ${styles.btnPrimary}`} onClick={() => setDialog({ mode: EcmDialogMode.Create })}>
-            <Plus size={18} /> Create {k.word}
-          </button>
+          dd && (
+            <button type="button" className={`${styles.btn} ${styles.btnPrimary}`} onClick={() => setCreating(true)}>
+              <Plus size={18} /> Create {k.word}
+            </button>
+          )
         }
       />
 
@@ -77,7 +103,7 @@ const EcmListPage = ({ initialList }: EcmListPageProps) => {
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder={`Search by ${k.word} name, number or project`}
+            placeholder={`Search by ${k.word} name or number`}
             aria-label={`Search the ${k.plural}`}
           />
         </label>
@@ -127,15 +153,25 @@ const EcmListPage = ({ initialList }: EcmListPageProps) => {
                 <th>Remarks</th>
                 <th>{k.word} Date</th>
                 <th>Project Details</th>
+                <th>MoM</th>
                 <th>Actions</th>
               </tr>
             </thead>
             <tbody>
-              {shown.length === 0 ? (
+              {error ? (
                 <tr className={styles.emptyRow}>
-                  <td colSpan={8}>
-                    <b>No {k.word} {status === "all" ? "yet" : `is ${ECM_STATUS_LABEL[status]}`}</b>
-                    Create {config.kind === EcmKind.Pre ? "a" : "an"} {k.word} with the button above.
+                  <td colSpan={9}>
+                    <b>{error}</b>
+                    Please try again later.
+                  </td>
+                </tr>
+              ) : shown.length === 0 ? (
+                <tr className={styles.emptyRow}>
+                  <td colSpan={9}>
+                    <b>
+                      {!current ? "Loading…" : `No ${k.word} ${status === "all" ? "yet" : `is ${ECM_STATUS_LABEL[status]}`}`}
+                    </b>
+                    {current && dd && `Create ${config.kind === EcmKind.Pre ? "a" : "an"} ${k.word} with the button above.`}
                   </td>
                 </tr>
               ) : (
@@ -144,34 +180,30 @@ const EcmListPage = ({ initialList }: EcmListPageProps) => {
                     <td>{i + 1}</td>
                     <td>
                       <b>{m.name}</b>
+                      {m.createdBy && <span className={styles.sub}>By {m.createdBy}</span>}
                     </td>
                     <td>
                       <span className={styles.number}>{m.number}</span>
                     </td>
                     <td>
-                      <StatusPill status={m.status} />
+                      <StatusPill status={m.status} label={m.statusLabel} />
                     </td>
-                    <td className={m.remarks ? undefined : styles.muted}>
-                      {m.remarks || "No remarks yet"}
-                      {m.statusDate && (
-                        <>
-                          <br />
-                          <small className={styles.muted}>Status updated {formatDay(m.statusDate)}</small>
-                        </>
-                      )}
-                    </td>
+                    <td className={m.remarks || m.rescheduleReason ? undefined : styles.muted}>{m.remarks || m.rescheduleReason || "No remarks yet"}</td>
                     <td>
                       <b>{formatDay(m.date)}</b>
                     </td>
                     <td>
-                      <button type="button" className={styles.btnSoft} onClick={() => setDialog({ mode: EcmDialogMode.Edit, meeting: m })}>
-                        {m.projects ? plural(m.projects, "project") : "No projects yet"}
-                        {config.kind === EcmKind.Ecm && m.projects > 0 && ` · ${m.cleared} cleared · ${m.deferred} deferred`}
-                      </button>
+                      {m.projects ? plural(m.projects, "project") : "No projects yet"}
+                      {m.projects > 0 && (
+                        <span className={styles.sub}>
+                          {m.cleared} cleared · {m.deferred} deferred · {m.pending} pending
+                        </span>
+                      )}
                     </td>
+                    <td>{m.hasMom ? "Yes" : "No"}</td>
                     <td>
-                      <button type="button" className={`${styles.btn} ${styles.btnSoft}`} onClick={() => setDialog({ mode: EcmDialogMode.Edit, meeting: m })}>
-                        <Pencil size={16} /> Edit
+                      <button type="button" className={`${styles.btn} ${styles.btnSoft}`} onClick={() => setOpen(m.id)} aria-label={`Open ${m.name}`}>
+                        <FolderOpen size={16} /> Open
                       </button>
                     </td>
                   </tr>
@@ -186,19 +218,19 @@ const EcmListPage = ({ initialList }: EcmListPageProps) => {
         <Link href={config.kind === EcmKind.Pre ? ECM_PATHS.preMaster : ECM_PATHS.master}>Open the {k.word} Master Table</Link>
       </p>
 
-      {dialog && (
+      {creating && (
         <MeetingDialog
           kind={config.kind}
-          mode={dialog.mode}
-          meeting={dialog.meeting}
+          mode={EcmDialogMode.Create}
           withProjects
-          onClose={closeDialog}
+          onClose={closeCreate}
           onSaved={() => {
-            closeDialog();
+            closeCreate();
             load();
           }}
         />
       )}
+      {open !== undefined && role && <MeetingDetail kind={config.kind} id={open} role={role} onClose={closeDetail} onChanged={load} />}
     </div>
   );
 };

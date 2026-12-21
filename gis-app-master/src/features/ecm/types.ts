@@ -1,38 +1,133 @@
 import { ReactNode } from "react";
-import { EcmDialogMode, EcmKind, EcmListId, EcmStatus } from "./enums";
+import { EcmDecision, EcmDialogMode, EcmKind, EcmListId, EcmRole, EcmStatus, SneType } from "./enums";
+
+export type RawRecord = Record<string, unknown>;
 
 export interface EcmMeeting {
   id: number;
   name: string;
   number: string;
-  status: EcmStatus;
   date: string;
+  status: EcmStatus;
+  statusLabel: string;
   remarks?: string;
-  statusDate?: string;
+  rescheduleReason?: string;
   projects: number;
+  marked: number;
+  pending: number;
   cleared: number;
   deferred: number;
+  hasMom: boolean;
+  createdBy?: string;
+}
+
+export interface SnePost {
+  postName: string;
+  demandedQuantity: number;
+  recommendedQuantity: number;
+  monthly: number;
+  yearly: number;
+  attachment?: string;
+}
+
+export interface SneCostHead {
+  headName: string;
+  demandedCost: number;
+  recommendedCost: number;
+  monthly: number;
+  yearly: number;
+  attachment?: string;
+}
+
+export interface EcmMeetingProject {
+  pcivId: number;
+  name: string;
+  gsNo?: string;
+  department?: string;
+  type?: string;
+  sneLabel?: string;
+  cost?: number;
+  reviewedBy?: string;
+  decision: EcmDecision;
+  decisionLabel: string;
+  markingComplete: boolean;
+  remarks?: string;
+  deferralReason?: string;
+  canRecordDecision: boolean;
+  decisionText?: string;
+  deferredAttachment?: string;
+  isSneRequired?: boolean;
+  sneType?: SneType;
+  sneTypeLabel?: string;
+  posts: SnePost[];
+  costHeads: SneCostHead[];
+}
+
+export interface EcmMeetingDetail extends EcmMeeting {
+  mom?: string;
+  allProjectsMarked: boolean;
+  canEdit: boolean;
+  canChangeStatus: boolean;
+  canMarkCleared: boolean;
+  meetingDateReached: boolean;
+  projectRows: EcmMeetingProject[];
 }
 
 export interface EcmProject {
   id: number;
   name: string;
-  gsNo: string;
-  department: string;
+  gsNo?: string;
+  department?: string;
   cost?: number;
-  sne?: boolean;
-  type: string;
+  sneLabel?: string;
+  type?: string;
   added: boolean;
+  statusLabel?: string;
+}
+
+export type EcmStatusCounts = Record<EcmStatusFilter, number>;
+
+export interface EcmList {
+  rows: EcmMeeting[];
+  counts?: EcmStatusCounts;
 }
 
 export interface EcmMeetingInput {
   name: string;
   number: string;
   date: string;
-  status: EcmStatus;
   remarks: string;
   projectIds: number[];
   minutes?: File;
+}
+
+export interface EcmStatusInput {
+  status: EcmStatus.Rescheduled | EcmStatus.Cancelled | EcmStatus.Cleared;
+  remarks?: string;
+  nextDate?: string;
+  rescheduleReason?: string;
+}
+
+export interface PreEcmDecisionInput {
+  status: EcmDecision.Cleared | EcmDecision.Deferred;
+  remarks: string;
+  deferralReason?: string;
+}
+
+export interface SneRowInput<T> {
+  row: T;
+  file?: File;
+}
+
+export interface EcmDecisionInput {
+  status: EcmDecision.Cleared | EcmDecision.Deferred;
+  decision: string;
+  remarks: string;
+  deferredAttachment?: File;
+  isSneRequired?: boolean;
+  sneType?: SneType;
+  posts: SneRowInput<SnePost>[];
+  costHeads: SneRowInput<SneCostHead>[];
 }
 
 export interface EcmSummaryRow {
@@ -40,13 +135,12 @@ export interface EcmSummaryRow {
   name: string;
   number: string;
   date: string;
-  preEcm?: string;
   projects: number;
   cleared: number;
   deferred: number;
   sne: number;
-  posts: string;
-  recurringCost: string;
+  posts: number;
+  recurringCost: number;
 }
 
 export interface EcmKindConfig {
@@ -74,14 +168,54 @@ export interface EcmMasterTableProps {
 export interface EcmMeetingDialogProps {
   kind: EcmKind;
   mode: EcmDialogMode;
-  meeting?: EcmMeeting;
+  meeting?: EcmMeetingDetail;
   withProjects: boolean;
   onClose: () => void;
   onSaved: () => void;
 }
 
+export interface EcmMeetingDetailProps {
+  kind: EcmKind;
+  id: number;
+  role: EcmRole;
+  onClose: () => void;
+  onChanged: () => void;
+}
+
+export interface EcmStatusDialogProps {
+  kind: EcmKind;
+  meeting: EcmMeetingDetail;
+  onClose: () => void;
+  onSaved: () => void;
+}
+
+export interface EcmDecisionDialogProps {
+  kind: EcmKind;
+  meeting: EcmMeetingDetail;
+  project: EcmMeetingProject;
+  onClose: () => void;
+  onSaved: () => void;
+}
+
+export interface EcmModalProps {
+  title: string;
+  subtitle?: string;
+  icon: ReactNode;
+  wide?: boolean;
+  onClose: () => void;
+  onSubmit?: () => void;
+  footer?: ReactNode;
+  children: ReactNode;
+}
+
 export interface EcmStatusPillProps {
   status: EcmStatus;
+  label?: string;
+}
+
+export interface EcmDecisionPillProps {
+  decision: EcmDecision;
+  label?: string;
 }
 
 export interface EcmPageHeadProps {

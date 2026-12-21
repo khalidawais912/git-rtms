@@ -3,6 +3,7 @@ export { default as EcmListPage } from "./components/EcmListPage";
 export { default as EcmSummary } from "./components/EcmSummary";
 export { default as EcmTile } from "./components/EcmTile";
 export { default as MasterTable } from "./components/MasterTable";
+export { default as MeetingDetail } from "./components/MeetingDetail";
 export * from "./constants";
 export * from "./enums";
 export * from "./types";
