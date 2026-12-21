@@ -24,8 +24,6 @@ import styles from "./EvaluationOverview.module.css";
 import EvaluationOutcomeMap from "./map/EvaluationOutcomeMap";
 import PCIVReportReview from "./PCIVReportReview";
 import PCVReportReview from "./PCVReportReview";
-import { MethodologyTile } from "@/features/methodology";
-import { EcmTile } from "@/features/ecm";
 import ProjectsTable from "./ProjectsTable/ProjectsTable";
 import { OUTCOME_CARDS } from "./outcomes";
 import { EvaluationMainDashboard, ProjectsList } from "./types";
@@ -211,8 +209,6 @@ const EvaluationOverview = ({ data, role, filters, onFiltersChange }: Props) => 
         <section className={styles.reviews} aria-label="Reviews">
           <PCIVReportReview />
           <PCVReportReview />
-          <MethodologyTile />
-          <EcmTile />
         </section>
       )}
 
