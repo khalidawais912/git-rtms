@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { EcmDecision, EcmListId, EcmRole, EcmStatus } from "../enums";
 import EcmListPage from "./EcmListPage";
@@ -39,6 +39,7 @@ const meeting = {
   cleared: 0,
   deferred: 0,
   hasMom: true,
+  projectNames: ["Biodiversity Park"],
 };
 
 const detail = (over = {}) => ({
@@ -76,7 +77,8 @@ describe("EcmListPage", () => {
   it("lists the Pre ECMs for a DD and switches to Upcoming ECM", async () => {
     render(<EcmListPage initialList={EcmListId.PreUpcoming} />);
     expect(await screen.findByText("1st Pre ECM")).toBeTruthy();
-    expect(mocks.getEcmMeetings).toHaveBeenCalledWith("pre", EcmRole.Dd);
+    expect(mocks.getEcmMeetings).toHaveBeenCalledWith("pre", EcmRole.Dd, "");
+    expect(screen.getByRole("button", { name: /^All\s*1/ }).getAttribute("aria-pressed")).toBe("true");
     expect(screen.getByText(/1 project ready for a Pre ECM/)).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: /^Upcoming ECM/ }));
     expect(await screen.findByRole("heading", { level: 1, name: "Upcoming ECM" })).toBeTruthy();
@@ -114,6 +116,13 @@ describe("EcmListPage", () => {
     const form = screen.getByRole("dialog", { name: "Record the Pre ECM decision" });
     expect(within(form).getByText(/can be saved on or after/)).toBeTruthy();
     expect((within(form).getByRole("button", { name: /Save decision/ }) as HTMLButtonElement).disabled).toBe(true);
+  });
+
+  it("searches on the server by project or GS No. for a DD", async () => {
+    render(<EcmListPage initialList={EcmListId.PreUpcoming} />);
+    await screen.findByText("1st Pre ECM");
+    fireEvent.change(screen.getByRole("searchbox", { name: "Search the Pre ECMs" }), { target: { value: "2974" } });
+    await waitFor(() => expect(mocks.getEcmMeetings).toHaveBeenCalledWith("pre", EcmRole.Dd, "2974"));
   });
 
   it("shows the server message when the API is missing", async () => {

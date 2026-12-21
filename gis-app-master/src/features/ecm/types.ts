@@ -19,6 +19,7 @@ export interface EcmMeeting {
   deferred: number;
   hasMom: boolean;
   createdBy?: string;
+  projectNames: string[];
 }
 
 export interface SnePost {

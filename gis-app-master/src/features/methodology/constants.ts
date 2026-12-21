@@ -13,6 +13,8 @@ export const METHODOLOGY_TABS: MethodologyTabConfig[] = [
 
 export const DEFAULT_METHODOLOGY_TAB = MethodologyTab.SubmittedByAd;
 
+export const HOLDER_LOOKUP_LIMIT = 25;
+
 export const ACTION_PATH: Record<MethodologyAction, string> = {
   [MethodologyAction.Submit]: "submit",
   [MethodologyAction.Forward]: "forward",

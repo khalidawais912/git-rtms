@@ -57,4 +57,28 @@ describe("ecm adapters", () => {
     const [p] = toEligible({ items: [{ pcivId: 238, projectName: "Park", departmentName: "Forest", cost: 196, sneLabel: "Yes", alreadyOnThisEcm: true }] });
     expect(p).toMatchObject({ id: 238, name: "Park", department: "Forest", cost: 196, added: true });
   });
+
+  it("reads file objects and counts marked projects when the API leaves the counts out", () => {
+    const d = toMeetingDetail({
+      id: 6,
+      overallStatus: 4,
+      mom: { filePath: "/upload/ECM/mom.pdf", originalFileName: "mom.pdf" },
+      projects: [
+        {
+          pcivId: 358,
+          decisionStatus: 1,
+          deferredAttachment: null,
+          posts: [{ postName: "Clerk", attachment: { filePath: "/upload/ECM/post.pdf", originalFileName: "post.pdf" } }],
+          costHeads: [{ headName: "Utilities", attachment: { filePath: "/upload/ECM/cost.pdf" } }],
+        },
+      ],
+    });
+    expect(d.mom).toBe("/upload/ECM/mom.pdf");
+    expect(d.hasMom).toBe(true);
+    expect(d.marked).toBe(1);
+    expect(d.pending).toBe(0);
+    expect(d.projectRows[0].posts[0].attachment).toBe("/upload/ECM/post.pdf");
+    expect(d.projectRows[0].costHeads[0].attachment).toBe("/upload/ECM/cost.pdf");
+    expect(d.projectRows[0].deferredAttachment).toBeUndefined();
+  });
 });

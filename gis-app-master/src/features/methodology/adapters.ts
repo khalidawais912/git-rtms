@@ -63,11 +63,11 @@ export const toRow = (o: RawRecord): MethodologyRow => {
     id: num(pick(o, "id", "methodologyId")) ?? 0,
     pcivId: num(pick(o, "pcivId", "pcIvId")),
     gsNo: text(pick(o, "gsNo", "gSno")),
-    projectName: text(pick(o, "projectName", "name")) || "Untitled project",
+    projectName: text(pick(o, "projectName", "projectTitle", "name")) || "Untitled project",
     status,
     statusName: statusName(status, text(pick(o, "statusName"))),
     holder: toPerson(pick(o, "holder"), ["holderName", "withUser"], ["holderDesignation"], o),
-    createdBy: toPerson(pick(o, "createdBy"), ["createdByName", "adName", "officerName"], ["createdByDesignation", "adDesignation"], o),
+    createdBy: toPerson(pick(o, "createdBy"), ["createdByName", "adName", "officerName"], ["createdByDesignation", "adDesignation", "officerRole"], o),
     submittedAt: optional(pick(o, "submittedAt", "submittedDate", "markDate", "updatedAt", "createdAt")),
     pdfPath: optional(pick(o, "pdfPath")),
     district: optional(pick(o, "districtName", "district")),
@@ -160,13 +160,13 @@ const personText = (v: unknown, o: RawRecord, nameKeys: string[], designationKey
 
 export const toSteps = (data: unknown): MethodologyStep[] => {
   const o = isRecord(data) ? data : undefined;
-  const list = Array.isArray(data) ? data : ((pick(o, "items", "trail", "history") as unknown[]) ?? []);
+  const list = Array.isArray(data) ? data : ((pick(o, "steps", "items", "trail", "history") as unknown[]) ?? []);
   return list.filter(isRecord).map((s, i) => ({
     id: text(pick(s, "id", "trailId")) || String(i),
     action: text(pick(s, "actionName", "actionLabel", "statusName")) || "Updated",
     from: personText(pick(s, "from", "markFrom"), s, ["fromName", "fromUserName", "markFromName"], ["fromDesignation"]),
     to: personText(pick(s, "to", "markTo"), s, ["toName", "toUserName", "markToName"], ["toDesignation"]),
-    date: optional(pick(s, "markDate", "mark_date", "date", "createdAt", "actedAt")),
+    date: optional(pick(s, "markDate", "mark_date", "date", "createdAt", "actedAt", "at")),
     remarks: text(pick(s, "remarks", "comments", "comment")),
     pdfPath: optional(pick(s, "pdfPath", "pdf_path", "methodologyPdfPath")),
   }));

@@ -194,7 +194,10 @@ const MeetingDetail = ({ kind, id, role, onClose, onChanged }: EcmMeetingDetailP
               </button>
               <label className={styles.btn} data-disabled={!meeting.canEdit || uploading}>
                 <Upload size={16} /> {uploading ? "Uploading…" : meeting.mom ? "Replace MoM" : "Upload MoM"}
-                <input type="file" accept={MOM_ACCEPT} hidden disabled={!meeting.canEdit || uploading} onChange={(e) => upload(e.target.files?.[0])} aria-label="Upload Minutes of Meeting" />
+                <input type="file" accept={MOM_ACCEPT} hidden disabled={!meeting.canEdit || uploading} onChange={(e) => {
+                    upload(e.target.files?.[0]);
+                    e.target.value = "";
+                  }} aria-label="Upload Minutes of Meeting" />
               </label>
               <button
                 type="button"

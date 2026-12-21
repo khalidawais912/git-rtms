@@ -81,4 +81,15 @@ describe("methodology adapters", () => {
     expect(toPdfPath({ pdfPath: "/upload/b.pdf" })).toBe("/upload/b.pdf");
     expect(toPdfPath(null)).toBeUndefined();
   });
+
+  it("reads the dev list title and the history steps object", () => {
+    const list = toList({ items: [{ id: 4, pcivId: 358, projectTitle: "CCTV Cameras", officerName: "Deputy Director Evaluation", officerRole: "Deputy Director DGME", status: 2 }] });
+    expect(list.rows[0].projectName).toBe("CCTV Cameras");
+    const steps = toSteps({
+      methodologyId: 4,
+      steps: [{ trailId: 16, actionLabel: "Submitted", from: { name: "Rana Umar Shafiq", role: "Assistant Director DGME" }, to: { name: "Deputy Director Evaluation" }, at: "2026-12-18T10:57:59" }],
+    });
+    expect(steps).toHaveLength(1);
+    expect(steps[0]).toMatchObject({ id: "16", action: "Submitted", date: "2026-12-18T10:57:59" });
+  });
 });

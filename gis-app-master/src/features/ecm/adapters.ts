@@ -31,6 +31,7 @@ const num = (v: unknown) => {
   return Number.isFinite(n) ? n : 0;
 };
 const optionalNum = (v: unknown) => (v === undefined || v === null || v === "" || !Number.isFinite(Number(v)) ? undefined : Number(v));
+const filePath = (v: unknown) => (isRecord(v) ? optional(pick(v, "filePath", "path", "url")) : optional(v));
 const flag = (v: unknown) => v === true || text(v).toLowerCase() === "true";
 const records = (v: unknown): RawRecord[] => (Array.isArray(v) ? v.filter(isRecord) : []);
 
@@ -61,7 +62,7 @@ const toPost = (o: RawRecord): SnePost => ({
   recommendedQuantity: num(pick(o, "recommendedQuantity")),
   monthly: num(pick(o, "monthly")),
   yearly: num(pick(o, "yearly")),
-  attachment: optional(pick(o, "attachment", "attachmentPath")),
+  attachment: filePath(pick(o, "attachment", "attachmentPath")),
 });
 
 const toCostHead = (o: RawRecord): SneCostHead => ({
@@ -70,7 +71,7 @@ const toCostHead = (o: RawRecord): SneCostHead => ({
   recommendedCost: num(pick(o, "recommendedCost")),
   monthly: num(pick(o, "monthly")),
   yearly: num(pick(o, "yearly")),
-  attachment: optional(pick(o, "attachment", "attachmentPath")),
+  attachment: filePath(pick(o, "attachment", "attachmentPath")),
 });
 
 export const toMeetingProject = (o: RawRecord): EcmMeetingProject => {
@@ -92,7 +93,7 @@ export const toMeetingProject = (o: RawRecord): EcmMeetingProject => {
     deferralReason: optional(pick(o, "deferralReason")),
     canRecordDecision: flag(pick(o, "canRecordDecision")),
     decisionText: optional(pick(o, "decision")),
-    deferredAttachment: optional(pick(o, "deferredAttachment")),
+    deferredAttachment: filePath(pick(o, "deferredAttachment")),
     isSneRequired: pick(o, "isSneRequired") === undefined ? undefined : flag(pick(o, "isSneRequired")),
     sneType,
     sneTypeLabel: text(pick(o, "sneTypeLabel")) || (sneType ? SNE_TYPE_LABEL[sneType] : undefined),
@@ -118,12 +119,13 @@ export const toMeeting = (o: RawRecord): EcmMeeting => {
     remarks: optional(pick(o, "remarks")),
     rescheduleReason: optional(pick(o, "rescheduleReason")),
     projects,
-    marked: num(pick(o, "markedCount")),
-    pending: num(pick(o, "pendingCount")),
+    marked: optionalNum(pick(o, "markedCount")) ?? decisions.filter((d) => d !== EcmDecision.Pending).length,
+    pending: optionalNum(pick(o, "pendingCount")) ?? decisions.filter((d) => d === EcmDecision.Pending).length,
     cleared: cleared ?? decisions.filter((d) => d === EcmDecision.Cleared).length,
     deferred: deferred ?? decisions.filter((d) => d === EcmDecision.Deferred).length,
-    hasMom: flag(pick(o, "hasMom")) || !!optional(pick(o, "mom")),
+    hasMom: flag(pick(o, "hasMom")) || !!filePath(pick(o, "mom")),
     createdBy: optional(pick(o, "createdByName")),
+    projectNames: projectRows.flatMap((p) => [text(pick(p, "projectName", "name")), text(pick(p, "gsNo"))]).filter(Boolean),
   };
 };
 
@@ -131,7 +133,7 @@ export const toMeetingDetail = (data: unknown): EcmMeetingDetail => {
   const o = isRecord(data) ? data : {};
   return {
     ...toMeeting(o),
-    mom: optional(pick(o, "mom")),
+    mom: filePath(pick(o, "mom")),
     allProjectsMarked: flag(pick(o, "allProjectsMarked")),
     canEdit: flag(pick(o, "canEdit")),
     canChangeStatus: flag(pick(o, "canChangeStatus")),

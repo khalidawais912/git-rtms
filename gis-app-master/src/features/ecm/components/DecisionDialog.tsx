@@ -16,27 +16,23 @@ type Choice = EcmDecision.Cleared | EcmDecision.Deferred;
 const NEW_POST: SnePost = { postName: "", demandedQuantity: 0, recommendedQuantity: 0, monthly: 0, yearly: 0 };
 const NEW_COST: SneCostHead = { headName: "", demandedCost: 0, recommendedCost: 0, monthly: 0, yearly: 0 };
 
-const postError = ({ row, file }: SneRowInput<SnePost>) =>
+const postError = ({ row }: SneRowInput<SnePost>) =>
   !row.postName.trim()
     ? "Enter the post name."
     : !(row.demandedQuantity > 0)
       ? "Demanded quantity must be more than 0."
       : row.recommendedQuantity < 0
         ? "Recommended quantity cannot be negative."
-        : !file
-          ? "Attach the file for this post."
-          : "";
+        : "";
 
-const costError = ({ row, file }: SneRowInput<SneCostHead>) =>
+const costError = ({ row }: SneRowInput<SneCostHead>) =>
   !row.headName.trim()
     ? "Enter the cost head name."
     : !(row.demandedCost > 0)
       ? "Demanded cost must be more than 0."
       : row.recommendedCost < 0
         ? "Recommended cost cannot be negative."
-        : !file
-          ? "Attach the file for this cost head."
-          : "";
+        : "";
 
 const DecisionDialog = ({ kind, meeting, project, onClose, onSaved }: EcmDecisionDialogProps) => {
   const k = ECM_KIND[kind];
@@ -256,7 +252,7 @@ const DecisionDialog = ({ kind, meeting, project, onClose, onSaved }: EcmDecisio
                 <input type="number" min={0} value={p.row.yearly || ""} onChange={(e) => setPost(i, { yearly: Number(e.target.value) })} />
               </label>
               <label className={styles.field}>
-                <span>File</span>
+                <span>File (optional)</span>
                 <input type="file" accept={DECISION_ACCEPT} onChange={(e) => setPost(i, {}, e.target.files?.[0] ?? null)} aria-label={`Post ${i + 1} file`} />
               </label>
             </fieldset>
@@ -299,7 +295,7 @@ const DecisionDialog = ({ kind, meeting, project, onClose, onSaved }: EcmDecisio
                 <input type="number" min={0} value={c.row.yearly || ""} onChange={(e) => setCost(i, { yearly: Number(e.target.value) })} />
               </label>
               <label className={styles.field}>
-                <span>File</span>
+                <span>File (optional)</span>
                 <input type="file" accept={DECISION_ACCEPT} onChange={(e) => setCost(i, {}, e.target.files?.[0] ?? null)} aria-label={`Cost head ${i + 1} file`} />
               </label>
             </fieldset>
