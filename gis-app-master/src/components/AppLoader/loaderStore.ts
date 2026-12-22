@@ -60,3 +60,21 @@ export const requestFinished = () => {
 };
 
 export const getRequestState = () => ({ started, finished, inFlight, lastActivity });
+
+let overlay = true;
+const overlayListeners = new Set<() => void>();
+
+export const setAppLoaderVisible = (visible: boolean) => {
+  if (overlay === visible) return;
+  overlay = visible;
+  overlayListeners.forEach((l) => l());
+};
+
+export const isAppLoaderVisible = () => overlay;
+
+export const subscribeAppLoaderVisible = (listener: () => void) => {
+  overlayListeners.add(listener);
+  return () => {
+    overlayListeners.delete(listener);
+  };
+};

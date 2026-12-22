@@ -15,6 +15,7 @@
   --rescheduled: #2c7c95;
   --cancel: #bf3530;
   --cleared: #1a8150;
+  --good: #1a8150;
   min-height: 100vh;
   max-width: 1680px;
   margin: 0 auto;
@@ -188,4 +189,22 @@
   .pageTitle h1 { font-size: 26px; }
   .wideTile { flex-wrap: wrap; }
   .dialogHead, .dialogBody, .dialogFoot { padding-left: 16px; padding-right: 16px; }
+}
+
+.toneCard { padding: 24px; border: 1px solid color-mix(in srgb, var(--good) 16%, transparent); border-radius: 24px; background: color-mix(in srgb, var(--good) 5%, var(--bg)); animation: ecmRise 0.45s ease both; }
+.toneCard .tableWrap { border-radius: 14px; background: #fff; }
+.searchCard { animation: ecmRise 0.35s ease both; }
+.rise { animation: ecmRise 0.4s ease both; }
+
+@keyframes ecmRise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 700px) {
+  .toneCard { padding: 14px; border-radius: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toneCard, .searchCard, .rise { animation: none; }
 }
