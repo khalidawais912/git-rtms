@@ -28,6 +28,7 @@ apiClient.interceptors.request.use((config) => {
   if (token && !config.headers.Authorization) {
     config.headers.Authorization = `Bearer ${token}`;
   }
+  if (typeof FormData !== "undefined" && config.data instanceof FormData) config.headers.delete("Content-Type");
   if (typeof window !== "undefined" && !config.skipAppLoader && requestStarted()) tracked.add(config);
   return config;
 });
