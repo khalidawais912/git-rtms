@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { EcmDecision, EcmDialogMode, EcmKind, EcmListId, EcmRole, EcmStatus, SneType } from "./enums";
+import { EcmDecision, EcmDialogMode, EcmKind, EcmListId, EcmRole, EcmStatus, PreEcmFormSlot, SneType } from "./enums";
 
 export type RawRecord = Record<string, unknown>;
 
@@ -62,6 +62,58 @@ export interface EcmMeetingProject {
   sneTypeLabel?: string;
   posts: SnePost[];
   costHeads: SneCostHead[];
+  form?: PreEcmFormSummary;
+}
+
+export interface PreEcmFormSummary {
+  filled: number;
+  total: number;
+  missing: number;
+  complete: boolean;
+  ready: boolean;
+  canEdit: boolean;
+  canMarkReady: boolean;
+}
+
+export interface PreEcmFormFile {
+  slot: PreEcmFormSlot;
+  path: string;
+  name: string;
+  extension: string;
+  sizeBytes: number;
+  uploadedBy?: string;
+  uploadedAt?: string;
+}
+
+export interface PreEcmFormItem {
+  slot: PreEcmFormSlot;
+  label: string;
+  date?: string;
+  file?: PreEcmFormFile;
+}
+
+export interface PreEcmFormEfoas {
+  submission?: string;
+  approval?: string;
+  issuance?: string;
+}
+
+export interface PreEcmForm extends PreEcmFormSummary {
+  preEcmId: number;
+  pcivId: number;
+  projectName: string;
+  decision: EcmDecision;
+  efoas: PreEcmFormEfoas;
+  letters: PreEcmFormItem[];
+  documents: PreEcmFormItem[];
+  readyBy?: string;
+  readyAt?: string;
+  canRecordDecision: boolean;
+}
+
+export interface PreEcmFormDates {
+  efoas: PreEcmFormEfoas;
+  letters: Partial<Record<PreEcmFormSlot, string>>;
 }
 
 export interface EcmMeetingDetail extends EcmMeeting {
@@ -229,3 +281,15 @@ export interface EcmPageHeadProps {
 }
 
 export type EcmStatusFilter = EcmStatus | "all";
+
+export interface PreEcmFormDialogProps {
+  meetingId: number;
+  project: EcmMeetingProject;
+  onClose: () => void;
+  onChanged: () => void;
+}
+
+export interface PreEcmDocumentsProps {
+  meetingId: number;
+  pcivId: number;
+}

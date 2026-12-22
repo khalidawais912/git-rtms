@@ -37,3 +37,19 @@ export enum EcmDialogMode {
   Create = "create",
   Edit = "edit",
 }
+
+export enum PreEcmFormSlot {
+  Reminder1 = 1,
+  Reminder2 = 2,
+  Reminder3 = 3,
+  FirstLetterToPnd = 4,
+  SecondLetterToPnd = 5,
+  Presentation = 6,
+  WorkingPaper = 7,
+}
+
+export enum PreEcmFormStep {
+  Efoas = 1,
+  Letters = 2,
+  Documents = 3,
+}
