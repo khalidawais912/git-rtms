@@ -2,7 +2,8 @@
 import type { ApexOptions } from "apexcharts";
 import { ArrowUpRight } from "lucide-react";
 import dynamic from "next/dynamic";
-import { FINANCE_COLORS } from "../constants";
+import { CHART_ANIMATION_MS, CHART_POPUP_DELAY_MS, FINANCE_COLORS } from "../constants";
+import { useChartReady } from "../hooks";
 import { ChartProps, ProjectViewProps } from "../types";
 import Card from "./Card";
 import KeyChip from "./KeyChip";
@@ -16,6 +17,7 @@ const percentOf = (part?: number, whole?: number) =>
   part !== undefined && whole ? Math.round((part / whole) * 100) : undefined;
 
 const Chart = ({ project, big }: ChartProps) => {
+  const ready = useChartReady(big ? CHART_POPUP_DELAY_MS : 0);
   const { pcICost, allocation, releases, utilization } = project;
   const total = pcICost ?? 0;
   const values = [total, allocation ?? 0, releases ?? 0, utilization ?? 0].map((v) => Math.round(v * 10) / 10);
@@ -25,7 +27,7 @@ const Chart = ({ project, big }: ChartProps) => {
   const max = Math.max(1, 2 * step * Math.ceil(Math.max(total, ...values) / 2 / step));
   const text = { colors: "#fff", fontSize: `${size}px`, fontFamily: FONT, fontWeight: 600 };
   const options: ApexOptions = {
-    chart: { type: "bar", toolbar: { show: false }, background: "transparent" },
+    chart: { type: "bar", toolbar: { show: false }, background: "transparent", animations: { enabled: true, speed: CHART_ANIMATION_MS, animateGradually: { enabled: true, delay: 150 } } },
     plotOptions: {
       bar: {
         distributed: true,
@@ -72,7 +74,7 @@ const Chart = ({ project, big }: ChartProps) => {
     <p className={styles.empty}>No financial figures yet.</p>
   ) : (
     <div className={styles.chart}>
-      <ApexChart type="bar" options={options} series={[{ name: "Financial Analysis", data: values }]} height="100%" width="100%" />
+      {ready && <ApexChart type="bar" options={options} series={[{ name: "Financial Analysis", data: values }]} height="100%" width="100%" />}
     </div>
   );
 };

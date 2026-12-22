@@ -55,3 +55,6 @@ export const DISTRICT_COORDINATES: Record<string, [number, number]> = {
   Taunsa: [30.7046, 70.6505],
   Wazirabad: [32.4430, 74.1200],
 };
+
+export const CHART_POPUP_DELAY_MS = 650;
+export const CHART_ANIMATION_MS = 900;

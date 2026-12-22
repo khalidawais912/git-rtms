@@ -1,7 +1,8 @@
 "use client";
 import type { ApexOptions } from "apexcharts";
 import dynamic from "next/dynamic";
-import { TREND_LINES } from "../constants";
+import { CHART_ANIMATION_MS, CHART_POPUP_DELAY_MS, TREND_LINES } from "../constants";
+import { useChartReady } from "../hooks";
 import { ChartProps, ProjectViewProps } from "../types";
 import Card from "./Card";
 import KeyChip from "./KeyChip";
@@ -19,12 +20,13 @@ const label = (date: string) => {
 };
 
 const Chart = ({ project, big }: ChartProps) => {
+  const ready = useChartReady(big ? CHART_POPUP_DELAY_MS : 0);
   const points = project.trend.filter((p) => p.date);
   const size = big ? 15 : 11;
   const values = points.flatMap((p) => TREND_LINES.map((l) => p[l.key] ?? 0));
   const max = Math.max(20, Math.ceil(Math.max(0, ...values) / 20) * 20);
   const options: ApexOptions = {
-    chart: { type: "line", zoom: { enabled: false }, toolbar: { show: false }, animations: { enabled: true, speed: 800 }, background: "transparent" },
+    chart: { type: "line", zoom: { enabled: false }, toolbar: { show: false }, animations: { enabled: true, speed: CHART_ANIMATION_MS, animateGradually: { enabled: true, delay: 150 } }, background: "transparent" },
     colors: TREND_LINES.map((l) => l.color),
     dataLabels: { enabled: false },
     stroke: { curve: "smooth", width: big ? 5 : 4 },
@@ -44,7 +46,7 @@ const Chart = ({ project, big }: ChartProps) => {
     <p className={styles.empty}>No progress has been reported yet.</p>
   ) : (
     <div className={styles.chart}>
-      <ApexChart type="line" options={options} series={series} height="100%" width="100%" />
+      {ready && <ApexChart type="line" options={options} series={series} height="100%" width="100%" />}
     </div>
   );
 };
