@@ -73,7 +73,9 @@ describe("MethodologyList", () => {
     expect(mocks.getMethodologies).toHaveBeenCalledWith(MethodologyTab.SubmittedByAd);
 
     const drawer = await screen.findByRole("dialog", { name: /Comment · GS No. GS-1/ });
-    expect(await within(drawer).findByText("Survey 40 sites.")).toBeTruthy();
+    expect(await within(drawer).findByRole("button", { name: "Comment" })).toBeTruthy();
+    expect(within(drawer).queryByRole("button", { name: "Methodology" })).toBeNull();
+    expect(within(drawer).queryByText("Survey 40 sites.")).toBeNull();
     expect(screen.getAllByRole("button", { name: /Comment/ }).length).toBeGreaterThan(0);
     expect(screen.getByRole("button", { name: /View History/ })).toBeTruthy();
   });
