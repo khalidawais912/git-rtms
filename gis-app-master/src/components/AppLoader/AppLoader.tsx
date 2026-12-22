@@ -9,6 +9,7 @@ import {
   endRequestSession,
   getPendingLoads,
   getRequestState,
+  setAppLoaderVisible,
   subscribeAppLoader,
 } from "./loaderStore";
 
@@ -40,6 +41,8 @@ const AppLoader = () => {
   const started = useRef(0);
   const shown = useRef(true);
   const lastPath = useRef(pathname);
+
+  useEffect(() => setAppLoaderVisible(visible), [visible]);
 
   const run = useCallback(() => {
     cancelAnimationFrame(frame.current!);

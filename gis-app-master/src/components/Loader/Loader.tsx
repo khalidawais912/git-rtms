@@ -2,8 +2,8 @@
 import styles from "@/components/AppLoader/AppLoader.module.css";
 import { stepMessage } from "@/components/AppLoader/AppLoader";
 import LoaderLogo from "@/components/AppLoader/LoaderLogo";
-import { holdAppLoader } from "@/components/AppLoader/loaderStore";
-import { useEffect, useRef, useState } from "react";
+import { holdAppLoader, isAppLoaderVisible, subscribeAppLoaderVisible } from "@/components/AppLoader/loaderStore";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 interface Props {
   variant?: "page" | "inline";
@@ -14,6 +14,7 @@ const CAP = 90;
 const InlineLoader = () => {
   const [progress, setProgress] = useState(0);
   const p = useRef(0);
+  const covered = useSyncExternalStore(subscribeAppLoaderVisible, isAppLoaderVisible, () => true);
 
   useEffect(() => {
     let frame: number;
@@ -27,7 +28,7 @@ const InlineLoader = () => {
   }, []);
 
   return (
-    <div className={styles.inline} role="status" aria-live="polite">
+    <div className={styles.inline} role="status" aria-live="polite" style={covered ? { visibility: "hidden" } : undefined}>
       <div className={styles.box}>
         <LoaderLogo progress={progress} className={styles.smallLogo} />
         <div className={styles.pct}>

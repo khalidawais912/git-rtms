@@ -1,7 +1,7 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { stepMessage } from "@/components/AppLoader/AppLoader";
-import { getPendingLoads } from "@/components/AppLoader/loaderStore";
+import { getPendingLoads, setAppLoaderVisible } from "@/components/AppLoader/loaderStore";
 import Loader from "./Loader";
 
 describe("stepMessage", () => {
@@ -18,7 +18,16 @@ describe("stepMessage", () => {
 });
 
 describe("Loader", () => {
+  it("hides the compact loader while the full-screen loader is up", () => {
+    setAppLoaderVisible(true);
+    render(<Loader />);
+    expect(screen.queryByRole("status")).toBeNull();
+    act(() => setAppLoaderVisible(false));
+    expect(screen.getByRole("status")).toBeVisible();
+  });
+
   it("shows the compact loader by default", () => {
+    setAppLoaderVisible(false);
     render(<Loader />);
     expect(screen.getByRole("status")).toHaveTextContent("Connecting to RTMES…");
     expect(screen.getByRole("status")).toHaveTextContent("%");
