@@ -190,7 +190,7 @@ const EvaluationOverview = ({ data, role, filters, onFiltersChange }: Props) => 
       ),
     );
   const lowerRole = role.toLowerCase();
-  const reviews = lowerRole.includes("director") || lowerRole === "department head";
+  const reviews = lowerRole.includes("director") || lowerRole === "department head" || lowerRole === "super admin";
 
   return (
     <div className={`${mon.root} ${inter.className} ${bigScreen ? mon.big : ""}`} aria-busy={!data}>
