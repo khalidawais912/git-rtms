@@ -53,6 +53,7 @@ export const SNE_TYPE_LABEL: Record<SneType, string> = {
 
 export const ECM_ROLE_BY_NAME: Record<string, EcmRole> = {
   "deputy director": EcmRole.Dd,
+  "super admin": EcmRole.Dd,
   users: EcmRole.Ad,
   user: EcmRole.Ad,
   "assistant director": EcmRole.Ad,
