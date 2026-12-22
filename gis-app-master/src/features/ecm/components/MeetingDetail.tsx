@@ -1,7 +1,7 @@
 "use client";
 import { formatCost, formatDay } from "@/features/live-streaming/utils";
 import { backendFileUrl } from "@/utils";
-import { CalendarDays, FileText, Gavel, Pencil, RefreshCw, Upload } from "lucide-react";
+import { CalendarDays, ChevronDown, ClipboardList, FileText, Gavel, Pencil, RefreshCw, Upload } from "lucide-react";
 import { Fragment, useCallback, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { ECM_KIND, ECM_MAX_FILE_MB, MOM_ACCEPT } from "../constants";
@@ -13,6 +13,8 @@ import DecisionDialog from "./DecisionDialog";
 import styles from "./Ecm.module.css";
 import MeetingDialog from "./MeetingDialog";
 import Modal from "./Modal";
+import PreEcmDocuments from "./PreEcmDocuments";
+import PreEcmFormDialog from "./PreEcmFormDialog";
 import StatusDialog from "./StatusDialog";
 import StatusPill, { DecisionPill } from "./StatusPill";
 
@@ -88,6 +90,15 @@ const SneDetails = ({ project }: { project: EcmMeetingProject }) => (
   </>
 );
 
+const FormBadge = ({ project }: { project: EcmMeetingProject }) =>
+  project.form ? (
+    <span className={styles.formBadge} data-ready={project.form.ready}>
+      {project.form.ready ? "Ready" : `${project.form.missing} of ${project.form.total} missing`}
+    </span>
+  ) : (
+    <>–</>
+  );
+
 const MeetingDetail = ({ kind, id, role, onClose, onChanged }: EcmMeetingDetailProps) => {
   const k = ECM_KIND[kind];
   const ecm = kind === EcmKind.Ecm;
@@ -95,6 +106,15 @@ const MeetingDetail = ({ kind, id, role, onClose, onChanged }: EcmMeetingDetailP
   const [error, setError] = useState("");
   const [child, setChild] = useState<"edit" | "status" | EcmMeetingProject>();
   const [uploading, setUploading] = useState(false);
+  const [formProject, setFormProject] = useState<EcmMeetingProject>();
+  const [opened, setOpened] = useState<Set<number>>(new Set());
+  const pre = kind === EcmKind.Pre;
+  const toggle = (id: number) =>
+    setOpened((s) => {
+      const next = new Set(s);
+      if (!next.delete(id)) next.add(id);
+      return next;
+    });
 
   const load = useCallback(() => {
     setError("");
@@ -132,7 +152,21 @@ const MeetingDetail = ({ kind, id, role, onClose, onChanged }: EcmMeetingDetailP
 
   const dd = role === EcmRole.Dd;
   const ad = role === EcmRole.Ad;
+  const cols = 7 + (pre ? 1 : 0) + (ad || pre ? 1 : 0);
 
+  if (formProject && meeting) {
+    return (
+      <PreEcmFormDialog
+        meetingId={meeting.id}
+        project={formProject}
+        onClose={() => setFormProject(undefined)}
+        onChanged={() => {
+          load();
+          onChanged();
+        }}
+      />
+    );
+  }
   if (child === "edit" && meeting) {
     return <MeetingDialog kind={kind} mode={EcmDialogMode.Edit} meeting={meeting} withProjects onClose={closeChild} onSaved={childSaved} />;
   }
@@ -224,13 +258,14 @@ const MeetingDetail = ({ kind, id, role, onClose, onChanged }: EcmMeetingDetailP
                   <th>Reviewed by</th>
                   <th>Decision</th>
                   <th>Remarks</th>
-                  {ad && <th>Action</th>}
+                  {pre && <th>Form</th>}
+                  {(ad || pre) && <th>Action</th>}
                 </tr>
               </thead>
               <tbody>
                 {meeting.projectRows.length === 0 ? (
                   <tr className={styles.emptyRow}>
-                    <td colSpan={ad ? 8 : 7}>
+                    <td colSpan={cols}>
                       <b>No project on this {k.word} yet</b>
                       {dd && meeting.canEdit ? "Add projects with Edit." : ""}
                     </td>
@@ -258,18 +293,50 @@ const MeetingDetail = ({ kind, id, role, onClose, onChanged }: EcmMeetingDetailP
                           {ecm && <SneDetails project={p} />}
                           <FileLink path={p.deferredAttachment} label="Deferral file" />
                         </td>
-                        {ad && (
+                        {pre && (
                           <td>
-                            {p.canRecordDecision ? (
-                              <button type="button" className={`${styles.btn} ${styles.btnSoft}`} onClick={() => setChild(p)}>
-                                <Gavel size={16} /> Record decision
-                              </button>
-                            ) : (
-                              "–"
+                            <FormBadge project={p} />
+                          </td>
+                        )}
+                        {(ad || pre) && (
+                          <td>
+                            <div className={styles.rowActions}>
+                              {ad && pre && p.form && (
+                                <button type="button" className={`${styles.btn} ${styles.btnSoft}`} onClick={() => setFormProject(p)}>
+                                  <ClipboardList size={16} /> {p.form.canEdit ? (p.form.filled ? "Edit form" : "Fill form") : "View form"}
+                                </button>
+                              )}
+                              {ad && p.canRecordDecision && (
+                                <button type="button" className={`${styles.btn} ${styles.btnSoft}`} onClick={() => setChild(p)}>
+                                  <Gavel size={16} /> Record decision
+                                </button>
+                              )}
+                              {pre && (
+                                <button
+                                  type="button"
+                                  className={styles.btn}
+                                  aria-expanded={opened.has(p.pcivId)}
+                                  onClick={() => toggle(p.pcivId)}
+                                  aria-label={`${opened.has(p.pcivId) ? "Hide" : "Show"} the documents of ${p.name}`}
+                                >
+                                  <ChevronDown size={16} className={styles.chev} /> Documents
+                                </button>
+                              )}
+                              {!pre && !p.canRecordDecision && "–"}
+                            </div>
+                            {ad && pre && p.form && !p.form.ready && p.decision === EcmDecision.Pending && (
+                              <span className={styles.sub}>Mark the form Ready to record the decision.</span>
                             )}
                           </td>
                         )}
                       </tr>
+                      {pre && opened.has(p.pcivId) && (
+                        <tr className={styles.docRow}>
+                          <td colSpan={cols}>
+                            <PreEcmDocuments meetingId={meeting.id} pcivId={p.pcivId} />
+                          </td>
+                        </tr>
+                      )}
                     </Fragment>
                   ))
                 )}

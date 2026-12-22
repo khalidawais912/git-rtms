@@ -1,5 +1,5 @@
-import { ECM_COUNT_KEY, ECM_DECISION_LABEL, ECM_STATUS_LABEL, ECM_STATUSES, SNE_TYPE_LABEL } from "./constants";
-import { EcmDecision, EcmStatus, SneType } from "./enums";
+import { ECM_COUNT_KEY, ECM_DECISION_LABEL, ECM_STATUS_LABEL, ECM_STATUSES, PRE_ECM_FORM_FIELDS, SNE_TYPE_LABEL } from "./constants";
+import { EcmDecision, EcmStatus, PreEcmFormSlot, SneType } from "./enums";
 import {
   EcmList,
   EcmMeeting,
@@ -7,6 +7,10 @@ import {
   EcmMeetingProject,
   EcmProject,
   EcmStatusCounts,
+  PreEcmForm,
+  PreEcmFormFile,
+  PreEcmFormItem,
+  PreEcmFormSummary,
   RawRecord,
   SneCostHead,
   SnePost,
@@ -74,6 +78,64 @@ const toCostHead = (o: RawRecord): SneCostHead => ({
   attachment: filePath(pick(o, "attachment", "attachmentPath")),
 });
 
+const toFormSummary = (o: RawRecord, prefix: "" | "form"): PreEcmFormSummary => {
+  const key = (name: string) => (prefix ? prefix + name[0].toUpperCase() + name.slice(1) : name);
+  const total = num(pick(o, key("totalFields"))) || PRE_ECM_FORM_FIELDS;
+  const filled = num(pick(o, key("filledCount")));
+  return {
+    filled,
+    total,
+    missing: optionalNum(pick(o, key("missingCount"))) ?? Math.max(0, total - filled),
+    complete: flag(pick(o, prefix ? "formComplete" : "isComplete")),
+    ready: flag(pick(o, prefix ? "formReady" : "isReady")),
+    canEdit: flag(pick(o, prefix ? "canEditForm" : "canEdit")),
+    canMarkReady: flag(pick(o, "canMarkReady")),
+  };
+};
+
+const toSlot = (v: unknown): PreEcmFormSlot => num(v) as PreEcmFormSlot;
+
+const toFormFile = (v: unknown): PreEcmFormFile | undefined => {
+  if (!isRecord(v)) return undefined;
+  const path = filePath(v);
+  if (!path) return undefined;
+  return {
+    slot: toSlot(pick(v, "slot")),
+    path,
+    name: text(pick(v, "originalFileName")) || path.split("/").pop() || "File",
+    extension: text(pick(v, "fileExtension")).replace(".", "").toUpperCase() || (path.split(".").pop() ?? "").toUpperCase(),
+    sizeBytes: num(pick(v, "fileSizeBytes")),
+    uploadedBy: optional(pick(v, "uploadedByName")),
+    uploadedAt: optional(pick(v, "uploadedAt")),
+  };
+};
+
+const toFormItem = (o: RawRecord): PreEcmFormItem => ({
+  slot: toSlot(pick(o, "slot")),
+  label: text(pick(o, "label")),
+  date: optional(pick(o, "date"))?.slice(0, 10),
+  file: toFormFile(pick(o, "file")),
+});
+
+export const toPreEcmForm = (data: unknown): PreEcmForm => {
+  const o = isRecord(data) ? data : {};
+  const efoas = isRecord(pick(o, "efoas")) ? (pick(o, "efoas") as RawRecord) : {};
+  const day = (v: unknown) => optional(v)?.slice(0, 10);
+  return {
+    ...toFormSummary(o, ""),
+    preEcmId: num(pick(o, "preEcmId")),
+    pcivId: num(pick(o, "pcivId")),
+    projectName: text(pick(o, "projectName")),
+    decision: toDecision(pick(o, "decisionStatus")),
+    efoas: { submission: day(pick(efoas, "submissionDate")), approval: day(pick(efoas, "approvalDate")), issuance: day(pick(efoas, "issuanceDate")) },
+    letters: records(pick(o, "letters")).map(toFormItem),
+    documents: records(pick(o, "documents")).map(toFormItem),
+    readyBy: optional(pick(o, "readyByName")),
+    readyAt: optional(pick(o, "readyAt")),
+    canRecordDecision: flag(pick(o, "canRecordDecision")),
+  };
+};
+
 export const toMeetingProject = (o: RawRecord): EcmMeetingProject => {
   const decision = toDecision(pick(o, "decisionStatus", "status"));
   const sneType = toSneType(pick(o, "sneType"));
@@ -99,6 +161,7 @@ export const toMeetingProject = (o: RawRecord): EcmMeetingProject => {
     sneTypeLabel: text(pick(o, "sneTypeLabel")) || (sneType ? SNE_TYPE_LABEL[sneType] : undefined),
     posts: records(pick(o, "posts")).map(toPost),
     costHeads: records(pick(o, "costHeads")).map(toCostHead),
+    form: pick(o, "formTotalFields") === undefined ? undefined : toFormSummary(o, "form"),
   };
 };
 

@@ -1,5 +1,5 @@
-import { EcmDecision, EcmKind, EcmListId, EcmRole, EcmStatus, SneType } from "./enums";
-import { EcmKindConfig, EcmListConfig } from "./types";
+import { EcmDecision, EcmKind, EcmListId, EcmRole, EcmStatus, PreEcmFormSlot, PreEcmFormStep, SneType } from "./enums";
+import { EcmKindConfig, EcmListConfig, PreEcmFormEfoas } from "./types";
 
 export const ECM_KIND: Record<EcmKind, EcmKindConfig> = {
   [EcmKind.Pre]: {
@@ -59,6 +59,7 @@ export const ECM_ROLE_BY_NAME: Record<string, EcmRole> = {
   "assistant director": EcmRole.Ad,
 };
 
+export const FORM_ACCEPT = ".pdf,.doc,.docx,.png,.jpg,.jpeg,.webp";
 export const MOM_ACCEPT = ".pdf,.docx";
 export const DECISION_ACCEPT = "image/*,.pdf,.doc,.docx";
 export const ECM_MAX_FILE_MB = 20;
@@ -75,3 +76,25 @@ export const ECM_PATHS = {
 };
 
 export const ECM_API_MISSING = "The ECM service is not available on this server yet.";
+
+export const PRE_ECM_FORM_FIELDS = 15;
+
+export const EFOAS_FIELDS: { key: keyof PreEcmFormEfoas; label: string }[] = [
+  { key: "submission", label: "eFOAS submission date" },
+  { key: "approval", label: "eFOAS approval date" },
+  { key: "issuance", label: "eFOAS issuance date" },
+];
+
+export const LETTER_DATE_KEY: Record<number, string> = {
+  [PreEcmFormSlot.Reminder1]: "reminder1Date",
+  [PreEcmFormSlot.Reminder2]: "reminder2Date",
+  [PreEcmFormSlot.Reminder3]: "reminder3Date",
+  [PreEcmFormSlot.FirstLetterToPnd]: "firstLetterToPndDate",
+  [PreEcmFormSlot.SecondLetterToPnd]: "secondLetterToPndDate",
+};
+
+export const FORM_STEPS: { step: PreEcmFormStep; title: string; hint: string }[] = [
+  { step: PreEcmFormStep.Efoas, title: "eFOAS", hint: "3 dates" },
+  { step: PreEcmFormStep.Letters, title: "Letters", hint: "date and file for each" },
+  { step: PreEcmFormStep.Documents, title: "Documents", hint: "Presentation and Working paper" },
+];

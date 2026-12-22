@@ -208,3 +208,49 @@
 @media (prefers-reduced-motion: reduce) {
   .toneCard, .searchCard, .rise { animation: none; }
 }
+
+.formBadge { display: inline-flex; align-items: center; padding: 5px 12px; border-radius: 99px; background: color-mix(in srgb, #d4661c 12%, #fff); color: #b4540f; font-weight: 700; font-size: 13px; white-space: nowrap; }
+.formBadge[data-ready="true"] { background: color-mix(in srgb, var(--cleared) 12%, #fff); color: var(--cleared); }
+.rowActions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.rowActions .btn { height: 38px; padding: 0 12px; font-size: 14px; }
+.chev { transition: transform 0.2s; }
+[aria-expanded="true"] > .chev { transform: rotate(180deg); }
+.table tbody tr.docRow td { padding: 0 18px 20px; background: #fafbfd; text-align: left !important; }
+.docs { padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: #fff; animation: ecmRise 0.3s ease both; }
+.docs .facts { margin-bottom: 16px; }
+.docSection + .docSection { margin-top: 16px; }
+.docSection h5 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 15px; font-weight: 800; }
+.docSection h5 span { display: grid; place-items: center; min-width: 24px; height: 22px; padding: 0 7px; border-radius: 99px; background: var(--ecm-bg); color: var(--ecm); font-size: 12px; }
+.docGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.docCard { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink) !important; text-decoration: none; }
+a.docCard:hover { border-color: var(--ecm); }
+.docCard[data-empty="true"] { border-style: dashed; background: #fafbfd; color: var(--muted) !important; }
+.docIcon { display: grid; place-items: center; width: 42px; height: 42px; flex-shrink: 0; border-radius: 10px; background: color-mix(in srgb, var(--cancel) 10%, #fff); color: var(--cancel); line-height: 1; }
+.docIcon small { font-size: 9px; font-weight: 800; }
+.docIcon[data-ext="doc"], .docIcon[data-ext="docx"] { background: color-mix(in srgb, var(--progress) 10%, #fff); color: var(--progress); }
+.docIcon[data-ext="png"], .docIcon[data-ext="jpg"], .docIcon[data-ext="jpeg"], .docIcon[data-ext="webp"] { background: color-mix(in srgb, var(--cleared) 10%, #fff); color: var(--cleared); }
+.docCard[data-empty="true"] .docIcon { background: var(--line-2); color: var(--muted); }
+.docText { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.docText b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
+.docText small { color: var(--muted); font-size: 12px; font-weight: 600; }
+.docView { color: var(--ecm); font-weight: 700; font-size: 13px; }
+.docDate { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; font-weight: 600; }
+.formSteps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0 0 20px; padding: 0; list-style: none; }
+.formSteps button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); text-align: left; cursor: pointer; }
+.formSteps button[aria-current="step"] { border-color: var(--ecm); background: var(--ecm-bg); }
+.formSteps i { display: grid; place-items: center; width: 30px; height: 30px; flex-shrink: 0; border-radius: 50%; background: var(--line-2); color: var(--ink-2); font-style: normal; font-weight: 800; }
+.formSteps button[aria-current="step"] i { background: var(--ecm); color: #fff; }
+.formSteps span { display: flex; flex-direction: column; min-width: 0; }
+.formSteps small { color: var(--muted); font-size: 12px; font-weight: 600; }
+.formRow { display: grid; grid-template-columns: minmax(200px, 1fr) minmax(0, 1.6fr); align-items: end; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line-2); }
+.formRow:has(> .formFile:only-child) { grid-template-columns: 1fr; }
+.formFile { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.formFile > :first-child { flex: 1; min-width: 0; }
+.formFileActions { display: flex; gap: 8px; }
+.formFileActions .btn { height: 42px; padding: 0 12px; }
+.formDirty { color: #b4540f; font-weight: 600; }
+
+@media (max-width: 700px) {
+  .formSteps, .formRow { grid-template-columns: 1fr; }
+  .formFile { flex-wrap: wrap; }
+}

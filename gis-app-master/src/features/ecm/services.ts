@@ -1,10 +1,19 @@
 import apiClient, { AxiosError } from "@/services/client";
 import { ECM_API, PRE_ECM_API } from "@/services/endpoints";
 import { BaseResponse } from "@/services/types";
-import { toCreatedId, toEligible, toMeetingDetail, toMeetingList } from "./adapters";
-import { ECM_API_MISSING } from "./constants";
-import { EcmDecision, EcmKind, EcmRole, EcmStatus } from "./enums";
-import { EcmDecisionInput, EcmList, EcmMeetingInput, EcmStatusFilter, EcmStatusInput, EcmSummaryRow, PreEcmDecisionInput } from "./types";
+import { toCreatedId, toEligible, toMeetingDetail, toMeetingList, toPreEcmForm } from "./adapters";
+import { ECM_API_MISSING, LETTER_DATE_KEY } from "./constants";
+import { EcmDecision, EcmKind, EcmRole, EcmStatus, PreEcmFormSlot } from "./enums";
+import {
+  EcmDecisionInput,
+  EcmList,
+  EcmMeetingInput,
+  EcmStatusFilter,
+  EcmStatusInput,
+  EcmSummaryRow,
+  PreEcmDecisionInput,
+  PreEcmFormDates,
+} from "./types";
 
 export class EcmApiError extends Error {
   constructor(
@@ -133,6 +142,32 @@ export const saveEcmDecision = async (id: number, pcivId: number, input: EcmDeci
   }
   return request(apiClient.post(`${ECM_API}/${id}/projects/${pcivId}/decision`, form));
 };
+
+const formUrl = (id: number, pcivId: number) => `${PRE_ECM_API}/${id}/projects/${pcivId}/form`;
+
+export const getPreEcmForm = async (id: number, pcivId: number) => toPreEcmForm(await request(apiClient.get(formUrl(id, pcivId))));
+
+export const savePreEcmFormDates = async (id: number, pcivId: number, dates: PreEcmFormDates) => {
+  const body: Record<string, string | null> = {
+    efoasSubmissionDate: dates.efoas.submission || null,
+    efoasApprovalDate: dates.efoas.approval || null,
+    efoasIssuanceDate: dates.efoas.issuance || null,
+  };
+  Object.entries(LETTER_DATE_KEY).forEach(([slot, key]) => (body[key] = dates.letters[Number(slot) as PreEcmFormSlot] || null));
+  return toPreEcmForm(await request(apiClient.put(`${formUrl(id, pcivId)}/dates`, body)));
+};
+
+export const uploadPreEcmFormFile = async (id: number, pcivId: number, slot: PreEcmFormSlot, file: File) => {
+  const form = new FormData();
+  form.append("file", file);
+  return toPreEcmForm(await request(apiClient.post(`${formUrl(id, pcivId)}/files/${slot}`, form)));
+};
+
+export const removePreEcmFormFile = async (id: number, pcivId: number, slot: PreEcmFormSlot) =>
+  toPreEcmForm(await request(apiClient.delete(`${formUrl(id, pcivId)}/files/${slot}`)));
+
+export const setPreEcmFormReady = async (id: number, pcivId: number, isReady: boolean) =>
+  toPreEcmForm(await request(apiClient.post(`${formUrl(id, pcivId)}/ready`, { isReady })));
 
 export const getEcmSummary = async (role: EcmRole): Promise<EcmSummaryRow[]> => {
   const list = await getEcmMeetings(EcmKind.Ecm, role, "", EcmStatus.Cleared);
