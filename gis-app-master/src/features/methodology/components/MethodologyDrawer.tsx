@@ -5,11 +5,10 @@ import styles from "@/features/proformas/components/Proformas.module.css";
 import { ProformaDocument } from "@/features/proformas/adapters";
 import { backendFileUrl } from "@/utils";
 import { getSession } from "@/utils/session";
-import { Check, ChevronUp, Clock, ExternalLink, Files, FilePenLine, FileText, NotebookText, Undo2, Users, X } from "lucide-react";
+import { Check, ChevronUp, Clock, ExternalLink, Files, FilePenLine, FileText, Undo2, Users, X } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import ReactMarkdown from "react-markdown";
 import { NEEDS_PERSON, WEB_ACTIONS } from "../constants";
 import { MethodologyAction, MethodologyDrawerMode } from "../enums";
 import {
@@ -244,18 +243,6 @@ const MethodologyDrawer = ({ row, mode, onClose, onActed }: MethodologyDrawerPro
 
         <div className={styles.drawerBody}>
           {loadError && <p className={styles.errorBox}>{loadError}</p>}
-
-          <Section icon={<NotebookText size={20} />} title="Methodology" defaultOpen={acting}>
-            <div className={styles.comment}>
-              {!detail && !loadError ? (
-                <Loader />
-              ) : detail?.methodologyTextValue ? (
-                <ReactMarkdown>{detail.methodologyTextValue}</ReactMarkdown>
-              ) : (
-                <span className={styles.muted}>The methodology text is empty.</span>
-              )}
-            </div>
-          </Section>
 
           <Section icon={<Clock size={20} />} title="Report History List" defaultOpen={!acting}>
             <MethodologyHistory steps={steps} onPdf={setPdfPath} />
