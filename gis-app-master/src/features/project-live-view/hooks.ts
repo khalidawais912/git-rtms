@@ -22,3 +22,26 @@ export const useProjectView = (id: number, visitId: number) => {
 
   return { project, error };
 };
+
+export const useChartReady = (delayMs: number) => {
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const body = document.body;
+    const start = () => {
+      if (timer !== undefined || body.classList.contains("app-loading")) return;
+      observer.disconnect();
+      timer = setTimeout(() => setReady(true), delayMs);
+    };
+    const observer = new MutationObserver(start);
+    observer.observe(body, { attributes: true, attributeFilter: ["class"] });
+    start();
+    return () => {
+      observer.disconnect();
+      if (timer !== undefined) clearTimeout(timer);
+    };
+  }, [delayMs]);
+
+  return ready;
+};
