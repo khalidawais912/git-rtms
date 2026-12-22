@@ -1,7 +1,6 @@
 "use client";
 import { formatDay } from "@/features/live-streaming/utils";
 import { CalendarDays, ChevronRight, FolderOpen, Plus, Search } from "lucide-react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { DASHBOARD_PATH, ECM_KIND, ECM_LISTS, ECM_PATHS, ECM_STATUSES, ECM_STATUS_LABEL, SEARCH_DELAY_MS } from "../constants";
@@ -127,7 +126,7 @@ const EcmListPage = ({ initialList }: EcmListPageProps) => {
         </div>
       </div>
 
-      <div className={styles.card}>
+      <div className={`${styles.card} ${styles.toneCard}`}>
         <div className={styles.tableHead}>
           <h2>{config.title}</h2>
           <span>
@@ -183,7 +182,7 @@ const EcmListPage = ({ initialList }: EcmListPageProps) => {
                 </tr>
               ) : (
                 shown.map((m, i) => (
-                  <tr key={m.id}>
+                  <tr key={m.id} className={styles.rise} style={{ animationDelay: `${Math.min(i, 12) * 40}ms` }}>
                     <td>{i + 1}</td>
                     <td>
                       <b>{m.name}</b>
@@ -220,10 +219,6 @@ const EcmListPage = ({ initialList }: EcmListPageProps) => {
           </table>
         </div>
       </div>
-
-      <p className={styles.muted}>
-        <Link href={config.kind === EcmKind.Pre ? ECM_PATHS.preMaster : ECM_PATHS.master}>Open the {k.word} Master Table</Link>
-      </p>
 
       {creating && (
         <MeetingDialog
