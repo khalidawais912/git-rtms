@@ -80,6 +80,33 @@ describe("apiClient", () => {
     expect(getRequestState()).toMatchObject({ started: before.started, finished: before.finished });
   });
 
+  it("sends FormData as multipart, not JSON", async () => {
+    const form = new FormData();
+    form.append("name", "PRE-ECM");
+    form.append("mom", new File(["x"], "mom.pdf"));
+    let sent: unknown;
+    let type: unknown;
+    const adapter: AxiosAdapter = async (config) => {
+      sent = config.data;
+      type = config.headers.getContentType();
+      return respond()(config);
+    };
+    await apiClient.post("/x", form, { adapter });
+    expect(sent).toBeInstanceOf(FormData);
+    expect((sent as FormData).get("mom")).toBeInstanceOf(File);
+    expect(String(type ?? "")).not.toContain("json");
+  });
+
+  it("still sends plain objects as JSON", async () => {
+    let sent: unknown;
+    const adapter: AxiosAdapter = async (config) => {
+      sent = config.data;
+      return respond()(config);
+    };
+    await apiClient.post("/x", { a: 1 }, { adapter });
+    expect(sent).toBe('{"a":1}');
+  });
+
   it("cannot reach the network in tests", async () => {
     await expect(apiClient.get("/x")).rejects.toThrow("Network is disabled");
   });
